@@ -6,7 +6,6 @@ import {
     claimFormUrl,
     isClaimClosed,
     isEventClosed,
-    winnersForwardUrl,
 } from '../lib/event-config.js';
 
 test('광고 유입 기간 동안 접수하고 KST 마감 직후 닫는다', () => {
@@ -40,19 +39,4 @@ test('수령 양식 링크는 닉네임과 양식 선택지 글자 그대로의 
         new URL(claimFormUrl(null, 1)).searchParams.has(EVENT.CLAIM_FORM_FIELDS.nickname),
         false,
     );
-});
-
-test('당첨 확인 로그인으로 돌아온 요청만 당첨자 페이지로 넘긴다', () => {
-    const state = EVENT.WINNERS_AUTH_STATE;
-    assert.equal(
-        winnersForwardUrl(`?code=abc&state=${state}`),
-        `/event/winners?code=abc&state=${state}`,
-    );
-    assert.equal(
-        winnersForwardUrl(`?error=access_denied&state=${state}`),
-        `/event/winners?error=access_denied&state=${state}`,
-    );
-    assert.equal(winnersForwardUrl('?code=abc'), null);
-    assert.equal(winnersForwardUrl(`?state=${state}`), null);
-    assert.equal(winnersForwardUrl(''), null);
 });

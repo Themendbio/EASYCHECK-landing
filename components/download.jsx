@@ -3,6 +3,7 @@ import { IconPlay, IconChevronRight } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Reveal } from './ui/Reveal';
 import { EVENT } from '../lib/event-config';
+import { eventPath } from '../lib/events';
 
 // EASYCHECK — Final CTA (다운로드 유도) · 마지막 섹션
 // 브랜드 컬러 패널 안에 헤드라인 + Google Play 버튼. 컴팩트.
@@ -48,7 +49,7 @@ function DownloadCTA() {
 
                         {/* 사전예약(출시 전) / Google Play(출시 후) 버튼 */}
                         <a
-                            href={prereg ? '/event/prereg' : EVENT.PLAY_STORE_URL}
+                            href={prereg ? eventPath(1) : EVENT.PLAY_STORE_URL}
                             aria-label={ctaLabel}
                             className="
                 mt-9 inline-flex items-center justify-center gap-2.5

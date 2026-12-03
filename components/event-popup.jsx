@@ -1,11 +1,12 @@
 'use client';
-// 첫 방문 좌하단 고정 홍보 카드 — /event/prereg 유도. '오늘 그만 보기'는 localStorage 에 당일 날짜 기록
+// 첫 방문 좌하단 고정 홍보 카드 — 경품 이벤트(/event/1) 유도. '오늘 그만 보기'는 localStorage 에 당일 날짜 기록
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useLanguage } from '../contexts/LanguageContext';
 import { IconX, IconChevronRight } from './icons';
 import { useEventClosed } from '../hooks/useEventClosed';
+import { eventPath } from '../lib/events';
 
 const DISMISS_KEY = 'event-popup-dismissed';
 // 로컬 기준 당일 날짜. toISOString 은 UTC 라 KST 자정~오전 9시에 전날로 기록돼,
@@ -108,7 +109,7 @@ function EventPopup() {
                 </p>
 
                 <Link
-                    href="/event/prereg"
+                    href={eventPath(1)}
                     className="focus-ring mt-3 flex w-full items-center justify-center gap-1 rounded-md bg-brand-accent px-5 py-3 text-[15px] font-bold text-white shadow-sm transition-colors duration-150 hover:bg-brand-accent-hover"
                 >
                     {t('eventPopup.cta')}
