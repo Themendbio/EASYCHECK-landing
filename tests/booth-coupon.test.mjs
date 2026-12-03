@@ -4,6 +4,8 @@ import test from 'node:test';
 import {
     boothView,
     formatKstDate,
+    formatKstDotDate,
+    formatKstFullDate,
     isBoothResponse,
     parseBoothReturn,
 } from '../lib/booth-coupon.js';
@@ -128,4 +130,22 @@ test('isBoothResponse: 객체만 응답으로 인정', () => {
     assert.equal(isBoothResponse({}), true);
     for (const bad of [null, undefined, 'ok', 1, true, []])
         assert.equal(isBoothResponse(bad), false);
+});
+
+test('boothView: 기한 없는 expired 는 이미 쓴 쿠폰(used)', () => {
+    assert.equal(boothView(res('expired', { join_by: null }), ok), 'used');
+    assert.equal(boothView(res('expired'), ok), 'expired');
+});
+
+test('formatKstDotDate: 두 자리 월.일, KST 기준', () => {
+    assert.equal(formatKstDotDate('2027-01-31T23:59:59+09:00'), '01.31');
+    assert.equal(formatKstDotDate('2026-12-05T15:00:00Z'), '12.06');
+    assert.equal(formatKstDotDate(''), '');
+    assert.equal(formatKstDotDate('nope'), '');
+});
+
+test('formatKstFullDate: 해를 붙인다', () => {
+    assert.equal(formatKstFullDate('2027-01-31T23:59:59+09:00'), '2027년 1월 31일');
+    assert.equal(formatKstFullDate('2026-12-31T15:00:00Z'), '2027년 1월 1일');
+    assert.equal(formatKstFullDate(null), '');
 });

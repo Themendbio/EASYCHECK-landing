@@ -6,14 +6,18 @@ import { EVENT } from '../../../lib/event-config';
 import {
     boothView,
     formatKstDate,
+    formatKstDotDate,
+    formatKstFullDate,
     isBoothResponse,
     parseBoothReturn,
 } from '../../../lib/booth-coupon';
 import { useKakaoSdk } from '../../../hooks/useKakaoSdk';
+import { Footer } from '../../../components/footer';
+import { IconPlay } from '../../../components/icons';
 import styles from '../prereg/event.module.css';
 import booth from './booth.module.css';
 
-const { REDIRECT_PATH, STORE_URL } = EVENT.BOOTH;
+const { REDIRECT_PATH, STORE_URL, CLAIM_END, JOIN_BY, BONUS_DAYS } = EVENT.BOOTH;
 // 닉네임이 매우 길어도 문장이 무너지지 않게 자른다
 const NICKNAME_MAX = 20;
 
@@ -62,64 +66,186 @@ function nicknameLead(nickname) {
     return `${name}님, `;
 }
 
-// 상태별 문구 — 표에 없는 칸은 비워 둔다
+// 카카오 말풍선 — 버튼 안 장식(사전예약 페이지와 같은 모양)
+function KakaoMark() {
+    return (
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+                fill="currentColor"
+                d="M12 3C6.9 3 2.8 6.3 2.8 10.3c0 2.6 1.7 4.9 4.3 6.2-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.4.2-.1 2.6-1.8 3.7-2.5.5.1 1.1.1 1.6.1 5.1 0 9.2-3.3 9.2-7.1S17.1 3 12 3Z"
+            />
+        </svg>
+    );
+}
+
+function CheckMark({ size = 18 }) {
+    return (
+        <svg viewBox="0 0 24 24" width={size} height={size} fill="none" aria-hidden="true">
+            <path
+                d="m5 12.5 4.5 4.5L19 7.5"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+}
+
+// 쿠폰 그림 — 왼쪽은 혜택, 절취선 오른쪽은 지금 상태(기한·적용·불가)
+function Ticket({ days, tone, stubLabel, stubValue, label }) {
+    return (
+        <div className={booth.ticket} data-tone={tone} role="img" aria-label={label}>
+            <div className={booth.ticketMain}>
+                <span className={booth.ticketBrand}>EASYCHECK 프리미엄 이용권</span>
+                <span className={booth.ticketValue}>
+                    {days}
+                    <small>일</small>
+                </span>
+            </div>
+            <div className={booth.ticketStub}>
+                {tone === 'done' && (
+                    <span className={booth.ticketCheck}>
+                        <CheckMark size={14} />
+                    </span>
+                )}
+                {stubLabel && <span className={booth.stubLabel}>{stubLabel}</span>}
+                <span className={booth.stubValue} data-kind={stubLabel ? 'date' : 'word'}>
+                    {stubValue}
+                </span>
+            </div>
+        </div>
+    );
+}
+
+// 혜택 이름 — 30일이면 '한 달 이용권', 일수가 바뀌면 숫자로 말한다
+function passName(days) {
+    return days === 30 ? '한 달 이용권' : `${days}일 이용권`;
+}
+
+// 상태별 문구와 구성 — title 은 줄 단위, steps 는 끝낸 단계 수(null 이면 안내 구역 없음)
 function copyFor(view, response) {
     const lead = nicknameLead(response?.nickname);
+    const days = response?.bonus_days ?? BONUS_DAYS;
+    const ticket = (tone, stubLabel, stubValue, label) => ({
+        days,
+        tone,
+        stubLabel,
+        stubValue,
+        label,
+    });
     switch (view) {
         case 'idle':
             return {
-                head: '전시 방문 쿠폰',
-                big: '프리미엄 30일 더',
-                desc: '카카오로 등록해 두면, 앱에 가입할 때 무료 체험이 30일 더 길어져요.',
+                title: ['프리미엄', passName(days)],
+                desc: (
+                    <>
+                        카카오 계정으로 쿠폰을 받으면 EASYCHECK 프리미엄을 {days}일 동안 무료로
+                        이용할 수 있습니다.
+                    </>
+                ),
+                ticket: ticket(
+                    'on',
+                    '가입 기한',
+                    formatKstDotDate(JOIN_BY),
+                    `프리미엄 ${days}일 이용권, 가입 기한 ${formatKstFullDate(JOIN_BY)}`,
+                ),
+                steps: 0,
             };
         case 'registered':
             return {
-                head: '쿠폰이 등록됐어요',
-                big: `${formatKstDate(response?.join_by)}까지 가입`,
-                desc: `${lead}같은 카카오 계정으로 앱에 가입하면 자동으로 적용돼요.`,
+                mark: 'check',
+                title: ['쿠폰 등록 완료'],
+                desc: (
+                    <>
+                        {lead}
+                        <strong>{formatKstDate(response?.join_by)}</strong>까지 같은 카카오 계정으로
+                        앱에 가입하시면 프리미엄 {passName(days)}이 적용됩니다.
+                    </>
+                ),
+                ticket: ticket(
+                    'on',
+                    '가입 기한',
+                    formatKstDotDate(response?.join_by),
+                    `등록된 쿠폰, 가입 기한 ${formatKstDate(response?.join_by)}`,
+                ),
+                steps: 1,
             };
         case 'activated':
             return {
-                head: '쿠폰이 적용됐어요',
-                big: `${formatKstDate(response?.free_until)}까지 무료`,
-                desc: `${lead}앱을 다시 열어 확인해 주세요.`,
+                mark: 'check',
+                title: ['쿠폰 적용 완료'],
+                desc: (
+                    <>
+                        {lead}프리미엄 {passName(days)}이 적용되어{' '}
+                        <strong>{formatKstDate(response?.free_until)}</strong>까지 무료로 이용하실
+                        수 있습니다.
+                    </>
+                ),
+                ticket: ticket(
+                    'done',
+                    '이용 기한',
+                    formatKstDotDate(response?.free_until),
+                    `적용된 쿠폰, ${formatKstDate(response?.free_until)}까지 무료 이용`,
+                ),
+                steps: 3,
             };
         case 'subscribed':
             return {
-                head: '전시 방문 쿠폰',
-                big: '이미 구독 중이에요',
-                desc: '이 쿠폰은 무료 체험 기간에만 쓸 수 있어요.',
+                mark: 'info',
+                title: ['적용 대상이 아닙니다'],
+                desc: '이 쿠폰은 구독 이력이 없는 계정에만 적용됩니다.',
+                ticket: ticket('off', null, '대상 아님', '적용 대상이 아닌 쿠폰'),
+                steps: null,
             };
-        case 'expired': {
-            const date = formatKstDate(response?.join_by);
+        case 'expired':
             return {
-                head: '전시 방문 쿠폰',
-                big: '쿠폰 기한이 지났어요',
-                desc: date ? `${date}까지 가입해야 쓸 수 있는 쿠폰이었어요.` : '',
+                mark: 'info',
+                title: ['쿠폰 유효기간 만료'],
+                desc: `${formatKstDate(response?.join_by)}까지 앱에 가입해야 사용할 수 있는 쿠폰입니다.`,
+                ticket: ticket('off', null, '기한 만료', '유효기간이 지난 쿠폰'),
+                steps: null,
             };
-        }
+        case 'used':
+            return {
+                mark: 'info',
+                title: ['사용 완료된 쿠폰'],
+                desc: '쿠폰은 카카오 계정당 1회만 사용할 수 있습니다.',
+                ticket: ticket('off', null, '사용 완료', '이미 사용한 쿠폰'),
+                steps: null,
+            };
         case 'closed':
             return {
-                head: '전시 방문 쿠폰',
-                big: '쿠폰 등록이 끝났어요',
-                desc: '전시 기간에만 받을 수 있는 쿠폰이에요.',
+                mark: 'info',
+                title: ['쿠폰 발급 종료'],
+                desc: '전시 기간에만 받을 수 있는 쿠폰입니다. 발급 기간이 종료되었습니다.',
+                ticket: ticket('off', null, '발급 종료', '발급이 끝난 쿠폰'),
+                steps: null,
             };
         case 'invalid_code':
             return {
-                head: '전시 방문 쿠폰',
-                big: '부스의 QR로 들어와 주세요',
-                desc: '이 주소로는 쿠폰을 받을 수 없어요.',
+                mark: 'info',
+                title: ['잘못된 접근입니다'],
+                desc: '전시 부스의 QR 코드로 다시 접속해 주세요.',
+                steps: null,
             };
         case 'error':
             return {
-                head: '전시 방문 쿠폰',
-                big: '잠시 후 다시 해 주세요',
-                desc: '연결이 원활하지 않아요.',
+                mark: 'info',
+                title: ['일시적인 오류입니다'],
+                desc: '잠시 후 다시 시도해 주세요.',
+                steps: null,
             };
         default:
-            return { head: '전시 방문 쿠폰', big: '확인하고 있어요', desc: '' };
+            return { title: ['확인 중입니다…'], steps: null };
     }
 }
+
+const STEPS = [
+    { place: '이 페이지에서', name: '카카오로 쿠폰 받기' },
+    { place: 'EASYCHECK 앱에서', name: '같은 카카오 계정으로 가입' },
+    { place: '자동 적용', name: `프리미엄 ${BONUS_DAYS}일 무료 이용` },
+];
 
 // 주소를 읽어 첫 상태를 정한다 — 카카오에서 돌아온 경우 일회용 code·state 는 주소에서 지운다
 function readLocation() {
@@ -136,6 +262,13 @@ function readLocation() {
         const preview = params.get('preview');
         const boothCode = params.get('c') || 'PREVIEW';
         if (preview === 'error') return { ...base, boothCode, failed: true };
+        if (preview === 'used') {
+            return {
+                ...base,
+                boothCode,
+                response: { ...previewResponse('expired'), join_by: null },
+            };
+        }
         if (PREVIEW_STATUSES.includes(preview)) {
             return { ...base, boothCode, response: previewResponse(preview) };
         }
@@ -217,22 +350,27 @@ export default function BoothCouponPage() {
                     onClick={startKakao}
                     disabled={!ready}
                 >
+                    <KakaoMark />
                     카카오로 쿠폰 받기
                 </button>
-                <p className={booth.note}>카드 등록 없음 · 끝나도 자동 결제되지 않아요</p>
+                <p className={booth.note}>결제 정보 입력 없음 · 종료 후 자동 결제 없음</p>
             </>
         );
     } else if (view === 'registered') {
         action = (
-            <a
-                className={styles.mainAction}
-                data-style="blue"
-                href={STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                앱 설치하기
-            </a>
+            <>
+                <a
+                    className={styles.mainAction}
+                    data-style="blue"
+                    href={STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <IconPlay size={20} aria-hidden="true" />
+                    Google Play에서 앱 설치
+                </a>
+                <p className={booth.note}>Android 전용 · 측정에는 갤럭시 워치 필요</p>
+            </>
         );
     } else if (view === 'error') {
         // SDK 를 못 불러왔거나 아직 준비 전이면 새로 열고, 통신 실패면 로그인부터 다시 한다
@@ -243,7 +381,7 @@ export default function BoothCouponPage() {
                 type="button"
                 onClick={ready ? startKakao : () => window.location.reload()}
             >
-                다시 시도
+                다시 시도하기
             </button>
         );
     }
@@ -261,20 +399,101 @@ export default function BoothCouponPage() {
                     />
                 </Link>
             </nav>
-            <section className={booth.screen} aria-live="polite" aria-busy={view === 'loading'}>
+            <section
+                className={booth.hero}
+                data-view={view}
+                aria-live="polite"
+                aria-busy={view === 'loading'}
+            >
                 <div className={booth.inner}>
-                    <p className={booth.head}>{copy.head}</p>
-                    <h1 className={booth.big}>{copy.big}</h1>
-                    {copy.desc && <p className={booth.desc}>{copy.desc}</p>}
-                    {action && <div className={booth.actions}>{action}</div>}
-                    {view === 'idle' && (
-                        <p className={`${styles.legal} ${booth.legal}`}>
-                            쿠폰을 계정에 연결하려고 카카오 회원번호와 닉네임을 받아요. 쿠폰 기한이
-                            지나면 지워요.
-                        </p>
+                    {copy.mark && (
+                        <span className={booth.mark} data-kind={copy.mark} aria-hidden="true">
+                            {copy.mark === 'check' ? <CheckMark size={24} /> : 'i'}
+                        </span>
                     )}
+                    <p className={booth.eyebrow}>전시 방문 쿠폰</p>
+                    <h1 className={booth.title} data-size={copy.title.length > 1 ? 'lg' : 'md'}>
+                        {copy.title.map((line) => (
+                            <span key={line}>{line}</span>
+                        ))}
+                    </h1>
+                    {copy.desc && <p className={booth.desc}>{copy.desc}</p>}
+                    {copy.ticket && <Ticket {...copy.ticket} />}
+                    {action && <div className={booth.actions}>{action}</div>}
                 </div>
             </section>
+            {copy.steps !== null && (
+                <div className={booth.body}>
+                    <section aria-labelledby="booth-how">
+                        <h2 id="booth-how" className={styles.sectionHeading}>
+                            이용 방법
+                        </h2>
+                        <ol className={booth.steps}>
+                            {STEPS.map((step, i) => {
+                                const done = i < copy.steps;
+                                return (
+                                    <li key={step.name} data-done={done}>
+                                        <span
+                                            className={booth.stepNo}
+                                            aria-label={`${i + 1}단계${done ? ' 완료' : ''}`}
+                                        >
+                                            {done ? <CheckMark size={16} /> : i + 1}
+                                        </span>
+                                        <span className={booth.stepText}>
+                                            <strong>{step.name}</strong>
+                                            <small>{step.place}</small>
+                                        </span>
+                                    </li>
+                                );
+                            })}
+                        </ol>
+                        {view === 'idle' && (
+                            <p className={styles.joinedNote}>
+                                <strong>이미 앱에 가입하셨나요?</strong>
+                                가입에 사용한 카카오 계정으로 쿠폰을 받으면 바로 적용됩니다.
+                            </p>
+                        )}
+                    </section>
+                    <p className={styles.legal}>카카오 계정당 1회 · 구독 이력이 없는 계정 대상</p>
+                    <details className={styles.terms}>
+                        <summary>쿠폰 유의사항</summary>
+                        <ul
+                            className="ml-5 list-disc space-y-1.5"
+                            style={{ wordBreak: 'keep-all' }}
+                        >
+                            <li>쿠폰 발급 기간: {formatKstFullDate(CLAIM_END)} 23:59까지.</li>
+                            <li>
+                                혜택: EASYCHECK 프리미엄 {BONUS_DAYS}일 무료 이용. 무료 이용 기간이
+                                남아 있는 계정은 그 기간 뒤에 {BONUS_DAYS}일이 더해집니다. 이미
+                                가입한 계정은 쿠폰 등록 즉시, 새로 가입하는 계정은 가입 후 자동으로
+                                적용됩니다.
+                            </li>
+                            <li>
+                                사용 기한: {formatKstFullDate(JOIN_BY)}까지 쿠폰을 받은 카카오
+                                계정으로 앱에 가입해야 합니다.
+                            </li>
+                            <li>대상: 카카오 계정당 1회, 구독 이력이 없는 계정에만 적용됩니다.</li>
+                            <li>무료 이용 기간이 끝나도 자동으로 결제되지 않습니다.</li>
+                            <li>
+                                EASYCHECK 앱은 Android 전용이며 측정에는 갤럭시 워치가 필요합니다.
+                            </li>
+                            <li>
+                                개인정보 수집·이용: 쿠폰 적용 목적으로 카카오 회원번호·닉네임을
+                                수집하며, {formatKstFullDate(JOIN_BY)} 이후 파기합니다. 자세한
+                                내용은{' '}
+                                <Link
+                                    href="/policy/privacy"
+                                    className="focus-ring rounded underline underline-offset-2"
+                                >
+                                    개인정보처리방침
+                                </Link>
+                                을 참고하세요.
+                            </li>
+                        </ul>
+                    </details>
+                </div>
+            )}
+            <Footer />
         </main>
     );
 }
