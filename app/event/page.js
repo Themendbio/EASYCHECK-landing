@@ -83,7 +83,12 @@ function SectionHeading({ id, label, count, aria }) {
 export default function EventListPage() {
     const { ongoing, ended } = useEventBoard();
     useEffect(() => {
+        // 홈에서 넘어왔다가 뒤로 가면 홈은 제목을 다시 쓰지 않으므로 떠날 때 되돌린다
+        const previous = document.title;
         document.title = 'EASYCHECK 이벤트';
+        return () => {
+            document.title = previous;
+        };
     }, []);
 
     return (

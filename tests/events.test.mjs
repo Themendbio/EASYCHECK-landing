@@ -15,13 +15,13 @@ import {
     formatPeriod,
     isEnded,
     legacyForwardUrl,
-    splitEvents,
     winnersPath,
 } from '../lib/events.js';
 
 const at = (iso) => Date.parse(iso);
 const prize = EVENTS.find((e) => e.no === 1);
 const nos = (list) => list.map((e) => e.no);
+const boardAt = (iso) => boardFromSnapshot(boardSnapshot(at(iso)));
 
 test('번호는 1부터 겹치지 않게 이어지고 주소는 번호로 만든다', () => {
     assert.deepEqual(
@@ -45,11 +45,11 @@ test('종료 시각(KST)이 지난 직후부터 종료로 본다', () => {
 });
 
 test('공개 목록은 진행 중과 종료로 나뉘고 비공개 이벤트는 어느 쪽에도 없다', () => {
-    const before = splitEvents(at('2026-10-01T00:00:00+09:00'));
+    const before = boardAt('2026-10-01T00:00:00+09:00');
     assert.deepEqual(nos(before.ongoing), [1]);
     assert.deepEqual(nos(before.ended), []);
     // 부스 쿠폰(2번)이 진행 중인 12/4 에도 공개 목록에는 1번만 있다
-    const during = splitEvents(at('2026-12-04T12:00:00+09:00'));
+    const during = boardAt('2026-12-04T12:00:00+09:00');
     assert.deepEqual(nos(during.ongoing), []);
     assert.deepEqual(nos(during.ended), [1]);
     const booth = EVENTS.find((e) => e.no === 2);

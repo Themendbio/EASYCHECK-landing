@@ -51,7 +51,7 @@ test('지금(12/4)은 진행 중이 비어 있고 종료 구역에 경품 이벤
 
 test('번호는 화면에 보이지 않고 비공개 이벤트(부스 쿠폰)는 목록에 없다', () => {
     const html = render('2026-12-04T12:00:00+09:00');
-    assert.doesNotMatch(html, /No\.|전시|쿠폰|booth|\/event\/2/);
+    assert.doesNotMatch(html, /No\.|\d번|#\d|전시|쿠폰|booth|\/event\/2/);
 });
 
 test('진행 중인 이벤트는 남은 날을 보여 주고 당첨자 발표 버튼이 없다', () => {

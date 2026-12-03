@@ -82,7 +82,7 @@ export default function PreregEventPage() {
     const [status, setStatus] = useState(null);
     // 카카오 동의 화면에서 취소하고 돌아온 경우
     const [cancelled, setCancelled] = useState(false);
-    // 마감 판정 — 정적 export 는 접수 UI 로 프리렌더되므로 hydration 이후에 계산한다
+    // 마감 판정 — 정적 export 는 빌드 시각 기준으로 프리렌더되고 hydration 이후 방문자 시각으로 다시 계산한다
     const pastDeadline = useEventClosed() || Boolean(status?.closed);
 
     useEffect(() => {
