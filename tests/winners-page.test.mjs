@@ -10,7 +10,7 @@ import ts from 'typescript';
 import { EVENT, claimFormUrl } from '../lib/event-config.js';
 
 const require = createRequire(import.meta.url);
-const source = readFileSync(new URL('../app/event/winners/page.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../app/event/_details/winners.js', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, {
     compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, allowJs: true },
     fileName: 'page.jsx',
@@ -33,6 +33,7 @@ function render({
             default: ({ children, ...props }) => React.createElement('a', props, children),
         },
         '../../../lib/event-config': require('../lib/event-config.js'),
+        '../../../lib/events': require('../lib/events.js'),
         '../../../hooks/useEventClosed': { useClaimClosed: () => claimClosed },
         '../../../hooks/useKakaoSdk': { useKakaoSdk: () => ({ ready, error }) },
         '../../../components/footer': { Footer: () => null },

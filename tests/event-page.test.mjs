@@ -10,7 +10,7 @@ import ts from 'typescript';
 import { EVENT } from '../lib/event-config.js';
 
 const require = createRequire(import.meta.url);
-const source = readFileSync(new URL('../app/event/prereg/page.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../app/event/_details/prereg.js', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, {
     compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, allowJs: true },
     fileName: 'page.jsx',
@@ -33,11 +33,14 @@ function render({
             default: ({ children, ...props }) => React.createElement('a', props, children),
         },
         '../../../lib/event-config': { EVENT },
+        '../../../lib/events': require('../lib/events.js'),
         '../../../hooks/useEventClosed': { useEventClosed: () => closed },
         '../../../hooks/useKakaoSdk': { useKakaoSdk: () => ({ ready, error }) },
         '../../../components/footer': { Footer: () => null },
         '../../../components/icons': { IconPlay: () => null },
-        './event.module.css': { default: new Proxy({}, { get: (_, name) => String(name) }) },
+        '../prereg/event.module.css': {
+            default: new Proxy({}, { get: (_, name) => String(name) }),
+        },
     };
     runInNewContext(compiled, {
         exports: pageModule.exports,
@@ -75,7 +78,10 @@ test('신청 전의 두 신청 버튼과 참여 조회는 실제 카카오 리�
     assert.equal(enabled.length, 4);
     enabled.forEach((b) => b.props.onClick());
     assert.equal(calls.length, 4);
+    // 카카오 콘솔에 등록된 귀환 주소는 번호 주소로 옮긴 뒤에도 그대로다
     assert.ok(calls.every((c) => c.redirectUri === 'https://example.test/event/prereg'));
+    assert.match(html, /href="\/event"/);
+    assert.doesNotMatch(html, /종료된 이벤트/);
 });
 
 test('SDK 로딩 및 API 확인 중에는 중복 신청과 조회를 비활성화한다', () => {
@@ -101,6 +107,7 @@ test('마감 후 신규 신청은 닫고 기존 참여 현황 조회를 유지�
     const { html, buttons } = render({ closed: true });
     assert.doesNotMatch(html, />카카오로 신청하기</);
     assert.match(html, /이벤트 신청이 마감되었습니다/);
+    assert.match(html, /종료된 이벤트/);
     assert.equal(buttons.filter((b) => !b.props.disabled).length, 2);
     assert.ok(buttons.some((b) => b.props.disabled));
 });
@@ -136,7 +143,7 @@ test('당첨·취소·오류 안내와 개인정보 링크를 유지한다', () 
 
 test('마감 후에는 당첨자 발표 페이지로 안내하고, 당첨자에게 수령 안내 위치를 알려 준다', () => {
     const idle = render({ closed: true });
-    assert.match(idle.html, /href="\/event\/winners"/);
+    assert.match(idle.html, /href="\/event\/1\/winners"/);
     assert.match(idle.html, /당첨 확인하기/);
     const winner = render({
         closed: true,
@@ -144,6 +151,6 @@ test('마감 후에는 당첨자 발표 페이지로 안내하고, 당첨자에�
         status: { registered: true, entry_confirmed: true, closed: true, prize_rank: 2 },
     });
     assert.match(winner.html, /2등에 당첨되었습니다/);
-    assert.match(winner.html, /href="\/event\/winners"/);
+    assert.match(winner.html, /href="\/event\/1\/winners"/);
     assert.doesNotMatch(winner.html, /가입 시 등록한 연락처로 전달/);
 });
