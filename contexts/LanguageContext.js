@@ -1,18 +1,32 @@
 'use client';
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 
 const LanguageContext = createContext();
 
-export function LanguageProvider({ children, translations }) {
-    const [locale, setLocale] = useState('ko');
+const DEFAULT_LOCALE = 'ko';
+const listeners = new Set();
+// 이번 페이지에서 고른 언어 — localStorage 를 못 쓰는 환경에서도 전환은 되게 한다
+let chosenLocale = null;
 
-    // Load saved language preference from localStorage
-    useEffect(() => {
-        const savedLocale = localStorage.getItem('locale');
-        if (savedLocale && (savedLocale === 'ko' || savedLocale === 'en')) {
-            setLocale(savedLocale);
-        }
-    }, []);
+function subscribe(onChange) {
+    listeners.add(onChange);
+    return () => listeners.delete(onChange);
+}
+
+// 정적 HTML 은 'ko' 로 그려지고, hydration 뒤 저장된 언어로 바뀐다
+function readLocale() {
+    if (chosenLocale) return chosenLocale;
+    try {
+        const saved = localStorage.getItem('locale');
+        if (saved === 'ko' || saved === 'en') return saved;
+    } catch {
+        // 저장소 접근이 막힌 브라우저는 기본 언어로 둔다
+    }
+    return DEFAULT_LOCALE;
+}
+
+export function LanguageProvider({ children, translations }) {
+    const locale = useSyncExternalStore(subscribe, readLocale, () => DEFAULT_LOCALE);
 
     // Keep <html lang> in sync so locale-specific fonts/styles apply
     useEffect(() => {
@@ -21,8 +35,13 @@ export function LanguageProvider({ children, translations }) {
 
     // Save language preference to localStorage when it changes
     const changeLocale = (newLocale) => {
-        setLocale(newLocale);
-        localStorage.setItem('locale', newLocale);
+        chosenLocale = newLocale;
+        try {
+            localStorage.setItem('locale', newLocale);
+        } catch {
+            // 저장하지 못해도 이번 페이지의 전환은 유지한다
+        }
+        listeners.forEach((onChange) => onChange());
     };
 
     const t = (key) => {

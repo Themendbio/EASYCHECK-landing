@@ -92,23 +92,25 @@ export default function PreregEventPage() {
         }
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
-        if (!code) {
-            // 동의를 취소하면 code 없이 ?error=access_denied 로 돌아온다 — URL 을 정리하고 상황을 알린다
-            if (params.get('error')) {
-                window.history.replaceState(null, '', REDIRECT_PATH);
-                setCancelled(true);
-            }
-            return;
-        }
+        // 동의를 취소하면 code 없이 ?error=access_denied 로 돌아온다 — URL 을 정리하고 상황을 알린다
+        if (!code && !params.get('error')) return;
         // 코드는 일회용 — URL 에서 즉시 제거해 새로고침 재제출을 막는다
         window.history.replaceState(null, '', REDIRECT_PATH);
-        setPhase('loading');
-        submitCode(code)
-            .then((s) => {
-                setStatus(s);
+        // 당첨자 페이지와 같은 흐름 — 콜백 처리 결과를 상태에 반영한다
+        const check = async () => {
+            if (!code) {
+                setCancelled(true);
+                return;
+            }
+            setPhase('loading');
+            try {
+                setStatus(await submitCode(code));
                 setPhase('done');
-            })
-            .catch(() => setPhase('error'));
+            } catch {
+                setPhase('error');
+            }
+        };
+        check();
     }, []);
 
     // 카카오에서 돌아오면 화면은 최상단이라 결과가 폴드 아래에 있다 — 결과가 그려진 뒤 그 영역으로 이동시킨다

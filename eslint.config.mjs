@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Next 가 빌드 때 만든 라우트 타입 사본 — 손으로 고치는 코드가 아니다
+    "types/**",
   ]),
 ]);
 
