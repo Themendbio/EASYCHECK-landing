@@ -1,0 +1,268 @@
+/* 부스 쿠폰 화면 — 사전예약 페이지(event.module.css)의 색·글꼴·버튼 위에 쿠폰 그림과 단계 줄만 더한다. */
+
+.hero {
+    background: var(--ec-sky);
+    padding: 30px 22px 34px;
+}
+/* 안내 구역이 없는 화면은 하늘색 구역이 화면을 채워 아래가 비어 보이지 않게 한다 */
+.hero[data-view='loading'],
+.hero[data-view='subscribed'],
+.hero[data-view='expired'],
+.hero[data-view='used'],
+.hero[data-view='closed'],
+.hero[data-view='invalid_code'],
+.hero[data-view='error'] {
+    min-height: calc(100vh - 54px);
+    min-height: calc(100dvh - 54px);
+    padding-top: 56px;
+}
+.inner {
+    max-width: 400px;
+    margin: 0 auto;
+    min-width: 0;
+    text-align: center;
+}
+.mark {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--ec-blue);
+    color: #fff;
+}
+.mark[data-kind='info'] {
+    background: #fff;
+    border: 1.5px solid #b7c6d6;
+    color: var(--ec-muted);
+    font-size: 22px;
+    font-weight: 800;
+    font-style: normal;
+    line-height: 1;
+}
+.eyebrow {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ec-blue);
+}
+.hero .title {
+    margin: 0;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.hero .title[data-size='lg'] {
+    font-size: clamp(38px, 12.2vw, 52px);
+}
+.hero .title[data-size='md'] {
+    font-size: clamp(27px, 8.4vw, 34px);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+.title span {
+    display: block;
+}
+.desc {
+    max-width: 320px;
+    margin: 14px auto 0;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    /* 마지막 줄에 한 낱말만 남지 않게 줄 길이를 고르게 나눈다(지원하지 않는 브라우저는 그대로) */
+    text-wrap: balance;
+}
+.desc strong {
+    font-weight: 800;
+    white-space: nowrap; /* 날짜가 줄 사이에서 갈라지지 않게 */
+}
+
+/* 쿠폰 그림 — 절취선 위아래의 반원은 하늘색 원을 겹쳐 파인 것처럼 보이게 한다 */
+.ticket {
+    --stub: 116px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stub);
+    margin: 26px 0 0;
+    border-radius: 18px;
+    background: #103d80;
+    color: #fff;
+    text-align: left;
+    overflow: hidden;
+}
+.ticket::before,
+.ticket::after {
+    content: '';
+    position: absolute;
+    right: var(--stub);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ec-sky);
+    transform: translateX(50%);
+}
+.ticket::before {
+    top: -11px;
+}
+.ticket::after {
+    bottom: -11px;
+}
+.ticketMain {
+    min-width: 0;
+    padding: 22px 12px 22px 24px;
+}
+.ticketBrand {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #b9cbe6;
+}
+.ticketValue {
+    display: block;
+    margin-top: 8px;
+    font-size: 50px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+.ticketValue small {
+    margin-left: 3px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.ticketStub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 14px 8px;
+    border-left: 2px dashed rgba(255, 255, 255, 0.34);
+    text-align: center;
+}
+.stubLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b9cbe6;
+    word-break: keep-all;
+}
+.stubValue[data-kind='date'] {
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+.stubValue[data-kind='word'] {
+    font-size: 14px;
+    font-weight: 700;
+    word-break: keep-all;
+}
+.ticketCheck {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ec-ink);
+}
+/* 쓸 수 없는 쿠폰은 색을 빼 흐리게 — 글자는 읽을 수 있는 대비를 지킨다 */
+.ticket[data-tone='off'] {
+    background: #d5dee8;
+    color: #45546b;
+}
+.ticket[data-tone='off'] .ticketBrand {
+    color: #56657c;
+}
+.ticket[data-tone='off'] .ticketValue {
+    color: #6b7a90;
+}
+.ticket[data-tone='off'] .ticketStub {
+    border-left-color: rgba(69, 84, 107, 0.4);
+}
+
+.actions {
+    margin-top: 18px;
+}
+.note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--ec-muted);
+    text-align: center;
+    word-break: keep-all;
+}
+.actions a {
+    text-decoration: none;
+}
+
+.body {
+    max-width: 444px;
+    margin: 0 auto;
+    padding: 30px 22px 34px;
+}
+/* 단계 줄 — 번호 원을 세로 선으로 잇고, 끝낸 단계는 체크로 바꾼다 */
+.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.steps li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 0 0 24px;
+}
+.steps li:last-child {
+    padding-bottom: 0;
+}
+.steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 35px;
+    bottom: 5px;
+    width: 2px;
+    background: var(--ec-line);
+}
+.stepNo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ec-ink);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+}
+.steps li[data-done='true'] .stepNo {
+    background: var(--ec-blue);
+}
+.stepText {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 2px;
+}
+.stepText strong {
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+}
+.stepText small {
+    font-size: 13px;
+    color: var(--ec-muted);
+}

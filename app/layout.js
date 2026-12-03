@@ -22,6 +22,8 @@ export default function RootLayout({ children }) {
     // 페이지마다 자기 주소를 canonical로 선언한다(전부 홈으로 가리키면 하위 페이지가 색인에서 제외됨).
     const pathname = usePathname() || '/';
     const pageUrl = pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname.replace(/\/+$/, '')}`;
+    // 부스 쿠폰 페이지는 색인하지 않는다 — 경로 레이아웃의 noindex 메타와 어긋나지 않게 전역 값도 맞춘다
+    const robots = pathname.startsWith('/event/booth') ? 'noindex, nofollow' : 'index, follow';
     return (
         <html lang="ko">
             <head>
@@ -31,7 +33,7 @@ export default function RootLayout({ children }) {
                     name="keywords"
                     content="EASYCHECK, 이지체크, 수분 지수, 수분 관리, 스마트워치, PPG, 폭염, 건강관리"
                 />
-                <meta name="robots" content="index, follow" />
+                <meta name="robots" content={robots} />
                 <meta name="theme-color" content="#0068B7" />
                 <link rel="canonical" href={pageUrl} />
 
