@@ -3,32 +3,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { EVENT } from '../../../lib/event-config';
-import { boothView, formatKstDate } from '../../../lib/booth-coupon';
+import { boothView, formatKstDate, parseBoothReturn } from '../../../lib/booth-coupon';
 import { useKakaoSdk } from '../../../hooks/useKakaoSdk';
 import styles from '../prereg/event.module.css';
 import booth from './booth.module.css';
 
 const { REDIRECT_PATH, STORE_URL } = EVENT.BOOTH;
-// 카카오로 다녀오는 동안 부스 코드를 보관 — 돌아온 state 와 맞는지 확인한다
-const STORAGE_KEY = 'booth_code';
 // 닉네임이 매우 길어도 문장이 무너지지 않게 자른다
 const NICKNAME_MAX = 20;
-
-function storedCode() {
-    try {
-        return window.sessionStorage.getItem(STORAGE_KEY);
-    } catch {
-        return null;
-    }
-}
-
-function storeCode(code) {
-    try {
-        window.sessionStorage.setItem(STORAGE_KEY, code);
-    } catch {
-        // 저장이 막혀도 이동은 진행 — 돌아왔을 때 확인이 안 되면 안내 화면이 뜬다
-    }
-}
 
 async function submitBooth(code, boothCode) {
     const res = await fetch(`${EVENT.API_BASE}/events/booth`, {
@@ -139,7 +121,6 @@ function readLocation() {
         boothCode: null,
         response: null,
         failed: false,
-        mismatch: false,
         pendingCode: null,
     };
 
@@ -153,23 +134,18 @@ function readLocation() {
         }
     }
 
-    const code = params.get('code');
-    const state = params.get('state');
-    // QR로 처음 열림 — 주소의 c 가 부스 코드
-    if (!code && !state && !params.get('error'))
-        return { ...base, boothCode: params.get('c') || null };
-
-    // 카카오에서 돌아옴 — 주소를 정리해 새로고침으로 같은 코드를 두 번 보내지 않게 한다(c 만 남김)
-    const matched = Boolean(state) && state === storedCode();
-    window.history.replaceState(
-        null,
-        '',
-        matched ? `${REDIRECT_PATH}?c=${encodeURIComponent(state)}` : REDIRECT_PATH,
-    );
-    // state 가 없거나 보관해 둔 부스 코드와 다르면 서버를 부르지 않는다
-    if (!matched) return { ...base, mismatch: true };
-    // 동의 화면에서 취소하면 code 없이 error=access_denied 로 돌아온다 — 처음 화면으로
-    return { ...base, boothCode: state, pendingCode: code };
+    const { boothCode, pendingCode, returned } = parseBoothReturn(window.location.search);
+    if (returned) {
+        // 카카오에서 돌아옴 — 일회용 code·state 를 주소에서 지워 새로고침 재제출을 막는다(부스 코드만 남김)
+        window.history.replaceState(
+            null,
+            '',
+            boothCode ? `${REDIRECT_PATH}?c=${encodeURIComponent(boothCode)}` : REDIRECT_PATH,
+        );
+    }
+    // state 가 없으면 부스 코드가 없어 안내 화면 — 코드가 맞는지는 서버가 판정한다
+    // 동의 화면에서 취소하면 code 없이 error=access_denied 로 돌아온다 — pendingCode 가 없어 처음 화면
+    return { ...base, boothCode, pendingCode };
 }
 
 export default function BoothCouponPage() {
@@ -197,7 +173,6 @@ export default function BoothCouponPage() {
 
     const startKakao = () => {
         if (!ready || !boothCode) return;
-        storeCode(boothCode);
         window.Kakao.Auth.authorize({
             redirectUri: `${window.location.origin}${REDIRECT_PATH}`,
             state: boothCode,

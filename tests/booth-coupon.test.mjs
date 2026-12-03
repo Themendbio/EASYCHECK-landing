@@ -1,7 +1,7 @@
 // 부스 쿠폰 페이지의 화면 결정(boothView)과 KST 날짜 표기(formatKstDate)를 검사한다.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boothView, formatKstDate } from '../lib/booth-coupon.js';
+import { boothView, formatKstDate, parseBoothReturn } from '../lib/booth-coupon.js';
 
 const FREE = '2027-01-17T23:59:59+09:00';
 const JOIN = '2027-01-31T23:59:59+09:00';
@@ -75,4 +75,45 @@ test('boothView: 날짜가 필요한 상태에 날짜가 없으면 error', () =>
         boothView(res('subscribed', { free_until: null, join_by: null }), ok),
         'subscribed',
     );
+});
+
+test('parseBoothReturn: c 만 있으면 처음 진입', () => {
+    assert.deepEqual(parseBoothReturn('?c=X'), {
+        boothCode: 'X',
+        pendingCode: null,
+        returned: false,
+    });
+});
+
+test('parseBoothReturn: code 와 state 가 있으면 state 가 부스 코드', () => {
+    assert.deepEqual(parseBoothReturn('?code=K&state=X'), {
+        boothCode: 'X',
+        pendingCode: 'K',
+        returned: true,
+    });
+});
+
+test('parseBoothReturn: state 가 없거나 비면 부스 코드·인가 코드 모두 없음', () => {
+    assert.deepEqual(parseBoothReturn('?code=K'), {
+        boothCode: null,
+        pendingCode: null,
+        returned: true,
+    });
+    assert.deepEqual(parseBoothReturn('?code=K&state='), {
+        boothCode: null,
+        pendingCode: null,
+        returned: true,
+    });
+});
+
+test('parseBoothReturn: 동의 취소는 부스 코드만 남긴다', () => {
+    assert.deepEqual(parseBoothReturn('?error=access_denied&state=X'), {
+        boothCode: 'X',
+        pendingCode: null,
+        returned: true,
+    });
+});
+
+test('parseBoothReturn: 아무것도 없으면 부스 코드 없음', () => {
+    assert.deepEqual(parseBoothReturn(''), { boothCode: null, pendingCode: null, returned: false });
 });
