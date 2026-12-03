@@ -1,31 +1,86 @@
 'use client';
-// 이벤트 목록 — 진행 중인 이벤트를 카드로 보여주고 상세 페이지로 연결한다.
+// 이벤트 목록 — 진행 중과 종료를 한 화면의 두 구역으로 보여 주고 번호 주소의 상세로 연결한다.
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { useEventClosed } from '../../hooks/useEventClosed';
-import { EVENT } from '../../lib/event-config';
-import { Reveal } from '../../components/ui/Reveal';
+import { useEventBoard } from '../../hooks/useEventClosed';
+import { eventPath, formatPeriod, winnersPath } from '../../lib/events';
 import { Footer } from '../../components/footer';
+import { IconChevronRight, IconClock } from '../../components/icons';
 
-// 이벤트가 늘어나면 이 배열에만 추가하면 목록이 확장된다.
-const EVENTS = [
-    {
-        slug: '/event/prereg',
-        period: `2026년 8월 19일 ~ ${EVENT.DEADLINE_LABEL}`,
-        title: 'EASYCHECK 경품 이벤트',
-        summary: `이벤트에 신청하고 같은 카카오 계정으로 앱 가입과 기본 정보 입력을 완료하면 추첨 대상이 됩니다. 당첨자 발표는 ${EVENT.ANNOUNCEMENT_LABEL}입니다.`,
-        // 마감 뒤에는 당첨자 발표 페이지로 잇는다
-        closedSlug: EVENT.WINNERS_PATH,
-        closedSummary:
-            '이벤트가 종료되었습니다. 신청한 카카오 계정으로 로그인해 당첨 여부를 확인하세요.',
-        image: '/images/prize-watch.webp',
-        imageAlt: '갤럭시 워치8',
-        prizes: EVENT.PRIZES,
-    },
-];
+// 카드 한 장 — 사진·제목·기간만 담는다. 진행 중은 남은 날을, 종료는 흑백 사진과 '종료'를 붙인다.
+function EventCard({ event, ended }) {
+    return (
+        <li className="overflow-hidden rounded-2xl border border-border bg-white">
+            <Link
+                href={eventPath(event.no)}
+                className="focus-ring group flex items-center gap-4 p-4 lg:gap-6 lg:p-5"
+            >
+                <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-lg border border-border bg-white p-2 lg:h-[112px] lg:w-[112px]">
+                    <img
+                        src={event.image}
+                        alt={event.imageAlt}
+                        loading="lazy"
+                        className={`h-full w-full object-contain ${ended ? 'opacity-60 grayscale' : ''}`}
+                    />
+                </div>
+                <div className="min-w-0 flex-1">
+                    {ended ? (
+                        <span className="inline-flex items-center rounded-md border border-border-strong px-2 py-0.5 text-[12px] font-bold text-text-tertiary">
+                            종료
+                        </span>
+                    ) : (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-brand-primary px-2 py-1 text-[12px] font-bold text-white">
+                            <IconClock size={13} strokeWidth={2.4} />
+                            {event.daysLeft === 0 ? '오늘 종료' : `D-${event.daysLeft}`}
+                        </span>
+                    )}
+                    <h3
+                        className={`mt-2 text-[17px] leading-[1.35] font-bold tracking-[-0.025em] lg:text-[20px] ${
+                            ended ? 'text-text-secondary' : 'text-text-primary'
+                        }`}
+                        style={{ wordBreak: 'keep-all' }}
+                    >
+                        {event.title}
+                    </h3>
+                    <p className="mt-1 text-[13px] font-medium text-text-tertiary tabular-nums lg:text-[14px]">
+                        {formatPeriod(event)}
+                    </p>
+                </div>
+                <IconChevronRight
+                    size={20}
+                    className="shrink-0 text-text-disabled transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+            </Link>
+            {ended && event.hasWinners && (
+                <Link
+                    href={winnersPath(event.no)}
+                    className="focus-ring flex min-h-[48px] items-center justify-center border-t border-border text-[14px] font-bold text-brand-primary transition-colors duration-150 hover:bg-bg-subtle"
+                >
+                    당첨자 발표
+                </Link>
+            )}
+        </li>
+    );
+}
+
+// 구역 제목 — 이름 옆에 개수를 붙여 비었는지 바로 보이게 한다
+function SectionHeading({ id, label, count, aria }) {
+    return (
+        <h2
+            id={id}
+            aria-label={aria}
+            className="flex items-baseline gap-2 text-[19px] font-bold tracking-[-0.025em] text-text-primary lg:text-[22px]"
+        >
+            {label}
+            <span className="text-[16px] font-bold text-text-tertiary tabular-nums lg:text-[18px]">
+                {count}
+            </span>
+        </h2>
+    );
+}
 
 export default function EventListPage() {
-    const closed = useEventClosed();
+    const { ongoing, ended } = useEventBoard();
     useEffect(() => {
         document.title = 'EASYCHECK 이벤트';
     }, []);
@@ -57,79 +112,42 @@ export default function EventListPage() {
                 </div>
             </section>
 
-            <div className="mx-auto max-w-[960px] container-x py-12 lg:py-16">
-                <ul className="space-y-6">
-                    {EVENTS.map((e) => (
-                        <Reveal as="li" y={16} key={e.slug}>
-                            <Link
-                                href={closed ? e.closedSlug : e.slug}
-                                className="focus-ring group grid gap-5 rounded-2xl border border-border bg-white p-5 transition-colors duration-150 hover:border-border-strong lg:grid-cols-[260px_1fr] lg:gap-7 lg:p-6"
-                            >
-                                {/* 썸네일 — 흰 배경 제품 사진이라 카드와 같은 흰 타일에 담아 경계를 없앤다.
-                                    바깥 24px · 패딩 20px 이므로 안쪽 반경은 작게(6px) 잡아 모서리를 동심원으로 맞춘다 */}
-                                <div className="flex h-[150px] items-center justify-center rounded-sm border border-border bg-white p-4 lg:h-[170px]">
-                                    <img
-                                        src={e.image}
-                                        alt={e.imageAlt}
-                                        loading="lazy"
-                                        className="h-full w-full object-contain text-[12px] text-text-tertiary"
-                                    />
-                                </div>
+            <div className="mx-auto max-w-[960px] container-x py-10 lg:py-14">
+                <section aria-labelledby="ongoing-heading">
+                    <SectionHeading
+                        id="ongoing-heading"
+                        label="진행 중"
+                        count={ongoing.length}
+                        aria={`진행 중 이벤트 ${ongoing.length}개`}
+                    />
+                    {ongoing.length > 0 ? (
+                        <ul className="mt-4 space-y-4">
+                            {ongoing.map((e) => (
+                                <EventCard key={e.no} event={e} ended={false} />
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="mt-4 rounded-2xl bg-bg-subtle px-5 py-7 text-center text-[14px] text-text-tertiary lg:text-[15px]">
+                            진행 중인 이벤트가 없습니다.
+                        </p>
+                    )}
+                </section>
 
-                                <div className="min-w-0">
-                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                                        <span className="inline-flex items-center rounded-md bg-success/10 px-2.5 py-1 text-[12px] font-bold text-success">
-                                            {closed ? '당첨자 발표' : '접수 중'}
-                                        </span>
-                                        <span className="text-[13px] font-medium text-text-tertiary">
-                                            {e.period}
-                                        </span>
-                                    </div>
-
-                                    <h2
-                                        className="mt-3 text-[21px] font-bold tracking-[-0.025em] text-text-primary lg:text-[25px]"
-                                        style={{ wordBreak: 'keep-all' }}
-                                    >
-                                        {e.title}
-                                    </h2>
-                                    <p
-                                        className="mt-2 text-[14px] leading-[1.7] text-text-secondary lg:text-[15px]"
-                                        style={{ wordBreak: 'keep-all' }}
-                                    >
-                                        {closed ? e.closedSummary : e.summary}
-                                    </p>
-
-                                    <ul className="mt-4 flex flex-wrap gap-2">
-                                        {e.prizes.map((p) => (
-                                            <li
-                                                key={p.rank}
-                                                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-subtle px-3 py-1.5 text-[12.5px] text-text-secondary"
-                                            >
-                                                <span className="font-bold text-brand-primary">
-                                                    {p.rank}등
-                                                </span>
-                                                <span className="font-medium">{p.name}</span>
-                                                <span className="text-text-tertiary">
-                                                    {p.count}명
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-
-                                    <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-bold text-brand-primary">
-                                        자세히 보기
-                                        <span
-                                            aria-hidden="true"
-                                            className="transition-transform duration-200 group-hover:translate-x-1"
-                                        >
-                                            →
-                                        </span>
-                                    </span>
-                                </div>
-                            </Link>
-                        </Reveal>
-                    ))}
-                </ul>
+                {ended.length > 0 && (
+                    <section aria-labelledby="ended-heading" className="mt-10 lg:mt-14">
+                        <SectionHeading
+                            id="ended-heading"
+                            label="종료"
+                            count={ended.length}
+                            aria={`종료된 이벤트 ${ended.length}개`}
+                        />
+                        <ul className="mt-4 space-y-4">
+                            {ended.map((e) => (
+                                <EventCard key={e.no} event={e} ended />
+                            ))}
+                        </ul>
+                    </section>
+                )}
             </div>
             <Footer />
         </main>

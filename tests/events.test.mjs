@@ -6,6 +6,8 @@ import { EVENT } from '../lib/event-config.js';
 import {
     EVENTS,
     LEGACY_PATHS,
+    boardFromSnapshot,
+    boardSnapshot,
     canonicalPath,
     daysLeft,
     endedKey,
@@ -136,4 +138,21 @@ test('공개 이벤트마다 상세 화면이, 당첨자 발표가 있는 이벤
         registered.filter((r) => r.hasWinners).map((r) => r.no),
         EVENTS.filter((e) => e.hasWinners).map((e) => e.no),
     );
+});
+
+test('목록 스냅샷은 종료 여부나 한국 날짜가 바뀔 때만 달라지고, 풀면 남은 날이 붙은 두 구역이 된다', () => {
+    const noon = boardSnapshot(at('2026-10-28T12:00:00+09:00'));
+    assert.equal(boardSnapshot(at('2026-10-28T23:59:59+09:00')), noon);
+    assert.notEqual(boardSnapshot(at('2026-10-29T00:00:00+09:00')), noon);
+    const open = boardFromSnapshot(noon);
+    assert.deepEqual(nos(open.ongoing), [1]);
+    assert.equal(open.ongoing[0].daysLeft, 3);
+    assert.deepEqual(open.ended, []);
+    // 종료일 밤 — 날짜는 같아도 종료 시각을 넘으면 스냅샷이 달라진다
+    const lastNight = boardSnapshot(at('2026-10-31T23:59:59+09:00'));
+    const justAfter = boardSnapshot(at('2026-10-31T23:59:59.001+09:00'));
+    assert.notEqual(lastNight, justAfter);
+    assert.equal(boardFromSnapshot(lastNight).ongoing[0].daysLeft, 0);
+    assert.deepEqual(nos(boardFromSnapshot(justAfter).ended), [1]);
+    assert.deepEqual(boardFromSnapshot(justAfter).ongoing, []);
 });
