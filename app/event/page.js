@@ -46,9 +46,10 @@ function EventCard({ event, ended }) {
                         {formatPeriod(event)}
                     </p>
                 </div>
+                {/* 폰 너비에서는 제목 한 줄을 지키려고 화살표를 숨긴다 */}
                 <IconChevronRight
                     size={20}
-                    className="shrink-0 text-text-disabled transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="hidden shrink-0 text-text-disabled transition-transform duration-200 group-hover:translate-x-0.5 lg:block"
                 />
             </Link>
             {ended && event.hasWinners && (
