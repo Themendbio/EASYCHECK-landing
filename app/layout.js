@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import ko from '../locales/ko.json';
 import en from '../locales/en.json';
+import { canonicalPath } from '../lib/events';
 
 const translations = {
     ko,
@@ -20,8 +21,10 @@ const SITE_DESCRIPTION =
 
 export default function RootLayout({ children }) {
     // 페이지마다 자기 주소를 canonical로 선언한다(전부 홈으로 가리키면 하위 페이지가 색인에서 제외됨).
+    // 번호 주소로 옮긴 옛 이벤트 주소는 새 주소를 가리킨다.
     const pathname = usePathname() || '/';
-    const pageUrl = pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname.replace(/\/+$/, '')}`;
+    const canonical = canonicalPath(pathname);
+    const pageUrl = canonical === '/' ? `${SITE_URL}/` : `${SITE_URL}${canonical}`;
     // 부스 쿠폰 페이지는 색인하지 않는다 — 경로 레이아웃의 noindex 메타와 어긋나지 않게 전역 값도 맞춘다
     const robots = pathname.startsWith('/event/booth') ? 'noindex, nofollow' : 'index, follow';
     return (

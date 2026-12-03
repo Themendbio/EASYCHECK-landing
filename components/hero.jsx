@@ -1,9 +1,11 @@
 'use client';
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { IconMenu, IconPlay, IconCheck, IconChevronRight } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ContactModal } from './contact-modal';
 import { EVENT } from '../lib/event-config';
+import { eventPath } from '../lib/events';
 
 // Nav
 function Nav() {
@@ -25,12 +27,12 @@ function Nav() {
 
                 {/* Desktop links */}
                 <nav className="hidden lg:flex items-center gap-4" aria-label="주요 메뉴">
-                    <a
+                    <Link
                         href="/event"
                         className="text-[14px] font-semibold text-text-secondary hover:text-text-primary transition-colors duration-200 px-1 py-1 rounded focus-ring"
                     >
                         {t('nav.event')}
-                    </a>
+                    </Link>
 
                     {/* Language Switcher */}
                     <div className="flex items-center gap-1 bg-bg-subtle rounded-lg p-1">
@@ -86,13 +88,13 @@ function Nav() {
                     className="lg:hidden border-t border-border bg-white container-x py-4 flex flex-col gap-3"
                     aria-label="주요 메뉴"
                 >
-                    <a
+                    <Link
                         href="/event"
                         onClick={() => setOpen(false)}
                         className="text-[15px] font-semibold text-text-primary py-2 rounded focus-ring"
                     >
                         {t('nav.event')}
-                    </a>
+                    </Link>
 
                     <div className="flex items-center gap-1 bg-bg-subtle rounded-lg p-1 self-start">
                         <button
@@ -218,7 +220,7 @@ function Hero() {
                             <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
                                 {/* 주 버튼 — 사전예약(출시 전) / Google Play(출시 후) */}
                                 <a
-                                    href={prereg ? '/event/prereg' : EVENT.PLAY_STORE_URL}
+                                    href={prereg ? eventPath(1) : EVENT.PLAY_STORE_URL}
                                     aria-label={ctaLabel}
                                     className="
                     inline-flex items-center justify-center gap-2.5
