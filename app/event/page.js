@@ -7,7 +7,7 @@ import { eventPath, formatPeriod, winnersPath } from '../../lib/events';
 import { Footer } from '../../components/footer';
 import { IconChevronRight, IconClock } from '../../components/icons';
 
-// 카드 한 장 — 사진·제목·기간만 담는다. 진행 중은 남은 날을, 종료는 흑백 사진과 '종료'를 붙인다.
+// 카드 한 장 — 사진·제목·기간만 담는다. 진행 중은 남은 날을 붙이고, 종료는 사진을 흑백으로 눌러 준다.
 function EventCard({ event, ended }) {
     return (
         <li className="overflow-hidden rounded-2xl border border-border bg-white">
@@ -24,18 +24,15 @@ function EventCard({ event, ended }) {
                     />
                 </div>
                 <div className="min-w-0 flex-1">
-                    {ended ? (
-                        <span className="inline-flex items-center rounded-md border border-border-strong px-2 py-0.5 text-[12px] font-bold text-text-tertiary">
-                            종료
-                        </span>
-                    ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-brand-primary px-2 py-1 text-[12px] font-bold text-white">
+                    {/* 종료 여부는 구역 제목과 흑백 사진이 말해 주므로 카드에는 남은 날만 붙인다 */}
+                    {!ended && (
+                        <span className="mb-2 inline-flex items-center gap-1 rounded-md bg-brand-primary px-2 py-1 text-[12px] font-bold text-white">
                             <IconClock size={13} strokeWidth={2.4} />
                             {event.daysLeft === 0 ? '오늘 종료' : `D-${event.daysLeft}`}
                         </span>
                     )}
                     <h3
-                        className={`mt-2 text-[17px] leading-[1.35] font-bold tracking-[-0.025em] lg:text-[20px] ${
+                        className={`text-[17px] leading-[1.35] font-bold tracking-[-0.025em] lg:text-[20px] ${
                             ended ? 'text-text-secondary' : 'text-text-primary'
                         }`}
                         style={{ wordBreak: 'keep-all' }}

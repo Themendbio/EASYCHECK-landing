@@ -44,7 +44,8 @@ test('지금(12/4)은 진행 중이 비어 있고 종료 구역에 경품 이벤
     assert.match(html, /href="\/event\/1"/);
     assert.match(html, /EASYCHECK 경품 이벤트/);
     assert.match(html, /2026\.08\.19 ~ 10\.31/);
-    assert.match(html, />종료</);
+    // '종료'는 구역 제목에만 있고 카드에 다시 붙이지 않는다
+    assert.equal(html.match(/>종료</g)?.length, 1);
     assert.match(html, /href="\/event\/1\/winners"[^>]*>당첨자 발표/);
     assert.doesNotMatch(html, /D-\d|오늘 종료/);
 });
