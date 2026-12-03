@@ -1,7 +1,12 @@
 // 부스 쿠폰 페이지의 화면 결정(boothView)과 KST 날짜 표기(formatKstDate)를 검사한다.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boothView, formatKstDate, parseBoothReturn } from '../lib/booth-coupon.js';
+import {
+    boothView,
+    formatKstDate,
+    isBoothResponse,
+    parseBoothReturn,
+} from '../lib/booth-coupon.js';
 
 const FREE = '2027-01-17T23:59:59+09:00';
 const JOIN = '2027-01-31T23:59:59+09:00';
@@ -116,4 +121,11 @@ test('parseBoothReturn: 동의 취소는 부스 코드만 남긴다', () => {
 
 test('parseBoothReturn: 아무것도 없으면 부스 코드 없음', () => {
     assert.deepEqual(parseBoothReturn(''), { boothCode: null, pendingCode: null, returned: false });
+});
+
+test('isBoothResponse: 객체만 응답으로 인정', () => {
+    assert.equal(isBoothResponse(res('registered')), true);
+    assert.equal(isBoothResponse({}), true);
+    for (const bad of [null, undefined, 'ok', 1, true, []])
+        assert.equal(isBoothResponse(bad), false);
 });

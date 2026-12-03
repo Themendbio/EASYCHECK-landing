@@ -1,9 +1,14 @@
 'use client';
 // 전시 부스 QR로 열리는 쿠폰 등록 화면 — 카카오 로그인 뒤 서버 결과에 따라 화면 하나를 보여 준다.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { EVENT } from '../../../lib/event-config';
-import { boothView, formatKstDate, parseBoothReturn } from '../../../lib/booth-coupon';
+import {
+    boothView,
+    formatKstDate,
+    isBoothResponse,
+    parseBoothReturn,
+} from '../../../lib/booth-coupon';
 import { useKakaoSdk } from '../../../hooks/useKakaoSdk';
 import styles from '../prereg/event.module.css';
 import booth from './booth.module.css';
@@ -23,7 +28,9 @@ async function submitBooth(code, boothCode) {
         }),
     });
     if (!res.ok) throw new Error(`booth failed: ${res.status}`);
-    return res.json();
+    const body = await res.json();
+    if (!isBoothResponse(body)) throw new Error('booth response invalid');
+    return body;
 }
 
 // 개발 모드 전용 미리보기 값 — 운영 빌드에서는 호출하는 분기와 함께 제거된다
@@ -156,17 +163,29 @@ export default function BoothCouponPage() {
     const [fetched, setFetched] = useState(null);
     const [requestFailed, setRequestFailed] = useState(false);
 
+    // 개발 모드 strict mode 는 마운트 effect 를 두 번 돌린다 — 주소 읽기·정리는 한 번만
+    const readOnce = useRef(false);
+
     useEffect(() => {
+        if (readOnce.current) return;
+        readOnce.current = true;
         // 정적 export 라 주소는 마운트 뒤에만 읽을 수 있다
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setInit(readLocation());
     }, []);
 
     useEffect(() => {
         if (!init?.pendingCode) return;
+        let cancelled = false;
         submitBooth(init.pendingCode, init.boothCode)
-            .then(setFetched)
-            .catch(() => setRequestFailed(true));
+            .then((r) => {
+                if (!cancelled) setFetched(r);
+            })
+            .catch(() => {
+                if (!cancelled) setRequestFailed(true);
+            });
+        return () => {
+            cancelled = true;
+        };
     }, [init]);
 
     const boothCode = init?.boothCode ?? null;

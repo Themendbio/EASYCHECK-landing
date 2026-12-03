@@ -45,6 +45,7 @@
 }
 .legal {
     margin: 40px 0 0;
+    word-break: keep-all;
 }
 .mainAction:disabled {
     opacity: 0.5;
