@@ -218,6 +218,35 @@ function PersonaCardLg({ persona, index, total }) {
     );
 }
 
+// 트랙 양옆에 절대배치 — 평소엔 숨고 트랙 호버/포커스 시 나타남
+function ArrowBtn({ dir, onClick, disabled, label }) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            aria-label={label}
+            className={`
+        focus-ring absolute top-1/2 -translate-y-1/2 z-10
+        grid place-items-center rounded-full bg-white border border-border
+        text-text-primary shadow-lg transition-all duration-200 ease-out
+        hover:border-brand-primary hover:text-brand-primary
+        disabled:opacity-0 disabled:pointer-events-none
+        opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
+        ${dir === 'prev' ? 'left-[14px]' : 'right-[14px]'}
+      `}
+            style={{ width: '52px', height: '52px' }}
+        >
+            <IconChevronRight
+                size={22}
+                strokeWidth={2.2}
+                aria-hidden="true"
+                style={{ transform: dir === 'prev' ? 'rotate(180deg)' : 'none' }}
+            />
+        </button>
+    );
+}
+
 // 데스크탑(lg+): 버튼 제어 가로 스크롤 캐러셀 — 작은 세로 카드들이 스냅 스크롤
 function PersonaCarousel({ personas }) {
     const { t } = useLanguage();
@@ -292,33 +321,6 @@ function PersonaCarousel({ personas }) {
             next();
         }
     };
-
-    // 트랙 양옆에 절대배치 — 평소엔 숨고 트랙 호버/포커스 시 나타남
-    const ArrowBtn = ({ dir, onClick, disabled, label }) => (
-        <button
-            type="button"
-            onClick={onClick}
-            disabled={disabled}
-            aria-label={label}
-            className={`
-        focus-ring absolute top-1/2 -translate-y-1/2 z-10
-        grid place-items-center rounded-full bg-white border border-border
-        text-text-primary shadow-lg transition-all duration-200 ease-out
-        hover:border-brand-primary hover:text-brand-primary
-        disabled:opacity-0 disabled:pointer-events-none
-        opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
-        ${dir === 'prev' ? 'left-[14px]' : 'right-[14px]'}
-      `}
-            style={{ width: '52px', height: '52px' }}
-        >
-            <IconChevronRight
-                size={22}
-                strokeWidth={2.2}
-                aria-hidden="true"
-                style={{ transform: dir === 'prev' ? 'rotate(180deg)' : 'none' }}
-            />
-        </button>
-    );
 
     return (
         <section
