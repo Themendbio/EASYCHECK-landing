@@ -1,0 +1,54 @@
+/* 부스 쿠폰 화면 — 사전예약 페이지(event.module.css)의 색·글꼴 위에 한 화면 레이아웃만 더한다. */
+
+.screen {
+    min-height: calc(100vh - 62px);
+    min-height: calc(100dvh - 62px);
+    background: var(--ec-sky);
+    padding: 56px 24px 40px;
+}
+.inner {
+    max-width: 420px;
+    margin: 0 auto;
+    min-width: 0;
+}
+.head {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ec-blue);
+}
+.screen .big {
+    margin: 0;
+    font-size: clamp(32px, 10.5vw, 48px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.desc {
+    margin: 18px 0 0;
+    font-size: 16px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.actions {
+    margin-top: 32px;
+}
+.note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--ec-muted);
+    text-align: center;
+    word-break: keep-all;
+}
+.legal {
+    margin: 40px 0 0;
+}
+.mainAction:disabled {
+    opacity: 0.5;
+}
+a.mainAction {
+    text-decoration: none;
+}
