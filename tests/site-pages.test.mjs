@@ -18,6 +18,7 @@ test('여섯 페이지 모두 자리표시가 남지 않게 채워진다', () =>
         assert.ok(html.length > 5000, `${page}/${lang}`);
         assert.doesNotMatch(html, /\{\{|\}\}/, `${page}/${lang}`);
         assert.doesNotMatch(html, /(src|href|poster)="(#|)"/, `${page}/${lang} 빈 주소`);
+        assert.doesNotMatch(html, /YYYY/, `${page}/${lang} 정해지지 않은 날짜 표기`);
     });
 });
 
