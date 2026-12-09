@@ -297,7 +297,7 @@ class Component extends PageLogic {
     if (reduce || !('IntersectionObserver' in window)) return;
     root.classList.add('anim');
     var count = function (el) {
-      var to = parseFloat(el.getAttribute('data-to')), t0 = performance.now(), dur = 1600;
+      var to = parseFloat(String(el.getAttribute('data-to')).replace(/,/g, '')), t0 = performance.now(), dur = 1600;
       var step = function (t) {
         var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         el.textContent = (to >= 1000 ? Math.round(to * e).toLocaleString('en-US') : String(Math.round(to * e)));
