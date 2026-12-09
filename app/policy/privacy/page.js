@@ -12,13 +12,13 @@ export default function PrivacyPolicyPage() {
     return (
         <article className="mx-auto max-w-3xl container-x py-12 lg:py-16">
             <PolicyNav />
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-primary mb-2">
+            <p className="flex items-center gap-3 text-[14px] font-semibold text-ec-blue mb-4 before:block before:h-[1.5px] before:w-11 before:bg-current before:content-['']">
                 주식회사 더멘드바이오시뮬레이터
             </p>
-            <h1 className="text-[26px] lg:text-[32px] font-bold text-text-primary leading-[1.3] mb-2">
+            <h1 className="text-[30px] lg:text-[40px] font-bold tracking-[-0.04em] text-ec-ink leading-[1.25] mb-3">
                 EASYCHECK 개인정보 처리방침
             </h1>
-            <p className="text-[13px] text-text-tertiary mb-8">
+            <p className="text-[13px] text-ec-muted mb-8">
                 개정 사전고지 · 버전 1.5 · 고지일 2026년 11월 10일 · 시행일 2026년 11월 17일
             </p>
 
@@ -533,7 +533,7 @@ export default function PrivacyPolicyPage() {
                 </Small>
             </Article>
 
-            <div className="mt-12 pt-6 border-t border-border text-[13px] text-text-tertiary leading-[1.8]">
+            <div className="mt-12 pt-6 border-t border-ec-line text-[13px] text-ec-muted leading-[1.8]">
                 <p className="m-0">
                     주식회사 더멘드바이오시뮬레이터 &nbsp;·&nbsp; 사업자등록번호: 170-87-02647
                 </p>
@@ -543,7 +543,7 @@ export default function PrivacyPolicyPage() {
                 <p className="mt-4">
                     <Link
                         href="/policy/account-deletion"
-                        className="text-brand-primary hover:underline focus-ring rounded-sm"
+                        className="text-ec-blue hover:underline focus-ring rounded-sm"
                     >
                         계정 및 데이터 삭제 안내 →
                     </Link>
@@ -558,7 +558,7 @@ export default function PrivacyPolicyPage() {
 function Article({ title, children }) {
     return (
         <section className="mt-10">
-            <h2 className="text-[18px] lg:text-[20px] font-semibold text-text-primary mb-3">
+            <h2 className="text-[19px] lg:text-[22px] font-bold tracking-[-0.03em] text-ec-ink mb-3">
                 {title}
             </h2>
             {children}
@@ -569,7 +569,7 @@ function Article({ title, children }) {
 function P({ children }) {
     return (
         <p
-            className="text-[15px] text-text-secondary leading-[1.7] mb-3"
+            className="text-[15px] text-ec-muted leading-[1.7] mb-3"
             style={{ wordBreak: 'keep-all' }}
         >
             {children}
@@ -578,13 +578,13 @@ function P({ children }) {
 }
 
 function SubTitle({ children }) {
-    return <h3 className="text-[15px] font-semibold text-text-primary mt-5 mb-2">{children}</h3>;
+    return <h3 className="text-[15px] font-semibold text-ec-ink mt-5 mb-2">{children}</h3>;
 }
 
 function Small({ children }) {
     return (
         <p
-            className="text-[13px] text-text-tertiary leading-[1.6] mt-2"
+            className="text-[13px] text-ec-muted leading-[1.6] mt-2"
             style={{ wordBreak: 'keep-all' }}
         >
             {children}
@@ -595,7 +595,7 @@ function Small({ children }) {
 function NumList({ items, ordered = true }) {
     if (ordered) {
         return (
-            <ol className="list-decimal pl-5 space-y-2 text-[15px] text-text-secondary leading-[1.7]">
+            <ol className="list-decimal pl-5 space-y-2 text-[15px] text-ec-muted leading-[1.7]">
                 {items.map((it, i) => (
                     <li key={i} style={{ wordBreak: 'keep-all' }}>
                         {it}
@@ -609,7 +609,7 @@ function NumList({ items, ordered = true }) {
             {items.map((it, i) => (
                 <p
                     key={i}
-                    className="text-[15px] text-text-secondary leading-[1.7]"
+                    className="text-[15px] text-ec-muted leading-[1.7]"
                     style={{ wordBreak: 'keep-all' }}
                 >
                     {it}
@@ -621,7 +621,7 @@ function NumList({ items, ordered = true }) {
 
 function BulletList({ items }) {
     return (
-        <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-text-secondary leading-[1.7]">
+        <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-ec-muted leading-[1.7]">
             {items.map((it, i) => (
                 <li key={i} style={{ wordBreak: 'keep-all' }}>
                     {it}
@@ -636,11 +636,11 @@ function Table({ head, rows }) {
         <div className="overflow-x-auto my-4">
             <table className="w-full border-collapse text-[14px]">
                 <thead>
-                    <tr className="bg-bg-subtle">
+                    <tr className="bg-ec-soft">
                         {head.map((h, i) => (
                             <th
                                 key={i}
-                                className="border border-border px-3 py-2 text-left font-semibold text-text-primary align-top"
+                                className="border border-ec-line px-3 py-2 text-left font-semibold text-ec-ink align-top"
                             >
                                 {h}
                             </th>
@@ -653,7 +653,7 @@ function Table({ head, rows }) {
                             {row.map((cell, c) => (
                                 <td
                                     key={c}
-                                    className="border border-border px-3 py-2 text-text-secondary align-top"
+                                    className="border border-ec-line px-3 py-2 text-ec-muted align-top"
                                     style={{ wordBreak: 'keep-all' }}
                                 >
                                     {cell}
@@ -669,10 +669,10 @@ function Table({ head, rows }) {
 
 function Callout({ title, children }) {
     return (
-        <div className="bg-bg-subtle border border-border rounded-lg px-5 py-4 my-6">
-            <p className="text-[13px] font-semibold text-text-primary mb-1">[{title}]</p>
+        <div className="bg-ec-soft border border-ec-line rounded-2xl px-5 py-4 my-6">
+            <p className="text-[13px] font-semibold text-ec-ink mb-1">[{title}]</p>
             <p
-                className="text-[14px] text-text-secondary leading-[1.7] m-0"
+                className="text-[14px] text-ec-muted leading-[1.7] m-0"
                 style={{ wordBreak: 'keep-all' }}
             >
                 {children}
