@@ -67,7 +67,7 @@ export function SiteHeader({ chrome }) {
         };
     }, [open]);
     const links = (onNavigate) =>
-        chrome.nav.map((item) => (
+        [...chrome.nav, ...(chrome.event ? [chrome.event] : [])].map((item) => (
             <Link
                 key={item.href}
                 href={item.href}
