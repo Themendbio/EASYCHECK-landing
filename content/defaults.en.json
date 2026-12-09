@@ -1,0 +1,636 @@
+{
+ "global": {
+  "email": {
+   "label": "대표 이메일",
+   "value": "themend_contact@mendbiosim.com"
+  },
+  "addr": {
+   "label": "주소",
+   "value": "Room 404, 29 Sinchonyeok-ro, Seodaemun-gu, Seoul, Republic of Korea"
+  },
+  "bizno": {
+   "label": "사업자등록번호",
+   "value": "170-87-02647"
+  },
+  "ecomno": {
+   "label": "통신판매업 신고번호",
+   "value": "2026-Seoul Seodaemun-0792"
+  },
+  "ceo": {
+   "label": "대표자",
+   "value": "Junsang Lee"
+  }
+ },
+ "pages": {
+  "home": {
+   "title": "The M.E.N.D. BioSimulator | AI for heart health",
+   "description": "CARDIOS for hospitals and EASYCHECK for everyday life: medical imaging and biosignal AI from The M.E.N.D. BioSimulator."
+  },
+  "cardios": {
+   "title": "CARDIOS | 4D CT-FFR diagnostic support software",
+   "description": "Reconstructs the heart in 4D from a single diastolic CT and predicts coronary risk and FFR, on-site within minutes."
+  },
+  "easy": {
+   "title": "EASYCHECK | Smartwatch hydration reference index",
+   "description": "A free wellness app that shows your hydration, vascular condition, circulation and pulse scores from your Android smartwatch."
+  }
+ },
+ "fields": {
+  "home.fab.1": "Contact us",
+  "home.hdr.3": "About",
+  "home.hdr.4": "CARDIOS",
+  "home.hdr.5": "EASYCHECK",
+  "home.hdr.6": "Milestones",
+  "home.hdr.7": "KO",
+  "home.hdr.8": "EN",
+  "home.hdr.9": "Contact us",
+  "home.top.1": "The M.E.N.D. BioSimulator",
+  "home.top.2": "A clearer view of<br/><b>heart health</b>",
+  "home.top.3": "Medical imaging and biosignal AI: CARDIOS for hospitals, EASYCHECK for everyday life.",
+  "home.top.4": "Explore products",
+  "home.top.5": "Contact us",
+  "home.about.3": "Mission",
+  "home.about.4": "Leading global, point-of-care<br/>healthcare through AI innovation",
+  "home.about.5": "Vision",
+  "home.about.6": "The global standard for AI precision medicine",
+  "home.products.1": "PRODUCTS",
+  "home.products.4": "For hospitals · Diagnostic support software",
+  "home.products.6": "Reconstructs the heart in 4D from a single diastolic CT<br/>and predicts coronary risk and FFR.",
+  "home.products.7": "View CARDIOS",
+  "home.products.10": "For individuals · Wellness app",
+  "home.products.12": "Shows your hydration index and its trend<br/>from smartwatch PPG signals.",
+  "home.products.13": "View EASYCHECK",
+  "home.technology.1": "Technology",
+  "home.technology.2": "<b>Three technologies</b> that read images and signals",
+  "home.technology.5": "CARDIOS",
+  "home.technology.6": "4D medical image reconstruction",
+  "home.technology.7": "Rebuilds a full cardiac cycle from a single diastolic CT.",
+  "home.technology.10": "CARDIOS",
+  "home.technology.11": "Patient-specific blood flow analysis",
+  "home.technology.12": "Predicts FFR using each patient's blood viscosity.",
+  "home.technology.15": "EASYCHECK",
+  "home.technology.16": "PPG biosignal analysis",
+  "home.technology.17": "Calculates a hydration index from smartwatch signals.",
+  "home.research.1": "Milestones",
+  "home.research.2": "<b>Key milestones</b>",
+  "home.partners.2": "Partners",
+  "home.partners.3": "<b>Researched and validated</b><br/>together",
+  "home.partners.4": "Six universities, hospitals and research institutes work with us from development to clinical validation.",
+  "home.news.1": "News",
+  "home.news.2": "<b>Latest news</b>",
+  "home.contact.1": "Contact",
+  "home.contact.2": "Adoption, research and partnership inquiries",
+  "home.contact.3": "Send us an email",
+  "home.contact.4": "The M.E.N.D. BioSimulator Co., Ltd.",
+  "home.contact.5": "Email",
+  "home.contact.6": "Address",
+  "home.contact.7": "CEO",
+  "home.ft.1": "The M.E.N.D. BioSimulator Co., Ltd.",
+  "home.ft.2": "Contact",
+  "home.ft.3": "About",
+  "home.ft.4": "CARDIOS",
+  "home.ft.5": "EASYCHECK",
+  "home.ft.6": "Milestones",
+  "home.ft.8": "CARDIOS is diagnostic support software that has not yet completed regulatory approval and is not a medical device. EASYCHECK is a wellness product, not a medical device; its indicators are for reference only.",
+  "home.ft.9": "https://themendbio.com/policy/privacy",
+  "home.ft.10": "Privacy policy",
+  "home.ft.11": "https://themendbio.com/policy/account-deletion",
+  "home.ft.12": "Delete account and data",
+  "home.ft.13": "© 2026 The M.E.N.D. BioSimulator Co., Ltd. All rights reserved.",
+  "cardios.fab.1": "Contact us",
+  "cardios.hdr.3": "About",
+  "cardios.hdr.4": "CARDIOS",
+  "cardios.hdr.5": "EASYCHECK",
+  "cardios.hdr.6": "Milestones",
+  "cardios.hdr.7": "KO",
+  "cardios.hdr.8": "EN",
+  "cardios.hdr.9": "Contact us",
+  "cardios.top.3": "One CT scan,<br/>turned into cardiac insight.",
+  "cardios.top.4": "Reconstructs the heart in 4D from CT images<br/>and predicts coronary risk and FFR.",
+  "cardios.top.5": "Request a consultation",
+  "cardios.top.6": "Technology from <b>Yonsei University</b> · Clinically validated at <b>Severance and Pusan National University Hospital</b>",
+  "cardios.intro.1": "No catheter, just the CT you already have.<br/>See coronary risk <span class=\"ul\">within minutes</span>.",
+  "cardios.intro.2": "5",
+  "cardios.intro.3": " min",
+  "cardios.intro.4": "to results",
+  "cardios.intro.5": "80",
+  "cardios.intro.6": "%+",
+  "cardios.intro.7": "FFR prediction sensitivity and specificity",
+  "cardios.intro.8": "1",
+  "cardios.intro.9": "",
+  "cardios.intro.10": "CT scan needed (single diastolic phase)",
+  "cardios.solution.1": "SOLUTION",
+  "cardios.solution.2": "INPUT",
+  "cardios.solution.3": "CT image",
+  "cardios.solution.4": "01",
+  "cardios.solution.5": "MIAS",
+  "cardios.solution.6": "Auto-segmentation",
+  "cardios.solution.7": "02",
+  "cardios.solution.8": "4D engine",
+  "cardios.solution.9": "4D reconstruction",
+  "cardios.solution.10": "03",
+  "cardios.solution.11": "AI-DPS",
+  "cardios.solution.12": "FFR prediction",
+  "cardios.solution.13": "OUTPUT",
+  "cardios.solution.14": "Clinical review",
+  "cardios.solution.17": "01",
+  "cardios.solution.18": "Auto-segmentation",
+  "cardios.solution.19": "MIAS",
+  "cardios.solution.20": "AI automatically separates cardiovascular structures<br/>and builds a 3D model.",
+  "cardios.solution.21": "3D segmentation Dice 0.973",
+  "cardios.solution.22": "More consistent than manual work",
+  "cardios.solution.25": "02",
+  "cardios.solution.26": "Deformation × Diffusion",
+  "cardios.solution.27": "4D engine",
+  "cardios.solution.28": "Rebuilds a full cardiac cycle in 4D<br/>from a CT taken at one diastolic moment.",
+  "cardios.solution.29": "Single-phase input",
+  "cardios.solution.30": "PSNR 32.01 · SSIM 0.937",
+  "cardios.solution.33": "03",
+  "cardios.solution.34": "Risk and FFR prediction",
+  "cardios.solution.35": "AI-DPS",
+  "cardios.solution.36": "Calculates pressure and wall shear stress on 4D vessels<br/>to predict FFR.",
+  "cardios.solution.37": "Patient-specific blood flow analysis",
+  "cardios.solution.38": "Sensitivity and specificity above 80%",
+  "cardios.solution.39": "Request a consultation",
+  "cardios.why.1": "01",
+  "cardios.why.2": "Because no catheter is needed",
+  "cardios.why.3": "Instead of an invasive test,<br/>use the CT that has already been taken.",
+  "cardios.why.4": "Non-invasive",
+  "cardios.why.5": "Uses existing CT scans",
+  "cardios.why.6": "02",
+  "cardios.why.7": "Because one CT shows a full cycle",
+  "cardios.why.8": "A CT from one diastolic moment<br/>is enough to rebuild a full cardiac cycle in 4D.",
+  "cardios.why.9": "Single phase",
+  "cardios.why.10": "Less radiation exposure",
+  "cardios.why.11": "03",
+  "cardios.why.12": "Because it's done in minutes, inside the hospital",
+  "cardios.why.13": "Analysis runs inside the hospital,<br/>and results are viewed on mobile.",
+  "cardios.why.14": "5 min",
+  "cardios.why.15": "On-site analysis · Mobile results",
+  "cardios.why.20": "In-hospital server",
+  "cardios.why.21": "On-site analysis",
+  "cardios.why.23": "No external transfer",
+  "cardios.why.24": "Analysis complete · Sample result screen",
+  "cardios.why.25": "Load CT images",
+  "cardios.why.26": "AI auto-segmentation (MIAS)",
+  "cardios.why.27": "4D cardiac cycle reconstruction",
+  "cardios.why.28": "FFR prediction (AI-DPS)",
+  "cardios.why.29": "Average FFR",
+  "cardios.why.30": "0.83",
+  "cardios.why.31": "Mid-LAD stenosis",
+  "cardios.why.32": "Sample result screen",
+  "cardios.why.33": "Results in under <b>5 min</b>",
+  "cardios.tst2.1": "From clinicians",
+  "cardios.tst2.2": "What clinicians say<br/>after using it in practice",
+  "cardios.bnr-sec.1": "See how medical images become diagnostic insight<br/>in our <b>introduction video</b>.",
+  "cardios.bnr-sec.2": "Watch the video",
+  "cardios.research.1": "Research",
+  "cardios.research.2": "<b>Research and milestones</b>",
+  "cardios.faq.1": "FAQ",
+  "cardios.faq.2": "<b>Frequently asked</b> questions",
+  "cardios.faq.3": "Q.",
+  "cardios.faq.4": "What is needed for the analysis?",
+  "cardios.faq.5": "An existing coronary CT scan and basic patient information.",
+  "cardios.faq.6": "Q.",
+  "cardios.faq.7": "How are the results used?",
+  "cardios.faq.8": "CARDIOS shows coronary risk alongside predicted FFR, which clinicians can refer to when reviewing treatment options.",
+  "cardios.faq.9": "Q.",
+  "cardios.faq.10": "Is medical data sent outside the hospital?",
+  "cardios.faq.11": "No. CARDIOS is on-site software that runs inside the hospital.",
+  "cardios.faq.12": "Q.",
+  "cardios.faq.13": "Who can adopt CARDIOS?",
+  "cardios.faq.14": "It is a B2B license for hospitals and specialized health screening centers.",
+  "cardios.contact.1": "Contact",
+  "cardios.contact.2": "CARDIOS consultations<br/>for hospitals and screening centers",
+  "cardios.contact.3": "Request a consultation",
+  "cardios.contact.4": "The M.E.N.D. BioSimulator Co., Ltd.",
+  "cardios.contact.5": "Email",
+  "cardios.contact.6": "Address",
+  "cardios.contact.7": "CEO",
+  "cardios.ft.1": "The M.E.N.D. BioSimulator Co., Ltd.",
+  "cardios.ft.2": "Contact",
+  "cardios.ft.3": "About",
+  "cardios.ft.4": "CARDIOS",
+  "cardios.ft.5": "EASYCHECK",
+  "cardios.ft.6": "Milestones",
+  "cardios.ft.8": "※ This product is not a medical device. CARDIOS is diagnostic support software that has not yet completed regulatory approval.",
+  "cardios.ft.9": "https://themendbio.com/policy/privacy",
+  "cardios.ft.10": "Privacy policy",
+  "cardios.ft.11": "https://themendbio.com/policy/account-deletion",
+  "cardios.ft.12": "Delete account and data",
+  "cardios.ft.13": "© 2026 The M.E.N.D. BioSimulator Co., Ltd. All rights reserved.",
+  "easy.fab.1": "Contact us",
+  "easy.hdr.3": "About",
+  "easy.hdr.4": "CARDIOS",
+  "easy.hdr.5": "EASYCHECK",
+  "easy.hdr.6": "Milestones",
+  "easy.hdr.7": "KO",
+  "easy.hdr.8": "EN",
+  "easy.hdr.9": "Contact us",
+  "easy.top.4": "Smartwatch hydration reference index",
+  "easy.top.5": "Is your body sending an SOS<br/>you've been missing?",
+  "easy.top.6": "Check your daily wellness numbers with just your watch.",
+  "easy.top.7": "https://play.google.com/store/apps/details?id=com.themend.easycheck",
+  "easy.top.8": "Get it on Google Play",
+  "easy.top.9": "How it works",
+  "easy.top.10": "A free wellness app for Android smartwatches",
+  "easy.top.11": "61,000",
+  "easy.top.12": "+",
+  "easy.top.13": "research data points",
+  "easy.top.14": "3",
+  "easy.top.15": " steps",
+  "easy.top.16": "from pairing to your scores",
+  "easy.top.17": "4",
+  "easy.top.18": "",
+  "easy.top.19": "Hydration · Vascular condition · Circulation · Pulse",
+  "easy.top.20": "Developed with Sinchon Severance and the UNIST Heatwave Research Center<br/>Published in an SCIE journal",
+  "easy.life.1": "You lose water<br/>faster than you think",
+  "easy.life.3": "Running · Marathons",
+  "easy.life.4": "The more you sweat,<br/>the harder your body works",
+  "easy.life.5": "On long runs you lose water quickly through sweat, which can strain your circulation. Pushing too hard can lead to dizziness or fainting.",
+  "easy.life.7": "Dieting · Meal control",
+  "easy.life.8": "Eat less,<br/>and you drink less too",
+  "easy.life.9": "Cutting meals sharply or using appetite-suppressing injections reduces the water you get from food, and you may feel less thirsty.",
+  "easy.lifeband.3": "Check your wellness numbers<br/>with just your watch",
+  "easy.app.1": "EASYCHECK<br/>every day",
+  "easy.app.2": "Measure with your watch and your hydration, vascular condition, circulation and pulse scores appear in the app right away.",
+  "easy.app.7": "Actual app screen",
+  "easy.how.1": "Three steps is all it takes",
+  "easy.how.5": "1",
+  "easy.how.6": "Wear and pair your watch",
+  "easy.how.7": "Install the app and connect your watch to start measuring.",
+  "easy.how.8": "2",
+  "easy.how.9": "AI analyzes the signal",
+  "easy.how.10": "The PPG waveform is converted into a spectrogram for analysis.",
+  "easy.how.11": "3",
+  "easy.how.12": "See your scores",
+  "easy.how.13": "View your wellness numbers and trends in the app.",
+  "easy.who.1": "Especially helpful for",
+  "easy.who.3": "People managing their diet",
+  "easy.who.4": "What feels like hunger may be thirst",
+  "easy.who.5": "“I kept snacking, but it turned out I needed water.”",
+  "easy.who.6": "Intake guide",
+  "easy.who.7": "Today's water intake",
+  "easy.who.9": "People who sit at a desk all day",
+  "easy.who.10": "Can't focus in the afternoon? Check your hydration too",
+  "easy.who.11": "“I reached for coffee because I was tired, but I needed water.”",
+  "easy.who.12": "68 pts",
+  "easy.who.13": "Hydration index at 3 PM",
+  "easy.who.15": "People who exercise",
+  "easy.who.16": "If your performance drops, check your hydration first",
+  "easy.who.17": "“I pushed harder when my times slipped, but I was actually short on water.”",
+  "easy.who.18": "61 pts",
+  "easy.who.19": "Hydration index after a workout",
+  "easy.who.21": "People who work outdoors",
+  "easy.who.22": "Water lost to sweat hits the limit before you feel it",
+  "easy.who.23": "“I should have had water instead of toughing it out.”",
+  "easy.who.24": "Time to drink water",
+  "easy.who.25": "Your hydration index is low",
+  "easy.who.27": "People caring for their parents",
+  "easy.who.28": "They may say they're fine when their body isn't",
+  "easy.who.29": "“They said they were fine and I believed them. I regretted it later.”",
+  "easy.who.30": "Change alert",
+  "easy.who.31": "Hydration index change",
+  "easy.more.1": "EASYCHECK news",
+  "easy.more.2": "Start tracking your hydration today",
+  "easy.more.3": "https://play.google.com/store/apps/details?id=com.themend.easycheck",
+  "easy.more.4": "Get it on Google Play",
+  "easy.more.5": "Price",
+  "easy.more.6": "Free",
+  "easy.more.7": "Platform",
+  "easy.more.8": "Android",
+  "easy.more.9": "You need",
+  "easy.more.10": "A smartwatch",
+  "easy.more.11": "Contact",
+  "easy.ft.1": "The M.E.N.D. BioSimulator Co., Ltd.",
+  "easy.ft.2": "Contact",
+  "easy.ft.3": "About",
+  "easy.ft.4": "CARDIOS",
+  "easy.ft.5": "EASYCHECK",
+  "easy.ft.6": "Milestones",
+  "easy.ft.8": "This app is a wellness product, not a medical device. All indicators EASYCHECK provides (hydration, vascular condition, circulation and pulse) are for reference only and are not intended for medical diagnosis or treatment.",
+  "easy.ft.9": "https://themendbio.com/policy/privacy",
+  "easy.ft.10": "Privacy policy",
+  "easy.ft.11": "https://themendbio.com/policy/account-deletion",
+  "easy.ft.12": "Delete account and data",
+  "easy.ft.13": "© 2026 The M.E.N.D. BioSimulator Co., Ltd. All rights reserved."
+ },
+ "lists": {
+  "news_home": {
+   "label": "회사 홈 · 소식",
+   "items": [
+    {
+     "date": "YYYY.MM",
+     "tag": "EASYCHECK",
+     "title": "The M.E.N.D. BioSimulator begins hydration index research with the UNIST Heatwave Research Center",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "2024.01",
+     "tag": "CARDIOS",
+     "title": "CARDIOS presents 4D heart reconstruction at CES 2024",
+     "image": "/assets/v01_poster.jpg",
+     "link": "#news"
+    }
+   ]
+  },
+  "news_easy": {
+   "label": "EASYCHECK · 소식",
+   "items": [
+    {
+     "date": "YYYY.MM",
+     "tag": "News",
+     "title": "Smartwatch wellness app EASYCHECK launches on Google Play",
+     "image": "/assets/easycheck_watch.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "2025",
+     "tag": "Patents",
+     "title": "Hydration index study published in the SCIE journal CMPB",
+     "image": "/assets/easycheck_closeup.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "Patents",
+     "title": "Contactless biosignal measurement technology granted a Korean patent",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "Partnerships",
+     "title": "Joint hydration index research with the UNIST Heatwave Research Center",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "Partnerships",
+     "title": "EASYCHECK collaboration with Sinchon Severance Hospital",
+     "image": "/assets/easycheck_closeup.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "News",
+     "title": "EASYCHECK update adds a hydration trend view",
+     "image": "/assets/easycheck_watch.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "2024.01",
+     "tag": "News",
+     "title": "Wearable biosignal technology shown at CES 2024",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "Partnerships",
+     "title": "Investment from Yonsei University Technology Holdings",
+     "image": "/assets/easycheck_closeup.jpg",
+     "link": "#news"
+    }
+   ]
+  },
+  "research": {
+   "label": "CARDIOS · 연구와 성과",
+   "items": [
+    {
+     "date": "2026",
+     "tag": "Papers",
+     "title": "AI that turns one CT scan into a moving heart",
+     "desc": "A diffusion model synthesizes a 4D video of a full cardiac cycle from a single diastolic CT. Published in Computer Methods and Programs in Biomedicine.",
+     "image": "/assets/contact_bg.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "2025",
+     "tag": "Papers",
+     "title": "Blood flow analysis that reflects each patient's blood viscosity",
+     "desc": "Physics-informed deep learning estimates patient-specific blood viscosity to make blood flow analysis more accurate.",
+     "image": "/assets/vessels.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "US",
+     "tag": "Patents",
+     "title": "US patent for 4D heart reconstruction and blood flow analysis",
+     "desc": "Core CARDIOS technology is protected by US Patent 12,198,350.",
+     "image": "/assets/cardios_4d_software.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "Korea",
+     "tag": "Patents",
+     "title": "Korean patents granted and filed",
+     "desc": "Cardiovascular image analysis technology has been granted Korean patents, with further applications filed.",
+     "image": "/assets/wss.jpg",
+     "link": "#research",
+     "fit": true
+    },
+    {
+     "date": "2024",
+     "tag": "News",
+     "title": "CARDIOS at CES 2024",
+     "desc": "We presented 4D heart reconstruction at CES 2024 in Las Vegas.",
+     "image": "/assets/v01_poster.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "Clinical",
+     "tag": "MOU & partnerships",
+     "title": "Clinical validation at Severance and Pusan National University Hospital",
+     "desc": "CARDIOS was clinically validated with both hospitals.",
+     "image": "/assets/doctor_report.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "Partner",
+     "tag": "MOU & partnerships",
+     "title": "Partnership with Gangnam St. Mary's Hospital",
+     "desc": "We work together in cardiovascular diagnostics.",
+     "image": "/assets/ct_heart.jpg",
+     "link": "#research",
+     "fit": false
+    }
+   ]
+  },
+  "wins": {
+   "label": "회사 홈 · 주요 성과",
+   "items": [
+    {
+     "tag": "Investment",
+     "title": "Investment from Yonsei University Technology Holdings",
+     "desc": "Yonsei University Technology Holdings is a shareholder.",
+     "image": ""
+    },
+    {
+     "tag": "Selected",
+     "title": "Selected for TIPS",
+     "desc": "Selected for Korea's private investment-led tech startup program.",
+     "image": ""
+    },
+    {
+     "tag": "Investment",
+     "title": "Investment from Pusan National University Technology Holdings",
+     "desc": "Pusan National University Technology Holdings is a shareholder.",
+     "image": ""
+    },
+    {
+     "tag": "Research",
+     "title": "Joint research with the UNIST Heatwave Research Center",
+     "desc": "Researching the EASYCHECK hydration index together.",
+     "image": ""
+    },
+    {
+     "tag": "Partnership",
+     "title": "Partnership with Gangnam St. Mary's Hospital",
+     "desc": "A working partnership in cardiovascular care.",
+     "image": ""
+    },
+    {
+     "tag": "Clinical",
+     "title": "Clinical validation at Severance and Pusan National University Hospital",
+     "desc": "CARDIOS clinical validation completed.",
+     "image": ""
+    }
+   ]
+  },
+  "partners": {
+   "label": "회사 홈 · 파트너",
+   "groups": [
+    {
+     "name": "Investors and shareholders",
+     "desc": "University technology holding companies hold equity and helped build our core technology."
+    },
+    {
+     "name": "Clinical validation",
+     "desc": "CARDIOS results are checked against real clinical data."
+    },
+    {
+     "name": "Joint research and partnerships",
+     "desc": "Researching new measures and services together."
+    }
+   ],
+   "items": [
+    {
+     "group": "Investors and shareholders",
+     "name": "Yonsei University Technology Holdings",
+     "role": "Shareholder · Core technology"
+    },
+    {
+     "group": "Investors and shareholders",
+     "name": "Pusan National University Technology Holdings",
+     "role": "Shareholder"
+    },
+    {
+     "group": "Clinical validation",
+     "name": "Severance Hospital",
+     "role": "CARDIOS clinical work · EASYCHECK collaboration"
+    },
+    {
+     "group": "Clinical validation",
+     "name": "Pusan National University Hospital",
+     "role": "CARDIOS clinical validation"
+    },
+    {
+     "group": "Joint research and partnerships",
+     "name": "UNIST Heatwave Research Center",
+     "role": "EASYCHECK joint research"
+    },
+    {
+     "group": "Joint research and partnerships",
+     "name": "Gangnam St. Mary's Hospital",
+     "role": "Cardiovascular partnership"
+    }
+   ]
+  },
+  "trust": {
+   "label": "CARDIOS · 흐르는 문구",
+   "items": [
+    {
+     "text": "Technology from Yonsei University"
+    },
+    {
+     "text": "Clinically validated at Severance Hospital"
+    },
+    {
+     "text": "Clinically validated at Pusan National University Hospital"
+    },
+    {
+     "text": "Shown at CES 2024"
+    },
+    {
+     "text": "4D reconstruction from one diastolic CT"
+    },
+    {
+     "text": "Non-invasive FFR prediction"
+    }
+   ]
+  },
+  "reviews": {
+   "label": "CARDIOS · 의료진 후기",
+   "items": [
+    {
+     "image": "/assets/prof_kjs.jpg",
+     "desc": "Results came back five minutes after the CT scan, so we could decide on treatment right in the consultation room.",
+     "title": "Prof. Jung-Sun Kim",
+     "role": "Cardiology, Severance Hospital, Yonsei University College of Medicine"
+    },
+    {
+     "image": "/assets/prof_kjh.jpg",
+     "desc": "Results appear on a mobile device right away, so we can explain them and make decisions in the consultation room. It's easy to use.",
+     "title": "Prof. June-Hong Kim",
+     "role": "Cardiology, Pusan National University Yangsan Hospital"
+    }
+   ]
+  }
+ },
+ "markup": {
+  "더멘드바이오시뮬레이터 홈": "The M.E.N.D. BioSimulator home",
+  "맨 위로 이동": "Back to top",
+  "빠른 이동": "Quick links",
+  "주요 메뉴": "Main menu",
+  "푸터 메뉴": "Footer menu",
+  "개인용 수분 참고지수": "For individuals",
+  "의료기관용 진단 보조": "For hospitals",
+  "김준홍 교수": "Prof. June-Hong Kim",
+  "김중선 교수": "Prof. Jung-Sun Kim",
+  "태블릿으로 CARDIOS 결과 화면을 확인하는 의료진": "A clinician checking CARDIOS results on a tablet",
+  "CARDIOS 분석 흐름": "CARDIOS analysis flow",
+  "CARDIOS 소개 영상": "CARDIOS introduction video",
+  "닫기": "Close",
+  "병원 내부 서버에서 분석이 끝나고 모바일로 FFR 결과가 전달되는 화면 예시": "Example of analysis finishing on an in-hospital server and FFR results arriving on mobile",
+  "연세대학교 기반 기술, 세브란스·부산대병원 임상 검증, CES 2024 참가": "Technology from Yonsei University, clinically validated at Severance and Pusan National University Hospital, shown at CES 2024",
+  "의료진 후기": "From clinicians",
+  "PPG 파형을 스펙트로그램으로 바꿔 분석하는 화면": "A PPG waveform converted into a spectrogram for analysis",
+  "물 한 잔을 들고 스마트워치를 확인하는 사람": "A person holding a glass of water and checking a smartwatch",
+  "수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시된 앱 화면": "App screen showing hydration, vascular condition, circulation and pulse scores",
+  "수분지수 72점이 표시된 스마트워치 화면": "Smartwatch showing a hydration index of 72",
+  "스마트워치를 차고 도심 마라톤 코스를 달리는 러너": "A runner wearing a smartwatch on a city marathon course",
+  "EASYCHECK 앱 화면": "EASYCHECK app screens",
+  "EASYCHECK 워치 화면": "EASYCHECK watch screen",
+  "사용 단계": "Steps",
+  "EASYCHECK 실제 앱 화면: 측정 후 수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시됩니다": "EASYCHECK app screen: hydration, vascular condition, circulation and pulse scores after a measurement",
+  "주요 성과": "Milestones",
+  "분류": "Categories",
+  "이전 후기": "Previous review",
+  "다음 후기": "Next review",
+  "메뉴": "Menu",
+  "대표 {{g:ceo}}": "CEO {{g:ceo}}",
+  "사업자등록번호 {{g:bizno}}": "Business Reg. No. {{g:bizno}}",
+  "통신판매업 신고번호 {{g:ecomno}}": "Mail-order Sales Reg. No. {{g:ecomno}}",
+  "주소 {{g:addr}}": "Address {{g:addr}}",
+  "이메일 {{g:email}}": "Email {{g:email}}",
+  "페이지": "Pages"
+ }
+}
