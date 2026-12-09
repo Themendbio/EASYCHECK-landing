@@ -344,3 +344,10 @@
         width: 170px;
     }
 }
+
+/* 휴대폰 폭에서는 상단의 문의하기 버튼을 숨긴다 — 새 공개 페이지와 같은 규칙. 메뉴를 열면 그 안에 그대로 있다. */
+@media (max-width: 600px) {
+    .hdrRight > .pill {
+        display: none;
+    }
+}

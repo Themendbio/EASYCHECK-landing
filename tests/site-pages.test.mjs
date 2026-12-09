@@ -22,6 +22,16 @@ test('여섯 페이지 모두 자리표시가 남지 않게 채워진다', () =>
     });
 });
 
+test('휴대폰 폭에서는 상단의 문의하기 버튼을 숨기는 보정이 모든 페이지 스타일에 들어간다', () => {
+    for (const page of PAGES) {
+        assert.match(
+            pageCss(page),
+            /@media \(max-width:600px\)\{\s*\.hdr \.hdr-r > \.pill\{display:none\}/,
+            page,
+        );
+    }
+});
+
 test('페이지와 스타일이 가리키는 그림·영상·글꼴 파일이 모두 저장소에 있다', () => {
     each((page, lang) => {
         const used = `${render(page, lang)}\n${pageCss(page)}`.match(/\/assets\/[\w.-]+/g) ?? [];
