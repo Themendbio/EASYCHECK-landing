@@ -1,5 +1,5 @@
 'use client';
-// 두 정책 페이지(개인정보처리방침·계정 삭제)를 오가는 본문 상단 사각 버튼 그룹
+// 두 정책 페이지(개인정보처리방침·계정 삭제)를 오가는 본문 상단 알약 모양 버튼 묶음
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -13,8 +13,8 @@ export default function PolicyNav() {
 
     return (
         <nav aria-label="약관 탐색" className="mb-8">
-            <div className="inline-flex rounded-md border border-border overflow-hidden">
-                {TABS.map((tab, i) => {
+            <div className="inline-flex gap-1 rounded-full border border-ec-line p-1">
+                {TABS.map((tab) => {
                     const active = pathname.startsWith(tab.href);
                     return (
                         <Link
@@ -22,11 +22,10 @@ export default function PolicyNav() {
                             href={tab.href}
                             aria-current={active ? 'page' : undefined}
                             className={[
-                                'inline-flex items-center h-10 px-4 text-[14px] font-medium transition-colors focus-ring',
-                                i > 0 ? 'border-l border-border' : '',
+                                'inline-flex items-center min-h-11 px-4 rounded-full text-[14px] font-semibold transition-colors focus-ring',
                                 active
-                                    ? 'bg-brand-primary text-white'
-                                    : 'bg-white text-text-secondary hover:bg-bg-subtle',
+                                    ? 'bg-ec-ink text-white'
+                                    : 'text-ec-muted hover:bg-ec-soft',
                             ].join(' ')}
                         >
                             {tab.label}

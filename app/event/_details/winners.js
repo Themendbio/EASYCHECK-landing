@@ -6,7 +6,6 @@ import { EVENT, claimFormUrl } from '../../../lib/event-config';
 import { eventPath } from '../../../lib/events';
 import { useClaimClosed } from '../../../hooks/useEventClosed';
 import { useKakaoSdk } from '../../../hooks/useKakaoSdk';
-import { Footer } from '../../../components/footer';
 import styles from '../prereg/event.module.css';
 
 // 카카오에 등록된 리다이렉트 주소 — 그 주소의 넘김 페이지가 state 를 보고 이 페이지로 넘겨 준다(legacyForwardUrl)
@@ -144,16 +143,8 @@ export default function WinnersPage() {
 
     return (
         <main className={styles.page}>
+            {/* 사이트 상단 메뉴·푸터는 /event 레이아웃이 두른다 — 여기서는 이벤트 안내로 돌아가는 길만 둔다 */}
             <nav className={styles.nav} aria-label="이벤트 페이지 메뉴">
-                <Link href="/" aria-label="EASYCHECK 홈으로">
-                    <img
-                        className={styles.logo}
-                        src="/images/easycheck-logo.webp"
-                        alt="EASYCHECK"
-                        width="144"
-                        height="27"
-                    />
-                </Link>
                 <Link href={eventPath(1)}>이벤트 안내</Link>
             </nav>
             <section className={styles.hero} aria-labelledby="winners-heading">
@@ -303,7 +294,6 @@ export default function WinnersPage() {
                     과 수령 양식의 안내를 참고하세요.
                 </p>
             </div>
-            <Footer />
         </main>
     );
 }

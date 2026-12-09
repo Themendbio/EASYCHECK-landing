@@ -1,7 +1,8 @@
 'use client';
-import './globals.css';
-import Script from 'next/script';
+// EASYCHECK 이벤트·정책 화면이 함께 쓰는 문서 틀(html·head·분석 태그·언어 전환) — 회사 홈 개편 전의 루트 레이아웃을 그대로 옮겼다.
+import '../app/globals.css';
 import { usePathname } from 'next/navigation';
+import { Analytics } from './analytics';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import ko from '../locales/ko.json';
 import en from '../locales/en.json';
@@ -12,14 +13,13 @@ const translations = {
     en,
 };
 
-const GA_ID = 'G-GFLHHYT04D';
 const SITE_URL = 'https://themendbio.com';
 const OG_IMAGE = `${SITE_URL}/images/og-image.png`;
 const SITE_TITLE = 'EASYCHECK | 스마트워치로 확인하는 수분 참고지수';
 const SITE_DESCRIPTION =
     'EASYCHECK는 스마트워치의 PPG 신호를 AI로 분석해 일상적 수분 관리에 참고할 수 있는 수분 지수를 제공합니다.';
 
-export default function RootLayout({ children }) {
+export function ServiceRoot({ children }) {
     // 페이지마다 자기 주소를 canonical로 선언한다(전부 홈으로 가리키면 하위 페이지가 색인에서 제외됨).
     // 번호 주소로 옮긴 옛 이벤트 주소는 새 주소를 가리킨다.
     const pathname = usePathname() || '/';
@@ -77,18 +77,7 @@ export default function RootLayout({ children }) {
                 />
             </head>
             <body>
-                <Script
-                    src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-                    strategy="afterInteractive"
-                />
-                <Script id="ga-init" strategy="afterInteractive">
-                    {`
-                        window.dataLayer = window.dataLayer || [];
-                        function gtag(){dataLayer.push(arguments);}
-                        gtag('js', new Date());
-                        gtag('config', '${GA_ID}');
-                    `}
-                </Script>
+                <Analytics />
                 <LanguageProvider translations={translations}>{children}</LanguageProvider>
             </body>
         </html>

@@ -1,0 +1,2656 @@
+{
+ "global": {
+  "email": {
+   "label": "대표 이메일",
+   "value": "themend_contact@mendbiosim.com"
+  },
+  "addr": {
+   "label": "주소",
+   "value": "서울특별시 신촌역로 29, 404호 (에스큐브2호점)"
+  },
+  "bizno": {
+   "label": "사업자등록번호",
+   "value": "170-87-02647"
+  },
+  "ecomno": {
+   "label": "통신판매업 신고번호",
+   "value": "2026-서울서대문-0792"
+  },
+  "ceo": {
+   "label": "대표자",
+   "value": "이준상"
+  }
+ },
+ "pages": {
+  "home": {
+   "label": "회사 홈",
+   "path": "/",
+   "title": "더멘드바이오시뮬레이터 | The M.E.N.D. BioSimulator",
+   "sections": [
+    {
+     "key": "fab",
+     "label": "떠 있는 문의 버튼",
+     "fields": [
+      "home.fab.1"
+     ],
+     "lists": []
+    },
+    {
+     "key": "hdr",
+     "label": "상단 메뉴",
+     "fields": [
+      "home.hdr.1",
+      "home.hdr.2",
+      "home.hdr.3",
+      "home.hdr.4",
+      "home.hdr.5",
+      "home.hdr.6",
+      "home.hdr.7",
+      "home.hdr.8",
+      "home.hdr.9"
+     ],
+     "lists": []
+    },
+    {
+     "key": "top",
+     "label": "첫 화면 (히어로)",
+     "fields": [
+      "home.top.1",
+      "home.top.2",
+      "home.top.3",
+      "home.top.4",
+      "home.top.5",
+      "home.top.6",
+      "home.top.7",
+      "home.top.8",
+      "home.top.9",
+      "home.top.10",
+      "home.top.11"
+     ],
+     "lists": []
+    },
+    {
+     "key": "about",
+     "label": "미션",
+     "fields": [
+      "home.about.1",
+      "home.about.2",
+      "home.about.3",
+      "home.about.4",
+      "home.about.5",
+      "home.about.6"
+     ],
+     "lists": []
+    },
+    {
+     "key": "products",
+     "label": "제품 소개",
+     "fields": [
+      "home.products.1",
+      "home.products.2",
+      "home.products.3",
+      "home.products.4",
+      "home.products.5",
+      "home.products.6",
+      "home.products.7",
+      "home.products.8",
+      "home.products.9",
+      "home.products.10",
+      "home.products.11",
+      "home.products.12",
+      "home.products.13"
+     ],
+     "lists": []
+    },
+    {
+     "key": "technology",
+     "label": "기술",
+     "fields": [
+      "home.technology.1",
+      "home.technology.2",
+      "home.technology.3",
+      "home.technology.4",
+      "home.technology.5",
+      "home.technology.6",
+      "home.technology.7",
+      "home.technology.8",
+      "home.technology.9",
+      "home.technology.10",
+      "home.technology.11",
+      "home.technology.12",
+      "home.technology.13",
+      "home.technology.14",
+      "home.technology.15",
+      "home.technology.16",
+      "home.technology.17"
+     ],
+     "lists": []
+    },
+    {
+     "key": "research",
+     "label": "주요 성과",
+     "fields": [
+      "home.research.1",
+      "home.research.2"
+     ],
+     "lists": [
+      "wins"
+     ]
+    },
+    {
+     "key": "partners",
+     "label": "파트너",
+     "fields": [
+      "home.partners.1",
+      "home.partners.2",
+      "home.partners.3",
+      "home.partners.4"
+     ],
+     "lists": [
+      "partners"
+     ]
+    },
+    {
+     "key": "news",
+     "label": "소식",
+     "fields": [
+      "home.news.1",
+      "home.news.2"
+     ],
+     "lists": [
+      "news_home"
+     ]
+    },
+    {
+     "key": "contact",
+     "label": "문의 (Contact)",
+     "fields": [
+      "home.contact.1",
+      "home.contact.2",
+      "home.contact.3",
+      "home.contact.4",
+      "home.contact.5",
+      "home.contact.6",
+      "home.contact.7"
+     ],
+     "lists": []
+    },
+    {
+     "key": "ft",
+     "label": "하단 정보",
+     "fields": [
+      "home.ft.1",
+      "home.ft.2",
+      "home.ft.3",
+      "home.ft.4",
+      "home.ft.5",
+      "home.ft.6",
+      "home.ft.7",
+      "home.ft.8",
+      "home.ft.9",
+      "home.ft.10",
+      "home.ft.11",
+      "home.ft.12",
+      "home.ft.13"
+     ],
+     "lists": []
+    }
+   ]
+  },
+  "cardios": {
+   "label": "CARDIOS",
+   "path": "/cardios",
+   "title": "CARDIOS | 관상동맥 4D CT-FFR 진단 보조 소프트웨어",
+   "sections": [
+    {
+     "key": "fab",
+     "label": "떠 있는 문의 버튼",
+     "fields": [
+      "cardios.fab.1"
+     ],
+     "lists": []
+    },
+    {
+     "key": "hdr",
+     "label": "상단 메뉴",
+     "fields": [
+      "cardios.hdr.1",
+      "cardios.hdr.2",
+      "cardios.hdr.3",
+      "cardios.hdr.4",
+      "cardios.hdr.5",
+      "cardios.hdr.6",
+      "cardios.hdr.7",
+      "cardios.hdr.8",
+      "cardios.hdr.9"
+     ],
+     "lists": []
+    },
+    {
+     "key": "top",
+     "label": "첫 화면 (히어로)",
+     "fields": [
+      "cardios.top.1",
+      "cardios.top.2",
+      "cardios.top.3",
+      "cardios.top.4",
+      "cardios.top.5",
+      "cardios.top.6"
+     ],
+     "lists": []
+    },
+    {
+     "key": "intro",
+     "label": "소개 · 수치",
+     "fields": [
+      "cardios.intro.1",
+      "cardios.intro.2",
+      "cardios.intro.3",
+      "cardios.intro.4",
+      "cardios.intro.5",
+      "cardios.intro.6",
+      "cardios.intro.7",
+      "cardios.intro.8",
+      "cardios.intro.9",
+      "cardios.intro.10"
+     ],
+     "lists": []
+    },
+    {
+     "key": "solution",
+     "label": "솔루션 단계",
+     "fields": [
+      "cardios.solution.1",
+      "cardios.solution.2",
+      "cardios.solution.3",
+      "cardios.solution.4",
+      "cardios.solution.5",
+      "cardios.solution.6",
+      "cardios.solution.7",
+      "cardios.solution.8",
+      "cardios.solution.9",
+      "cardios.solution.10",
+      "cardios.solution.11",
+      "cardios.solution.12",
+      "cardios.solution.13",
+      "cardios.solution.14",
+      "cardios.solution.15",
+      "cardios.solution.16",
+      "cardios.solution.17",
+      "cardios.solution.18",
+      "cardios.solution.19",
+      "cardios.solution.20",
+      "cardios.solution.21",
+      "cardios.solution.22",
+      "cardios.solution.23",
+      "cardios.solution.24",
+      "cardios.solution.25",
+      "cardios.solution.26",
+      "cardios.solution.27",
+      "cardios.solution.28",
+      "cardios.solution.29",
+      "cardios.solution.30",
+      "cardios.solution.31",
+      "cardios.solution.32",
+      "cardios.solution.33",
+      "cardios.solution.34",
+      "cardios.solution.35",
+      "cardios.solution.36",
+      "cardios.solution.37",
+      "cardios.solution.38",
+      "cardios.solution.39"
+     ],
+     "lists": []
+    },
+    {
+     "key": "band",
+     "label": "흐르는 띠 (장식)",
+     "fields": [],
+     "lists": []
+    },
+    {
+     "key": "why",
+     "label": "핵심 기술 · 화면",
+     "fields": [
+      "cardios.why.1",
+      "cardios.why.2",
+      "cardios.why.3",
+      "cardios.why.4",
+      "cardios.why.5",
+      "cardios.why.6",
+      "cardios.why.7",
+      "cardios.why.8",
+      "cardios.why.9",
+      "cardios.why.10",
+      "cardios.why.11",
+      "cardios.why.12",
+      "cardios.why.13",
+      "cardios.why.14",
+      "cardios.why.15",
+      "cardios.why.16",
+      "cardios.why.17",
+      "cardios.why.18",
+      "cardios.why.19",
+      "cardios.why.20",
+      "cardios.why.21",
+      "cardios.why.22",
+      "cardios.why.23",
+      "cardios.why.24",
+      "cardios.why.25",
+      "cardios.why.26",
+      "cardios.why.27",
+      "cardios.why.28",
+      "cardios.why.29",
+      "cardios.why.30",
+      "cardios.why.31",
+      "cardios.why.32",
+      "cardios.why.33"
+     ],
+     "lists": []
+    },
+    {
+     "key": "tst2",
+     "label": "의료진 후기",
+     "fields": [
+      "cardios.tst2.1",
+      "cardios.tst2.2"
+     ],
+     "lists": [
+      "reviews",
+      "trust"
+     ]
+    },
+    {
+     "key": "bnr-sec",
+     "label": "소개 영상 배너",
+     "fields": [
+      "cardios.bnr-sec.1",
+      "cardios.bnr-sec.2",
+      "cardios.bnr-sec.3"
+     ],
+     "lists": []
+    },
+    {
+     "key": "vmod",
+     "label": "소개 영상 팝업",
+     "fields": [
+      "cardios.vmod.1",
+      "cardios.vmod.2"
+     ],
+     "lists": []
+    },
+    {
+     "key": "research",
+     "label": "연구와 성과",
+     "fields": [
+      "cardios.research.1",
+      "cardios.research.2"
+     ],
+     "lists": [
+      "research"
+     ]
+    },
+    {
+     "key": "faq",
+     "label": "자주 묻는 질문",
+     "fields": [
+      "cardios.faq.1",
+      "cardios.faq.2",
+      "cardios.faq.3",
+      "cardios.faq.4",
+      "cardios.faq.5",
+      "cardios.faq.6",
+      "cardios.faq.7",
+      "cardios.faq.8",
+      "cardios.faq.9",
+      "cardios.faq.10",
+      "cardios.faq.11",
+      "cardios.faq.12",
+      "cardios.faq.13",
+      "cardios.faq.14"
+     ],
+     "lists": []
+    },
+    {
+     "key": "contact",
+     "label": "문의 (Contact)",
+     "fields": [
+      "cardios.contact.1",
+      "cardios.contact.2",
+      "cardios.contact.3",
+      "cardios.contact.4",
+      "cardios.contact.5",
+      "cardios.contact.6",
+      "cardios.contact.7"
+     ],
+     "lists": []
+    },
+    {
+     "key": "ft",
+     "label": "하단 정보",
+     "fields": [
+      "cardios.ft.1",
+      "cardios.ft.2",
+      "cardios.ft.3",
+      "cardios.ft.4",
+      "cardios.ft.5",
+      "cardios.ft.6",
+      "cardios.ft.7",
+      "cardios.ft.8",
+      "cardios.ft.9",
+      "cardios.ft.10",
+      "cardios.ft.11",
+      "cardios.ft.12",
+      "cardios.ft.13"
+     ],
+     "lists": []
+    }
+   ]
+  },
+  "easy": {
+   "label": "EASYCHECK",
+   "path": "/easycheck",
+   "title": "EASYCHECK | 스마트워치로 확인하는 수분 참고지수",
+   "sections": [
+    {
+     "key": "fab",
+     "label": "떠 있는 문의 버튼",
+     "fields": [
+      "easy.fab.1"
+     ],
+     "lists": []
+    },
+    {
+     "key": "hdr",
+     "label": "상단 메뉴",
+     "fields": [
+      "easy.hdr.1",
+      "easy.hdr.2",
+      "easy.hdr.3",
+      "easy.hdr.4",
+      "easy.hdr.5",
+      "easy.hdr.6",
+      "easy.hdr.7",
+      "easy.hdr.8",
+      "easy.hdr.9"
+     ],
+     "lists": []
+    },
+    {
+     "key": "top",
+     "label": "첫 화면 (히어로)",
+     "fields": [
+      "easy.top.1",
+      "easy.top.2",
+      "easy.top.3",
+      "easy.top.4",
+      "easy.top.5",
+      "easy.top.6",
+      "easy.top.7",
+      "easy.top.8",
+      "easy.top.9",
+      "easy.top.10",
+      "easy.top.11",
+      "easy.top.12",
+      "easy.top.13",
+      "easy.top.14",
+      "easy.top.15",
+      "easy.top.16",
+      "easy.top.17",
+      "easy.top.18",
+      "easy.top.19",
+      "easy.top.20"
+     ],
+     "lists": []
+    },
+    {
+     "key": "life",
+     "label": "일상 속 순간",
+     "fields": [
+      "easy.life.1",
+      "easy.life.2",
+      "easy.life.3",
+      "easy.life.4",
+      "easy.life.5",
+      "easy.life.6",
+      "easy.life.7",
+      "easy.life.8",
+      "easy.life.9"
+     ],
+     "lists": []
+    },
+    {
+     "key": "lifeband",
+     "label": "띠 문구",
+     "fields": [
+      "easy.lifeband.1",
+      "easy.lifeband.2",
+      "easy.lifeband.3"
+     ],
+     "lists": []
+    },
+    {
+     "key": "app",
+     "label": "앱 화면",
+     "fields": [
+      "easy.app.1",
+      "easy.app.2",
+      "easy.app.3",
+      "easy.app.4",
+      "easy.app.5",
+      "easy.app.6",
+      "easy.app.7",
+      "easy.app.8",
+      "easy.app.9"
+     ],
+     "lists": []
+    },
+    {
+     "key": "how",
+     "label": "사용 방법",
+     "fields": [
+      "easy.how.1",
+      "easy.how.2",
+      "easy.how.3",
+      "easy.how.4",
+      "easy.how.5",
+      "easy.how.6",
+      "easy.how.7",
+      "easy.how.8",
+      "easy.how.9",
+      "easy.how.10",
+      "easy.how.11",
+      "easy.how.12",
+      "easy.how.13"
+     ],
+     "lists": []
+    },
+    {
+     "key": "who",
+     "label": "이런 분께",
+     "fields": [
+      "easy.who.1",
+      "easy.who.2",
+      "easy.who.3",
+      "easy.who.4",
+      "easy.who.5",
+      "easy.who.6",
+      "easy.who.7",
+      "easy.who.8",
+      "easy.who.9",
+      "easy.who.10",
+      "easy.who.11",
+      "easy.who.12",
+      "easy.who.13",
+      "easy.who.14",
+      "easy.who.15",
+      "easy.who.16",
+      "easy.who.17",
+      "easy.who.18",
+      "easy.who.19",
+      "easy.who.20",
+      "easy.who.21",
+      "easy.who.22",
+      "easy.who.23",
+      "easy.who.24",
+      "easy.who.25",
+      "easy.who.26",
+      "easy.who.27",
+      "easy.who.28",
+      "easy.who.29",
+      "easy.who.30",
+      "easy.who.31"
+     ],
+     "lists": []
+    },
+    {
+     "key": "more",
+     "label": "소식 · 다운로드",
+     "fields": [
+      "easy.more.1",
+      "easy.more.2",
+      "easy.more.3",
+      "easy.more.4",
+      "easy.more.5",
+      "easy.more.6",
+      "easy.more.7",
+      "easy.more.8",
+      "easy.more.9",
+      "easy.more.10",
+      "easy.more.11"
+     ],
+     "lists": [
+      "news_easy"
+     ]
+    },
+    {
+     "key": "ft",
+     "label": "하단 정보",
+     "fields": [
+      "easy.ft.1",
+      "easy.ft.2",
+      "easy.ft.3",
+      "easy.ft.4",
+      "easy.ft.5",
+      "easy.ft.6",
+      "easy.ft.7",
+      "easy.ft.8",
+      "easy.ft.9",
+      "easy.ft.10",
+      "easy.ft.11",
+      "easy.ft.12",
+      "easy.ft.13"
+     ],
+     "lists": []
+    }
+   ]
+  }
+ },
+ "fields": {
+  "home.fab.1": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "home.hdr.1": {
+   "type": "image",
+   "label": "The M.E.N.D. BioSimulator",
+   "value": "/assets/mend_logo_white.png"
+  },
+  "home.hdr.2": {
+   "type": "image",
+   "label": "The M.E.N.D. BioSimulator",
+   "value": "/assets/mend_logo.png"
+  },
+  "home.hdr.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "회사소개"
+  },
+  "home.hdr.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS"
+  },
+  "home.hdr.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK"
+  },
+  "home.hdr.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "성과"
+  },
+  "home.hdr.7": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "KO"
+  },
+  "home.hdr.8": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EN"
+  },
+  "home.hdr.9": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "home.top.1": {
+   "type": "text",
+   "label": "문구",
+   "value": "The M.E.N.D. BioSimulator"
+  },
+  "home.top.2": {
+   "type": "text",
+   "label": "큰 제목",
+   "value": "의료영상과 생체신호로,<br/><b>심혈관 건강</b>을 더 정확하게"
+  },
+  "home.top.3": {
+   "type": "text",
+   "label": "설명",
+   "value": "병원에는 CARDIOS, 일상에는 EASYCHECK."
+  },
+  "home.top.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "제품 살펴보기"
+  },
+  "home.top.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "home.top.6": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/v01.mp4"
+  },
+  "home.top.7": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/v01_poster.jpg"
+  },
+  "home.top.8": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/logo_white.png"
+  },
+  "home.top.9": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/easycheck_film.mp4"
+  },
+  "home.top.10": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/easycheck_film.jpg"
+  },
+  "home.top.11": {
+   "type": "image",
+   "label": "EASYCHECK",
+   "value": "/assets/easycheck_logo_white.png"
+  },
+  "home.about.1": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/ct_heart.mp4"
+  },
+  "home.about.2": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/ct_heart.jpg"
+  },
+  "home.about.3": {
+   "type": "text",
+   "label": "설명",
+   "value": "Mission"
+  },
+  "home.about.4": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "인공지능 혁신을 통한<br/>현장 중심 글로벌 헬스케어 선도"
+  },
+  "home.about.5": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "Vision"
+  },
+  "home.about.6": {
+   "type": "text",
+   "label": "설명",
+   "value": "AI 정밀 의료의 글로벌 표준"
+  },
+  "home.products.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "PRODUCTS"
+  },
+  "home.products.2": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/v01.mp4"
+  },
+  "home.products.3": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/v01_poster.jpg"
+  },
+  "home.products.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "의료기관용 · 진단 보조 소프트웨어"
+  },
+  "home.products.5": {
+   "type": "image",
+   "label": "CARDIOS",
+   "value": "/assets/logo_white.png"
+  },
+  "home.products.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "이완기 CT 한 장으로 심장을 4D로 복원하고<br/>관상동맥 위험도와 FFR을 예측합니다."
+  },
+  "home.products.7": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS 보기"
+  },
+  "home.products.8": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/easycheck_film.mp4"
+  },
+  "home.products.9": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/easycheck_film.jpg"
+  },
+  "home.products.10": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "개인용 · 웰니스 앱"
+  },
+  "home.products.11": {
+   "type": "image",
+   "label": "EASYCHECK",
+   "value": "/assets/easycheck_logo.png"
+  },
+  "home.products.12": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "스마트워치 PPG 신호로<br/>수분 지수와 변화 추이를 보여줍니다."
+  },
+  "home.products.13": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK 보기"
+  },
+  "home.technology.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "Technology"
+  },
+  "home.technology.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "영상과 신호를 읽는 <b>세 가지 기술</b>"
+  },
+  "home.technology.3": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/v03.mp4"
+  },
+  "home.technology.4": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/contact_bg.jpg"
+  },
+  "home.technology.5": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "CARDIOS"
+  },
+  "home.technology.6": {
+   "type": "text",
+   "label": "소제목",
+   "value": "의료영상 4D 재구성"
+  },
+  "home.technology.7": {
+   "type": "text",
+   "label": "설명",
+   "value": "이완기 CT 한 장으로 심장 한 주기를 복원합니다."
+  },
+  "home.technology.8": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/vessels.mp4"
+  },
+  "home.technology.9": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/vessels.jpg"
+  },
+  "home.technology.10": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "CARDIOS"
+  },
+  "home.technology.11": {
+   "type": "text",
+   "label": "소제목",
+   "value": "환자 맞춤형 혈류 해석"
+  },
+  "home.technology.12": {
+   "type": "text",
+   "label": "설명",
+   "value": "개인별 혈액 점도를 반영해 FFR을 예측합니다."
+  },
+  "home.technology.13": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/easycheck_closeup.mp4"
+  },
+  "home.technology.14": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/easycheck_closeup.jpg"
+  },
+  "home.technology.15": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "EASYCHECK"
+  },
+  "home.technology.16": {
+   "type": "text",
+   "label": "소제목",
+   "value": "PPG 생체신호 분석"
+  },
+  "home.technology.17": {
+   "type": "text",
+   "label": "설명",
+   "value": "스마트워치 신호로 수분 지수를 계산합니다."
+  },
+  "home.research.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "Milestones"
+  },
+  "home.research.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "<b>주요 성과</b>"
+  },
+  "home.partners.1": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/ct_ring.jpg"
+  },
+  "home.partners.2": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "Partners"
+  },
+  "home.partners.3": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "<b>함께 연구하고</b><br/>검증합니다"
+  },
+  "home.partners.4": {
+   "type": "text",
+   "label": "설명",
+   "value": "대학과 병원, 연구기관 여섯 곳이 기술 개발부터 임상 검증까지 함께합니다."
+  },
+  "home.news.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "News"
+  },
+  "home.news.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "<b>소식</b>"
+  },
+  "home.contact.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "Contact"
+  },
+  "home.contact.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "도입 · 연구 협력 · 제휴 문의"
+  },
+  "home.contact.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의 메일 보내기"
+  },
+  "home.contact.4": {
+   "type": "text",
+   "label": "문구",
+   "value": "더멘드바이오시뮬레이터(주)"
+  },
+  "home.contact.5": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "이메일"
+  },
+  "home.contact.6": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "주소"
+  },
+  "home.contact.7": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "대표"
+  },
+  "home.ft.1": {
+   "type": "text",
+   "label": "문구",
+   "value": "더멘드바이오시뮬레이터(주)"
+  },
+  "home.ft.2": {
+   "type": "text",
+   "label": "문구",
+   "value": "Contact"
+  },
+  "home.ft.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "회사소개"
+  },
+  "home.ft.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS"
+  },
+  "home.ft.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK"
+  },
+  "home.ft.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "성과"
+  },
+  "home.ft.7": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/mend_logo_white.png"
+  },
+  "home.ft.8": {
+   "type": "text",
+   "label": "문구",
+   "value": "CARDIOS는 인허가 완료 전 단계의 진단 보조 소프트웨어이며 의료기기가 아닙니다. EASYCHECK는 의료기기가 아닌 웰니스 기기로, 제공하는 지표는 참고용 정보입니다."
+  },
+  "home.ft.9": {
+   "type": "link",
+   "label": "링크 · 개인정보처리방침",
+   "value": "https://themendbio.com/policy/privacy"
+  },
+  "home.ft.10": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "개인정보처리방침"
+  },
+  "home.ft.11": {
+   "type": "link",
+   "label": "링크 · 계정 · 데이터 삭제",
+   "value": "https://themendbio.com/policy/account-deletion"
+  },
+  "home.ft.12": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "계정 · 데이터 삭제"
+  },
+  "home.ft.13": {
+   "type": "text",
+   "label": "문구",
+   "value": "© 2026 더멘드바이오시뮬레이터(주). All rights reserved."
+  },
+  "cardios.fab.1": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "cardios.hdr.1": {
+   "type": "image",
+   "label": "The M.E.N.D. BioSimulator",
+   "value": "/assets/mend_logo_white.png"
+  },
+  "cardios.hdr.2": {
+   "type": "image",
+   "label": "The M.E.N.D. BioSimulator",
+   "value": "/assets/mend_logo.png"
+  },
+  "cardios.hdr.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "회사소개"
+  },
+  "cardios.hdr.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS"
+  },
+  "cardios.hdr.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK"
+  },
+  "cardios.hdr.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "성과"
+  },
+  "cardios.hdr.7": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "KO"
+  },
+  "cardios.hdr.8": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EN"
+  },
+  "cardios.hdr.9": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "cardios.top.1": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/v01.mp4"
+  },
+  "cardios.top.2": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/v01_poster.jpg"
+  },
+  "cardios.top.3": {
+   "type": "text",
+   "label": "큰 제목",
+   "value": "한 장의 CT를,<br/>심혈관 진단 인사이트로."
+  },
+  "cardios.top.4": {
+   "type": "text",
+   "label": "설명",
+   "value": "CT 영상으로 심장을 4D로 재구성하고,<br/>관상동맥 위험도와 FFR을 예측합니다."
+  },
+  "cardios.top.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "도입 문의하기"
+  },
+  "cardios.top.6": {
+   "type": "text",
+   "label": "설명",
+   "value": "<b>연세대학교</b> 기반 기술 · <b>세브란스 · 부산대병원</b> 임상 검증"
+  },
+  "cardios.intro.1": {
+   "type": "text",
+   "label": "설명",
+   "value": "카테터 없이, 이미 촬영된 CT로.<br/><span class=\"ul\">수 분 안에</span> 관상동맥 위험도를 확인합니다."
+  },
+  "cardios.intro.2": {
+   "type": "text",
+   "label": "숫자 (올라가는 애니메이션)",
+   "value": "5"
+  },
+  "cardios.intro.3": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "분"
+  },
+  "cardios.intro.4": {
+   "type": "text",
+   "label": "문구",
+   "value": "결과 도출까지"
+  },
+  "cardios.intro.5": {
+   "type": "text",
+   "label": "숫자 (올라가는 애니메이션)",
+   "value": "80"
+  },
+  "cardios.intro.6": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "%+"
+  },
+  "cardios.intro.7": {
+   "type": "text",
+   "label": "문구",
+   "value": "FFR 예측 민감도 · 특이도"
+  },
+  "cardios.intro.8": {
+   "type": "text",
+   "label": "숫자 (올라가는 애니메이션)",
+   "value": "1"
+  },
+  "cardios.intro.9": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "장"
+  },
+  "cardios.intro.10": {
+   "type": "text",
+   "label": "문구",
+   "value": "필요한 CT (이완기 싱글 페이즈)"
+  },
+  "cardios.solution.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "SOLUTION"
+  },
+  "cardios.solution.2": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "INPUT"
+  },
+  "cardios.solution.3": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "CT 영상"
+  },
+  "cardios.solution.4": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "01"
+  },
+  "cardios.solution.5": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "MIAS"
+  },
+  "cardios.solution.6": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "자동 분할"
+  },
+  "cardios.solution.7": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "02"
+  },
+  "cardios.solution.8": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "4D 엔진"
+  },
+  "cardios.solution.9": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "4D 복원"
+  },
+  "cardios.solution.10": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "03"
+  },
+  "cardios.solution.11": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "AI-DPS"
+  },
+  "cardios.solution.12": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "FFR 예측"
+  },
+  "cardios.solution.13": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "OUTPUT"
+  },
+  "cardios.solution.14": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "의료진 검토"
+  },
+  "cardios.solution.15": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/vessels.mp4"
+  },
+  "cardios.solution.16": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/vessels.jpg"
+  },
+  "cardios.solution.17": {
+   "type": "text",
+   "label": "문구",
+   "value": "01"
+  },
+  "cardios.solution.18": {
+   "type": "text",
+   "label": "문구",
+   "value": "자동 분할"
+  },
+  "cardios.solution.19": {
+   "type": "text",
+   "label": "소제목",
+   "value": "MIAS"
+  },
+  "cardios.solution.20": {
+   "type": "text",
+   "label": "설명",
+   "value": "심혈관 구조를 AI가 자동으로 분리해<br/>3D 모델로 만듭니다."
+  },
+  "cardios.solution.21": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "3D 분할 Dice 0.973"
+  },
+  "cardios.solution.22": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "수작업 대비 일관된 품질"
+  },
+  "cardios.solution.23": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/v02.mp4"
+  },
+  "cardios.solution.24": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/v02_poster.jpg"
+  },
+  "cardios.solution.25": {
+   "type": "text",
+   "label": "문구",
+   "value": "02"
+  },
+  "cardios.solution.26": {
+   "type": "text",
+   "label": "문구",
+   "value": "Deformation × Diffusion"
+  },
+  "cardios.solution.27": {
+   "type": "text",
+   "label": "소제목",
+   "value": "4D 엔진"
+  },
+  "cardios.solution.28": {
+   "type": "text",
+   "label": "설명",
+   "value": "이완기 한 시점의 CT 한 장으로<br/>심장 한 주기를 4D로 복원합니다."
+  },
+  "cardios.solution.29": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "싱글 페이즈 입력"
+  },
+  "cardios.solution.30": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "PSNR 32.01 · SSIM 0.937"
+  },
+  "cardios.solution.31": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/wss.mp4"
+  },
+  "cardios.solution.32": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/wss.jpg"
+  },
+  "cardios.solution.33": {
+   "type": "text",
+   "label": "문구",
+   "value": "03"
+  },
+  "cardios.solution.34": {
+   "type": "text",
+   "label": "문구",
+   "value": "위험도 · FFR 예측"
+  },
+  "cardios.solution.35": {
+   "type": "text",
+   "label": "소제목",
+   "value": "AI-DPS"
+  },
+  "cardios.solution.36": {
+   "type": "text",
+   "label": "설명",
+   "value": "4D 혈관 위에서 압력과 벽전단응력을 계산해<br/>FFR을 예측합니다."
+  },
+  "cardios.solution.37": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "환자 맞춤형 혈류 해석"
+  },
+  "cardios.solution.38": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "민감도 · 특이도 80% 이상"
+  },
+  "cardios.solution.39": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "도입 문의하기"
+  },
+  "cardios.why.1": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "01"
+  },
+  "cardios.why.2": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "카테터 없이 판단할 수 있으니까"
+  },
+  "cardios.why.3": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "침습 검사 대신<br/>이미 촬영된 CT로 판단합니다."
+  },
+  "cardios.why.4": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "비침습"
+  },
+  "cardios.why.5": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "이미 촬영된 CT 활용"
+  },
+  "cardios.why.6": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "02"
+  },
+  "cardios.why.7": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "CT 한 장으로 한 주기를 보니까"
+  },
+  "cardios.why.8": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "이완기 한 시점의 CT만으로<br/>심장 한 주기를 4D로 복원합니다."
+  },
+  "cardios.why.9": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "Single phase"
+  },
+  "cardios.why.10": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "방사선 노출 감소"
+  },
+  "cardios.why.11": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "03"
+  },
+  "cardios.why.12": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "수 분 안에, 병원 안에서 끝나니까"
+  },
+  "cardios.why.13": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "병원 내부에서 분석하고<br/>결과는 모바일로 확인합니다."
+  },
+  "cardios.why.14": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "5분"
+  },
+  "cardios.why.15": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "On-site 분석 · 모바일 확인"
+  },
+  "cardios.why.16": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/ct_heart.mp4"
+  },
+  "cardios.why.17": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/ct_heart.jpg"
+  },
+  "cardios.why.18": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/v03.mp4"
+  },
+  "cardios.why.19": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/contact_bg.jpg"
+  },
+  "cardios.why.20": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "병원 내부 서버"
+  },
+  "cardios.why.21": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "On-site 분석"
+  },
+  "cardios.why.22": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/logo_white.png"
+  },
+  "cardios.why.23": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "외부 전송 없음"
+  },
+  "cardios.why.24": {
+   "type": "text",
+   "label": "문구",
+   "value": "분석 완료 · 결과 화면 예시"
+  },
+  "cardios.why.25": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "CT 영상 불러오기"
+  },
+  "cardios.why.26": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "AI 자동 분할 (MIAS)"
+  },
+  "cardios.why.27": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "4D 심장 주기 복원"
+  },
+  "cardios.why.28": {
+   "type": "text",
+   "label": "목록 항목",
+   "value": "FFR 예측 (AI-DPS)"
+  },
+  "cardios.why.29": {
+   "type": "text",
+   "label": "문구",
+   "value": "Average FFR"
+  },
+  "cardios.why.30": {
+   "type": "text",
+   "label": "문구",
+   "value": "0.83"
+  },
+  "cardios.why.31": {
+   "type": "text",
+   "label": "문구",
+   "value": "Mid-LAD stenosis"
+  },
+  "cardios.why.32": {
+   "type": "text",
+   "label": "문구",
+   "value": "결과 화면 예시"
+  },
+  "cardios.why.33": {
+   "type": "text",
+   "label": "문구",
+   "value": "<b>5분</b>이내 결과 확인"
+  },
+  "cardios.tst2.1": {
+   "type": "text",
+   "label": "설명",
+   "value": "의료진 후기"
+  },
+  "cardios.tst2.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "진료실에서 먼저 써 본<br/>의료진의 이야기"
+  },
+  "cardios.bnr-sec.1": {
+   "type": "text",
+   "label": "소제목",
+   "value": "의료영상이 진단 인사이트가 되는 과정,<br/><b>소개 영상</b>으로 확인하세요."
+  },
+  "cardios.bnr-sec.2": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "소개 영상 바로가기"
+  },
+  "cardios.bnr-sec.3": {
+   "type": "image",
+   "label": "태블릿으로 CARDIOS 결과 화면을 확인하는 의료진",
+   "value": "/assets/doctor_report.jpg"
+  },
+  "cardios.vmod.1": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/cardios_cf.mp4"
+  },
+  "cardios.vmod.2": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/cardios_cf.jpg"
+  },
+  "cardios.research.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "Research"
+  },
+  "cardios.research.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "<b>연구와 성과</b>"
+  },
+  "cardios.faq.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "FAQ"
+  },
+  "cardios.faq.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "<b>자주 묻는</b> 질문"
+  },
+  "cardios.faq.3": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "Q."
+  },
+  "cardios.faq.4": {
+   "type": "text",
+   "label": "질문",
+   "value": "분석에 무엇이 필요한가요?"
+  },
+  "cardios.faq.5": {
+   "type": "text",
+   "label": "설명",
+   "value": "이미 촬영된 관상동맥 CT와 기초 생체정보면 됩니다."
+  },
+  "cardios.faq.6": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "Q."
+  },
+  "cardios.faq.7": {
+   "type": "text",
+   "label": "질문",
+   "value": "분석 결과는 어떻게 활용하나요?"
+  },
+  "cardios.faq.8": {
+   "type": "text",
+   "label": "설명",
+   "value": "관상동맥 위험도와 FFR 예측값을 함께 보여 드려, 의료진이 치료 방향을 검토할 때 참고하실 수 있습니다."
+  },
+  "cardios.faq.9": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "Q."
+  },
+  "cardios.faq.10": {
+   "type": "text",
+   "label": "질문",
+   "value": "의료 데이터가 외부로 전송되나요?"
+  },
+  "cardios.faq.11": {
+   "type": "text",
+   "label": "설명",
+   "value": "아니요. 병원 내부에서 실행되는 On-site 소프트웨어입니다."
+  },
+  "cardios.faq.12": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "Q."
+  },
+  "cardios.faq.13": {
+   "type": "text",
+   "label": "질문",
+   "value": "어떤 기관에서 도입할 수 있나요?"
+  },
+  "cardios.faq.14": {
+   "type": "text",
+   "label": "설명",
+   "value": "의료기관과 전문 건강검진센터를 위한 B2B 라이선스입니다."
+  },
+  "cardios.contact.1": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "Contact"
+  },
+  "cardios.contact.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "의료기관 · 검진센터를 위한<br/>CARDIOS 도입 상담"
+  },
+  "cardios.contact.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "도입 문의하기"
+  },
+  "cardios.contact.4": {
+   "type": "text",
+   "label": "문구",
+   "value": "더멘드바이오시뮬레이터(주)"
+  },
+  "cardios.contact.5": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "이메일"
+  },
+  "cardios.contact.6": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "주소"
+  },
+  "cardios.contact.7": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "대표"
+  },
+  "cardios.ft.1": {
+   "type": "text",
+   "label": "문구",
+   "value": "더멘드바이오시뮬레이터(주)"
+  },
+  "cardios.ft.2": {
+   "type": "text",
+   "label": "문구",
+   "value": "Contact"
+  },
+  "cardios.ft.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "회사소개"
+  },
+  "cardios.ft.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS"
+  },
+  "cardios.ft.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK"
+  },
+  "cardios.ft.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "성과"
+  },
+  "cardios.ft.7": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/mend_logo_white.png"
+  },
+  "cardios.ft.8": {
+   "type": "text",
+   "label": "문구",
+   "value": "※ 본 제품은 의료기기가 아닙니다. CARDIOS는 인허가 완료 전 단계의 진단 보조 소프트웨어입니다."
+  },
+  "cardios.ft.9": {
+   "type": "link",
+   "label": "링크 · 개인정보처리방침",
+   "value": "https://themendbio.com/policy/privacy"
+  },
+  "cardios.ft.10": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "개인정보처리방침"
+  },
+  "cardios.ft.11": {
+   "type": "link",
+   "label": "링크 · 계정 · 데이터 삭제",
+   "value": "https://themendbio.com/policy/account-deletion"
+  },
+  "cardios.ft.12": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "계정 · 데이터 삭제"
+  },
+  "cardios.ft.13": {
+   "type": "text",
+   "label": "문구",
+   "value": "© 2026 더멘드바이오시뮬레이터(주). All rights reserved."
+  },
+  "easy.fab.1": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "easy.hdr.1": {
+   "type": "image",
+   "label": "The M.E.N.D. BioSimulator",
+   "value": "/assets/mend_logo_white.png"
+  },
+  "easy.hdr.2": {
+   "type": "image",
+   "label": "The M.E.N.D. BioSimulator",
+   "value": "/assets/mend_logo.png"
+  },
+  "easy.hdr.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "회사소개"
+  },
+  "easy.hdr.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS"
+  },
+  "easy.hdr.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK"
+  },
+  "easy.hdr.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "성과"
+  },
+  "easy.hdr.7": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "KO"
+  },
+  "easy.hdr.8": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EN"
+  },
+  "easy.hdr.9": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "문의하기"
+  },
+  "easy.top.1": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/easycheck_film.mp4"
+  },
+  "easy.top.2": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/easycheck_film.jpg"
+  },
+  "easy.top.3": {
+   "type": "image",
+   "label": "EASYCHECK",
+   "value": "/assets/easycheck_logo_white.png"
+  },
+  "easy.top.4": {
+   "type": "text",
+   "label": "섹션 라벨",
+   "value": "스마트워치 수분 참고지수"
+  },
+  "easy.top.5": {
+   "type": "text",
+   "label": "큰 제목",
+   "value": "몸이 보내는 SOS,<br/>놓치고 계셨나요?"
+  },
+  "easy.top.6": {
+   "type": "text",
+   "label": "설명",
+   "value": "워치 하나로, 매일의 건강 수치를 확인해 보세요."
+  },
+  "easy.top.7": {
+   "type": "link",
+   "label": "링크 · Google Play에서 다운로드",
+   "value": "https://play.google.com/store/apps/details?id=com.themend.easycheck"
+  },
+  "easy.top.8": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "Google Play에서 다운로드"
+  },
+  "easy.top.9": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "사용 방법 보기"
+  },
+  "easy.top.10": {
+   "type": "text",
+   "label": "문구",
+   "value": "무료 웰니스 앱, Android 스마트워치와 함께 사용합니다"
+  },
+  "easy.top.11": {
+   "type": "text",
+   "label": "숫자 (올라가는 애니메이션)",
+   "value": "61,000"
+  },
+  "easy.top.12": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "건+"
+  },
+  "easy.top.13": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "연구 데이터"
+  },
+  "easy.top.14": {
+   "type": "text",
+   "label": "숫자 (올라가는 애니메이션)",
+   "value": "3"
+  },
+  "easy.top.15": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "단계"
+  },
+  "easy.top.16": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "연동부터 점수 확인까지"
+  },
+  "easy.top.17": {
+   "type": "text",
+   "label": "숫자 (올라가는 애니메이션)",
+   "value": "4"
+  },
+  "easy.top.18": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "가지"
+  },
+  "easy.top.19": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "수분 · 혈관 컨디션 · 혈액 순환 · 맥박"
+  },
+  "easy.top.20": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "신촌세브란스, UNIST 폭염연구센터 협업<br/>SCIE 논문 게재"
+  },
+  "easy.life.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "수분은 생각보다<br/>빨리 빠져나갑니다"
+  },
+  "easy.life.2": {
+   "type": "image",
+   "label": "스마트워치를 차고 도심 마라톤 코스를 달리는 러너",
+   "value": "/assets/easycheck_run.jpg"
+  },
+  "easy.life.3": {
+   "type": "text",
+   "label": "설명",
+   "value": "러닝 · 마라톤"
+  },
+  "easy.life.4": {
+   "type": "text",
+   "label": "소제목",
+   "value": "땀으로 빠진 만큼,<br/>몸은 버거워집니다"
+  },
+  "easy.life.5": {
+   "type": "text",
+   "label": "설명",
+   "value": "장거리를 달리면 땀으로 수분이 빠르게 빠져나가고, 혈액순환에도 부담이 커질 수 있어요. 무리하면 어지럼이나 실신으로 이어지기도 합니다."
+  },
+  "easy.life.6": {
+   "type": "image",
+   "label": "물 한 잔을 들고 스마트워치를 확인하는 사람",
+   "value": "/assets/easycheck_diet.jpg"
+  },
+  "easy.life.7": {
+   "type": "text",
+   "label": "설명",
+   "value": "다이어트 · 식단 관리"
+  },
+  "easy.life.8": {
+   "type": "text",
+   "label": "소제목",
+   "value": "덜 먹는 동안,<br/>물도 덜 마시게 됩니다"
+  },
+  "easy.life.9": {
+   "type": "text",
+   "label": "설명",
+   "value": "식사량을 크게 줄이거나 식욕을 줄이는 주사를 맞으면, 음식에서 얻던 수분까지 줄고 갈증도 덜 느끼기 쉬워요."
+  },
+  "easy.lifeband.1": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/easycheck_watch_scroll.mp4"
+  },
+  "easy.lifeband.2": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/easycheck_watch_scroll.jpg"
+  },
+  "easy.lifeband.3": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "워치 하나로,<br/>내 건강 수치를 확인합니다"
+  },
+  "easy.app.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "오늘도<br/>이지체크하세요"
+  },
+  "easy.app.2": {
+   "type": "text",
+   "label": "설명",
+   "value": "워치로 측정하면 수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 앱에 바로 쌓여요."
+  },
+  "easy.app.3": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/app_screen_1.jpg"
+  },
+  "easy.app.4": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/app_screen_2.jpg"
+  },
+  "easy.app.5": {
+   "type": "video",
+   "label": "영상",
+   "value": "/assets/easycheck_app.mp4"
+  },
+  "easy.app.6": {
+   "type": "image",
+   "label": "영상 첫 화면(포스터)",
+   "value": "/assets/easycheck_app.jpg"
+  },
+  "easy.app.7": {
+   "type": "text",
+   "label": "설명",
+   "value": "실제 앱 화면"
+  },
+  "easy.app.8": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/app_screen_4.jpg"
+  },
+  "easy.app.9": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/app_screen_5.jpg"
+  },
+  "easy.how.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "세 단계면 충분합니다"
+  },
+  "easy.how.2": {
+   "type": "image",
+   "label": "수분지수 72점이 표시된 스마트워치 화면",
+   "value": "/assets/easycheck_watch.jpg"
+  },
+  "easy.how.3": {
+   "type": "image",
+   "label": "PPG 파형을 스펙트로그램으로 바꿔 분석하는 화면",
+   "value": "/assets/how_step2.jpg"
+  },
+  "easy.how.4": {
+   "type": "image",
+   "label": "수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시된 앱 화면",
+   "value": "/assets/how_step3.jpg"
+  },
+  "easy.how.5": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "1"
+  },
+  "easy.how.6": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "워치를 착용하고 연동해요"
+  },
+  "easy.how.7": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "앱을 설치하고 워치를 연결하면 측정이 시작됩니다."
+  },
+  "easy.how.8": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "2"
+  },
+  "easy.how.9": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "AI가 신호를 분석해요"
+  },
+  "easy.how.10": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "PPG 파형을 스펙트로그램으로 바꿔 분석합니다."
+  },
+  "easy.how.11": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "3"
+  },
+  "easy.how.12": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "점수로 확인해요"
+  },
+  "easy.how.13": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "건강 수치와 변화 추이를 앱에서 봅니다."
+  },
+  "easy.who.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "이런 분들께 더 필요해요"
+  },
+  "easy.who.2": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/who_diet.jpg"
+  },
+  "easy.who.3": {
+   "type": "text",
+   "label": "설명",
+   "value": "식단 관리 중인 분"
+  },
+  "easy.who.4": {
+   "type": "text",
+   "label": "소제목",
+   "value": "배고픔인 줄 알았던 신호가 갈증일 수 있어요"
+  },
+  "easy.who.5": {
+   "type": "text",
+   "label": "설명",
+   "value": "“자꾸 군것질을 했는데, 알고 보니 물이 필요했어요.”"
+  },
+  "easy.who.6": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "섭취 가이드"
+  },
+  "easy.who.7": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "오늘의 수분 섭취"
+  },
+  "easy.who.8": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/who_office.jpg"
+  },
+  "easy.who.9": {
+   "type": "text",
+   "label": "설명",
+   "value": "종일 앉아 일하는 분"
+  },
+  "easy.who.10": {
+   "type": "text",
+   "label": "소제목",
+   "value": "집중이 안 되는 오후, 수분 상태도 살펴보세요"
+  },
+  "easy.who.11": {
+   "type": "text",
+   "label": "설명",
+   "value": "“피곤해서 커피를 마셨는데, 알고 보니 물이 필요했어요.”"
+  },
+  "easy.who.12": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "68점"
+  },
+  "easy.who.13": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "오후 3시 수분 지수"
+  },
+  "easy.who.14": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/who_gym.jpg"
+  },
+  "easy.who.15": {
+   "type": "text",
+   "label": "설명",
+   "value": "운동하는 분"
+  },
+  "easy.who.16": {
+   "type": "text",
+   "label": "소제목",
+   "value": "기록이 떨어진다면, 수분부터 확인하세요"
+  },
+  "easy.who.17": {
+   "type": "text",
+   "label": "설명",
+   "value": "“기록이 안 나와서 더 몰아붙였는데, 사실 물이 부족했어요.”"
+  },
+  "easy.who.18": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "61점"
+  },
+  "easy.who.19": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "운동 후 수분 지수"
+  },
+  "easy.who.20": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/who_work.jpg"
+  },
+  "easy.who.21": {
+   "type": "text",
+   "label": "설명",
+   "value": "야외에서 일하는 분"
+  },
+  "easy.who.22": {
+   "type": "text",
+   "label": "소제목",
+   "value": "땀으로 빠진 수분은 느끼기 전에 한계에 닿아요"
+  },
+  "easy.who.23": {
+   "type": "text",
+   "label": "설명",
+   "value": "“버티기보다 물을 챙겨야 했어요.”"
+  },
+  "easy.who.24": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "물 마실 시간"
+  },
+  "easy.who.25": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "수분 지수가 낮아요"
+  },
+  "easy.who.26": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/who_senior.jpg"
+  },
+  "easy.who.27": {
+   "type": "text",
+   "label": "설명",
+   "value": "부모님을 챙기는 분"
+  },
+  "easy.who.28": {
+   "type": "text",
+   "label": "소제목",
+   "value": "괜찮다고 하셔도 몸은 괜찮지 않을 수 있어요"
+  },
+  "easy.who.29": {
+   "type": "text",
+   "label": "설명",
+   "value": "“괜찮다고 하셔서 믿었는데, 나중에 후회했어요.”"
+  },
+  "easy.who.30": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "변화 알림"
+  },
+  "easy.who.31": {
+   "type": "text",
+   "label": "짧은 문구",
+   "value": "수분 지수 변화"
+  },
+  "easy.more.1": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "EASYCHECK 소식"
+  },
+  "easy.more.2": {
+   "type": "text",
+   "label": "섹션 제목",
+   "value": "지금, 수분 관리를 시작하세요"
+  },
+  "easy.more.3": {
+   "type": "link",
+   "label": "링크 · Google Play에서 다운로드",
+   "value": "https://play.google.com/store/apps/details?id=com.themend.easycheck"
+  },
+  "easy.more.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "Google Play에서 다운로드"
+  },
+  "easy.more.5": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "가격"
+  },
+  "easy.more.6": {
+   "type": "text",
+   "label": "항목 내용",
+   "value": "무료"
+  },
+  "easy.more.7": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "지원"
+  },
+  "easy.more.8": {
+   "type": "text",
+   "label": "항목 내용",
+   "value": "Android"
+  },
+  "easy.more.9": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "필요 기기"
+  },
+  "easy.more.10": {
+   "type": "text",
+   "label": "항목 내용",
+   "value": "스마트워치"
+  },
+  "easy.more.11": {
+   "type": "text",
+   "label": "항목 이름",
+   "value": "문의"
+  },
+  "easy.ft.1": {
+   "type": "text",
+   "label": "문구",
+   "value": "더멘드바이오시뮬레이터(주)"
+  },
+  "easy.ft.2": {
+   "type": "text",
+   "label": "문구",
+   "value": "Contact"
+  },
+  "easy.ft.3": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "회사소개"
+  },
+  "easy.ft.4": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "CARDIOS"
+  },
+  "easy.ft.5": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "EASYCHECK"
+  },
+  "easy.ft.6": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "성과"
+  },
+  "easy.ft.7": {
+   "type": "image",
+   "label": "이미지",
+   "value": "/assets/mend_logo_white.png"
+  },
+  "easy.ft.8": {
+   "type": "text",
+   "label": "문구",
+   "value": "본 앱은 의료기기가 아닌 웰니스 기기입니다. EASYCHECK가 제공하는 모든 건강 지표(수분·혈관 컨디션·혈액 순환·맥박)는 참고용 정보이며, 의학적 진단·치료의 목적으로 사용되지 않습니다."
+  },
+  "easy.ft.9": {
+   "type": "link",
+   "label": "링크 · 개인정보처리방침",
+   "value": "https://themendbio.com/policy/privacy"
+  },
+  "easy.ft.10": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "개인정보처리방침"
+  },
+  "easy.ft.11": {
+   "type": "link",
+   "label": "링크 · 계정 · 데이터 삭제",
+   "value": "https://themendbio.com/policy/account-deletion"
+  },
+  "easy.ft.12": {
+   "type": "text",
+   "label": "버튼 · 링크 문구",
+   "value": "계정 · 데이터 삭제"
+  },
+  "easy.ft.13": {
+   "type": "text",
+   "label": "문구",
+   "value": "© 2026 더멘드바이오시뮬레이터(주). All rights reserved."
+  }
+ },
+ "lists": {
+  "news_home": {
+   "label": "회사 홈 · 소식",
+   "items": [
+    {
+     "date": "YYYY.MM",
+     "tag": "EASYCHECK",
+     "title": "더멘드바이오시뮬레이터, UNIST 폭염연구센터와 수분 지수 공동연구",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "2024.01",
+     "tag": "CARDIOS",
+     "title": "CARDIOS, CES 2024에서 4D 심장 복원 기술 소개",
+     "image": "/assets/v01_poster.jpg",
+     "link": "#news"
+    }
+   ]
+  },
+  "news_easy": {
+   "label": "EASYCHECK · 소식",
+   "items": [
+    {
+     "date": "YYYY.MM",
+     "tag": "뉴스",
+     "title": "스마트워치 웰니스 앱 EASYCHECK, Google Play 출시",
+     "image": "/assets/easycheck_watch.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "2025",
+     "tag": "특허·기술",
+     "title": "수분 지수 연구, SCIE 국제학술지 CMPB 게재",
+     "image": "/assets/easycheck_closeup.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "특허·기술",
+     "title": "비접촉 생체신호 측정 기술, 국내 특허 등록",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "협력",
+     "title": "UNIST 폭염연구센터와 수분 지수 공동연구",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "협력",
+     "title": "신촌세브란스병원과 EASYCHECK 협업",
+     "image": "/assets/easycheck_closeup.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "뉴스",
+     "title": "EASYCHECK 업데이트, 수분 지수 변화 추이 화면 추가",
+     "image": "/assets/easycheck_watch.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "2024.01",
+     "tag": "뉴스",
+     "title": "CES 2024 참가, 웨어러블 생체신호 기술 소개",
+     "image": "/assets/easycheck_film.jpg",
+     "link": "#news"
+    },
+    {
+     "date": "YYYY.MM",
+     "tag": "협력",
+     "title": "연세대학교 기술지주 투자 유치",
+     "image": "/assets/easycheck_closeup.jpg",
+     "link": "#news"
+    }
+   ]
+  },
+  "research": {
+   "label": "CARDIOS · 연구와 성과",
+   "items": [
+    {
+     "date": "2026",
+     "tag": "논문",
+     "title": "CT 한 장으로 심장의 움직임을 영상으로 만드는 AI",
+     "desc": "확산(diffusion) 모델로 이완기 CT 한 장에서 심장 한 주기의 4D 영상을 합성했습니다. Computer Methods and Programs in Biomedicine 게재.",
+     "image": "/assets/contact_bg.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "2025",
+     "tag": "논문",
+     "title": "환자마다 다른 혈액 점도를 반영한 혈류 해석",
+     "desc": "물리 법칙을 결합한 딥러닝으로 환자별 혈액 점도를 추정해 혈류 해석의 정확도를 높였습니다.",
+     "image": "/assets/vessels.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "미국",
+     "tag": "특허",
+     "title": "4D 심장 복원 · 혈류 해석 기술, 미국 특허 등록",
+     "desc": "CARDIOS 핵심 기술에 대해 미국 특허(US 12,198,350)를 등록했습니다.",
+     "image": "/assets/cardios_4d_software.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "국내",
+     "tag": "특허",
+     "title": "국내 특허 등록 · 출원",
+     "desc": "심혈관 영상 분석 기술로 국내 특허를 등록하고 추가 출원을 진행했습니다.",
+     "image": "/assets/wss.jpg",
+     "link": "#research",
+     "fit": true
+    },
+    {
+     "date": "2024",
+     "tag": "뉴스",
+     "title": "CES 2024에서 CARDIOS 소개",
+     "desc": "미국 라스베이거스 CES 2024에서 4D 심장 복원 기술을 선보였습니다.",
+     "image": "/assets/v01_poster.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "임상",
+     "tag": "MOU·협력",
+     "title": "세브란스 · 부산대병원 임상 검증",
+     "desc": "두 병원과 함께 CARDIOS의 임상 검증을 진행했습니다.",
+     "image": "/assets/doctor_report.jpg",
+     "link": "#research",
+     "fit": false
+    },
+    {
+     "date": "협력",
+     "tag": "MOU·협력",
+     "title": "강남성모병원과 협력",
+     "desc": "심혈관 진단 분야에서 협력 관계를 맺고 있습니다.",
+     "image": "/assets/ct_heart.jpg",
+     "link": "#research",
+     "fit": false
+    }
+   ]
+  },
+  "wins": {
+   "label": "회사 홈 · 주요 성과",
+   "items": [
+    {
+     "tag": "투자",
+     "title": "연세대학교 기술지주 투자 유치",
+     "desc": "연세대학교 기술지주가 주주로 참여하고 있습니다.",
+     "image": ""
+    },
+    {
+     "tag": "선정",
+     "title": "TIPS 선정",
+     "desc": "민간투자주도형 기술창업지원 프로그램에 선정되었습니다.",
+     "image": ""
+    },
+    {
+     "tag": "투자",
+     "title": "부산대학교 기술지주 투자 유치",
+     "desc": "부산대학교 기술지주가 주주로 참여하고 있습니다.",
+     "image": ""
+    },
+    {
+     "tag": "협업",
+     "title": "UNIST 폭염연구센터 공동연구",
+     "desc": "EASYCHECK 수분 지수 연구를 함께하고 있습니다.",
+     "image": ""
+    },
+    {
+     "tag": "협력",
+     "title": "강남성모병원과 협력",
+     "desc": "협력 관계를 맺고 있습니다.",
+     "image": ""
+    },
+    {
+     "tag": "임상",
+     "title": "세브란스 · 부산대병원 임상 검증",
+     "desc": "CARDIOS 임상 검증을 진행했습니다.",
+     "image": ""
+    }
+   ]
+  },
+  "partners": {
+   "label": "회사 홈 · 파트너",
+   "groups": [
+    {
+     "name": "투자 · 주주",
+     "desc": "기술지주회사를 통해 지분을 보유하고 기반 기술을 함께 만들었습니다."
+    },
+    {
+     "name": "임상 검증",
+     "desc": "CARDIOS의 분석 결과를 실제 진료 데이터로 확인합니다."
+    },
+    {
+     "name": "공동연구 · 협력",
+     "desc": "새로운 측정 지표와 서비스를 함께 연구합니다."
+    }
+   ],
+   "items": [
+    {
+     "group": "투자 · 주주",
+     "name": "연세대학교 기술지주",
+     "role": "주주 · 기반 기술"
+    },
+    {
+     "group": "투자 · 주주",
+     "name": "부산대학교 기술지주",
+     "role": "주주"
+    },
+    {
+     "group": "임상 검증",
+     "name": "세브란스병원",
+     "role": "CARDIOS 임상 · EASYCHECK 협업"
+    },
+    {
+     "group": "임상 검증",
+     "name": "부산대학교병원",
+     "role": "CARDIOS 임상 검증"
+    },
+    {
+     "group": "공동연구 · 협력",
+     "name": "UNIST 폭염연구센터",
+     "role": "EASYCHECK 공동연구"
+    },
+    {
+     "group": "공동연구 · 협력",
+     "name": "강남성모병원",
+     "role": "심혈관 분야 협력"
+    }
+   ]
+  },
+  "trust": {
+   "label": "CARDIOS · 흐르는 문구",
+   "items": [
+    {
+     "text": "연세대학교 기반 기술"
+    },
+    {
+     "text": "세브란스병원 임상 검증"
+    },
+    {
+     "text": "부산대학교병원 임상 검증"
+    },
+    {
+     "text": "CES 2024 참가"
+    },
+    {
+     "text": "이완기 CT 한 장으로 4D 복원"
+    },
+    {
+     "text": "비침습 FFR 예측"
+    }
+   ]
+  },
+  "reviews": {
+   "label": "CARDIOS · 의료진 후기",
+   "items": [
+    {
+     "image": "/assets/prof_kjs.jpg",
+     "desc": "CT 촬영을 마치고 5분 만에 결과가 나와 진료실에서 즉시 치료 방향을 결정했습니다.",
+     "title": "김중선 교수",
+     "role": "연세대학교 의과대학 세브란스병원 심장내과"
+    },
+    {
+     "image": "/assets/prof_kjh.jpg",
+     "desc": "진단 결과는 모바일 기기에서 즉시 확인되어 진료실에서 바로 설명과 의사결정을 진행할 수 있어 사용이 편리했습니다.",
+     "title": "김준홍 교수",
+     "role": "양산부산대학교병원 순환기내과"
+    }
+   ]
+  }
+ }
+}

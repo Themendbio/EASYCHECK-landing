@@ -14,25 +14,25 @@ export default function AccountDeletionPage() {
     return (
         <article className="mx-auto max-w-3xl container-x py-12 lg:py-16">
             <PolicyNav />
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-primary mb-2">
+            <p className="flex items-center gap-3 text-[14px] font-semibold text-ec-blue mb-4 before:block before:h-[1.5px] before:w-11 before:bg-current before:content-['']">
                 EASYCHECK
             </p>
-            <h1 className="text-[26px] lg:text-[32px] font-bold text-text-primary leading-[1.3] mb-2">
+            <h1 className="text-[30px] lg:text-[40px] font-bold tracking-[-0.04em] text-ec-ink leading-[1.25] mb-3">
                 계정 및 데이터 삭제 안내
             </h1>
-            <p className="text-[13px] text-text-tertiary mb-10">개정 사전고지 · 버전 1.3 · 고지일 2026년 10월 2일 · 시행일 2026년 10월 9일</p>
+            <p className="text-[13px] text-ec-muted mb-10">개정 사전고지 · 버전 1.3 · 고지일 2026년 10월 2일 · 시행일 2026년 10월 9일</p>
 
             <p
-                className="text-[15px] text-text-secondary leading-[1.7] mb-10"
+                className="text-[15px] text-ec-muted leading-[1.7] mb-10"
                 style={{ wordBreak: 'keep-all' }}
             >
-                EASYCHECK(패키지명 <code className="text-text-primary">com.themend.easycheck</code>)
+                EASYCHECK(패키지명 <code className="text-ec-ink">com.themend.easycheck</code>)
                 사용자는 언제든지 계정과 관련 데이터의 삭제를 요청할 수 있습니다. 아래 방법 중 하나를
                 이용해 주세요.
             </p>
 
             <Section title="1. 앱에서 직접 삭제하기">
-                <ol className="list-decimal pl-5 space-y-2 text-[15px] text-text-secondary leading-[1.7]">
+                <ol className="list-decimal pl-5 space-y-2 text-[15px] text-ec-muted leading-[1.7]">
                     <li>EASYCHECK 앱을 실행하고 로그인합니다.</li>
                     <li>하단 <b>프로필(내 정보)</b> 탭으로 이동합니다.</li>
                     <li><b>회원 탈퇴</b>를 선택합니다.</li>
@@ -45,16 +45,16 @@ export default function AccountDeletionPage() {
             </Section>
 
             <Section title="2. 앱 없이 삭제 요청하기">
-                <p className="text-[15px] text-text-secondary leading-[1.7]">
+                <p className="text-[15px] text-ec-muted leading-[1.7]">
                     앱을 삭제했거나 로그인할 수 없는 경우, 아래 이메일로 가입에 사용한 정보를 기재해
                     삭제를 요청하실 수 있습니다. 접수 후 10일 이내에 처리하고 결과를 회신드립니다.
                 </p>
-                <ul className="mt-3 space-y-1.5 text-[15px] text-text-secondary leading-[1.7]">
+                <ul className="mt-3 space-y-1.5 text-[15px] text-ec-muted leading-[1.7]">
                     <li>
                         문의 이메일:{' '}
                         <a
                             href={`mailto:${CONTACT_EMAIL}?subject=계정 삭제 요청`}
-                            className="text-brand-primary hover:underline focus-ring rounded-sm"
+                            className="text-ec-blue hover:underline focus-ring rounded-sm"
                         >
                             {CONTACT_EMAIL}
                         </a>
@@ -65,17 +65,17 @@ export default function AccountDeletionPage() {
             </Section>
 
             <Section title="3. 삭제되는 데이터">
-                <p className="text-[15px] text-text-secondary leading-[1.7] mb-3">
+                <p className="text-[15px] text-ec-muted leading-[1.7] mb-3">
                     회원 탈퇴 시 아래 계정 식별정보와 측정자료를 즉시 삭제합니다. 법령상 보존이 필요한
                     결제 기록 등은 아래 기간에 따라 별도로 처리합니다.
                 </p>
-                <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-text-secondary leading-[1.7]">
+                <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-ec-muted leading-[1.7]">
                     <li>닉네임, 이메일, 카카오 계정 연결 정보, 프로필 이미지 URL</li>
                     <li>성별, 출생연도, 키, 몸무게</li>
                     <li>연결된 기기 정보 및 푸시 알림 토큰(FCM)</li>
                     <li>모든 로그인 세션</li>
                 </ul>
-                <p className="mt-3 text-[15px] text-text-secondary leading-[1.7]">
+                <p className="mt-3 text-[15px] text-ec-muted leading-[1.7]">
                     측정 원신호, 분석 결과·점수 및 관련 건강정보가 포함된 알림·집계는
                     회원 탈퇴 시 익명 보존하지 않고 즉시 삭제합니다. 복구용 백업에는 이러한
                     측정자료를 포함하지 않으며, 삭제된 측정자료를 백업에서 복원하지 않습니다.
@@ -83,7 +83,7 @@ export default function AccountDeletionPage() {
             </Section>
 
             <Section title="4. 보관되는 데이터 및 보관 기간">
-                <p className="text-[15px] text-text-secondary leading-[1.7] mb-3">
+                <p className="text-[15px] text-ec-muted leading-[1.7] mb-3">
                     측정 데이터는 아래 기간 동안 보관하며, 회원 탈퇴 시 즉시 삭제합니다. 분석·알림·집계가
                     생성되는 시점에 보관 기간이 새로 시작되거나 연장되지 않습니다. 그 밖의
                     데이터는 아래에 기재된 기간 동안 보관합니다.
@@ -91,7 +91,7 @@ export default function AccountDeletionPage() {
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-[14px]">
                         <thead>
-                            <tr className="bg-bg-subtle">
+                            <tr className="bg-ec-soft">
                                 <Th>항목</Th>
                                 <Th>보관 기간</Th>
                                 <Th>근거</Th>
@@ -118,9 +118,9 @@ export default function AccountDeletionPage() {
                 </div>
             </Section>
 
-            <p className="mt-12 pt-6 border-t border-border text-[14px] text-text-tertiary leading-[1.7]">
+            <p className="mt-12 pt-6 border-t border-ec-line text-[14px] text-ec-muted leading-[1.7]">
                 개인정보 처리에 관한 전체 내용은{' '}
-                <Link href="/policy/privacy" className="text-brand-primary hover:underline focus-ring rounded-sm">
+                <Link href="/policy/privacy" className="text-ec-blue hover:underline focus-ring rounded-sm">
                     개인정보처리방침
                 </Link>
                 에서 확인하실 수 있습니다.
@@ -132,7 +132,7 @@ export default function AccountDeletionPage() {
 function Section({ title, children }) {
     return (
         <section className="mb-10">
-            <h2 className="text-[18px] lg:text-[20px] font-semibold text-text-primary mb-3">
+            <h2 className="text-[19px] lg:text-[22px] font-bold tracking-[-0.03em] text-ec-ink mb-3">
                 {title}
             </h2>
             {children}
@@ -142,9 +142,9 @@ function Section({ title, children }) {
 
 function Note({ children }) {
     return (
-        <div className="mt-4 flex gap-3 bg-bg-subtle border border-border rounded-lg px-4 py-3">
+        <div className="mt-4 flex gap-3 bg-ec-soft border border-ec-line rounded-2xl px-4 py-3">
             <p
-                className="text-[14px] text-text-secondary leading-[1.6] m-0"
+                className="text-[14px] text-ec-muted leading-[1.6] m-0"
                 style={{ wordBreak: 'keep-all' }}
             >
                 {children}
@@ -155,7 +155,7 @@ function Note({ children }) {
 
 function Th({ children }) {
     return (
-        <th className="border border-border px-3 py-2 text-left font-semibold text-text-primary align-top">
+        <th className="border border-ec-line px-3 py-2 text-left font-semibold text-ec-ink align-top">
             {children}
         </th>
     );
@@ -163,7 +163,7 @@ function Th({ children }) {
 
 function Td({ children }) {
     return (
-        <td className="border border-border px-3 py-2 text-text-secondary align-top" style={{ wordBreak: 'keep-all' }}>
+        <td className="border border-ec-line px-3 py-2 text-ec-muted align-top" style={{ wordBreak: 'keep-all' }}>
             {children}
         </td>
     );
