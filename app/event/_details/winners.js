@@ -145,7 +145,7 @@ export default function WinnersPage() {
     return (
         <main className={styles.page}>
             <nav className={styles.nav} aria-label="이벤트 페이지 메뉴">
-                <Link href="/" aria-label="EASYCHECK 홈으로">
+                <Link href="/easycheck" aria-label="EASYCHECK 홈으로">
                     <img
                         className={styles.logo}
                         src="/images/easycheck-logo.webp"

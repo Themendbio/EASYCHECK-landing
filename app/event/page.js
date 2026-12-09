@@ -93,7 +93,11 @@ export default function EventListPage() {
             {/* 상단 브랜드 바 — 랜딩 내비게이션과 동일한 흰 배경/로고로 사이트 연속성 유지 */}
             <div className="border-b border-border bg-white">
                 <div className="mx-auto flex h-14 max-w-[960px] items-center container-x lg:h-16">
-                    <Link href="/" className="focus-ring rounded-md" aria-label="EASYCHECK 홈으로">
+                    <Link
+                        href="/easycheck"
+                        className="focus-ring rounded-md"
+                        aria-label="EASYCHECK 홈으로"
+                    >
                         <img
                             src="/images/easycheck-logo.webp"
                             alt="EASYCHECK"

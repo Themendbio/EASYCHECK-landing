@@ -389,7 +389,7 @@ export default function BoothCouponPage() {
     return (
         <main className={styles.page}>
             <nav className={styles.nav} aria-label="부스 쿠폰 메뉴">
-                <Link href="/" aria-label="EASYCHECK 홈으로">
+                <Link href="/easycheck" aria-label="EASYCHECK 홈으로">
                     <img
                         className={styles.logo}
                         src="/images/easycheck-logo.webp"
