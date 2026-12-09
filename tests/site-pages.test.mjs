@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { getContent, pageCss, pageTemplate } from '../lib/site/content.js';
-import { pageMetadata } from '../lib/site/meta.js';
+import { OG_IMAGES, pageMetadata } from '../lib/site/meta.js';
 import { PAGE_PATH, renderTemplate } from '../lib/site/render.js';
 
 const PAGES = ['home', 'easy', 'cardios'];
@@ -142,4 +142,19 @@ test('이벤트 화면의 상단 메뉴·푸터 정보가 납품 콘텐츠에서
     for (const src of [chrome.logo, chrome.logoWhite]) {
         assert.ok(existsSync(`public${src}`), src);
     }
+});
+
+test('공유 미리보기 그림이 정해진 페이지는 한국어·영문 모두 저장소의 1200×630 그림을 가리킨다', () => {
+    assert.ok(OG_IMAGES.easy, 'EASYCHECK 그림');
+    each((page, lang) => {
+        const meta = pageMetadata(page, lang);
+        const image = OG_IMAGES[page];
+        if (!image) {
+            assert.equal(meta.openGraph.images, undefined, `${page}/${lang}`);
+            return;
+        }
+        assert.ok(existsSync(`public${image}`), image);
+        assert.deepEqual(meta.openGraph.images, [{ url: image, width: 1200, height: 630 }]);
+        assert.equal(meta.twitter.card, 'summary_large_image', `${page}/${lang}`);
+    });
 });
