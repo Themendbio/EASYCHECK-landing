@@ -1,4 +1,4 @@
-/* 승인된 경품 이벤트 시안의 반응형 화면을 다른 페이지와 분리한다. */
+/* 경품 이벤트·당첨 확인·부스 쿠폰 화면의 공통 스타일 — 색·글꼴 굵기·버튼 모양은 새 공개 페이지(EASYCHECK)의 규칙을 따른다. */
 
 .page * {
     box-sizing: border-box;
@@ -6,43 +6,52 @@
 .page {
     font-family: var(--font-sans);
     color-scheme: light;
-    --ec-ink: #061c46;
-    --ec-blue: #0068b7;
-    --ec-sky: #e8f5ff;
-    --ec-muted: #53627a;
-    --ec-line: #dce5ee;
+    /* 새 공개 페이지(EASYCHECK)와 같은 색 — 글자용 파랑(--ec-blue)과 면용 파랑(--ec-acc)을 나눠 명암비를 지킨다 */
+    --ec-ink: #0f1e33;
+    --ec-blue: #1559b8;
+    --ec-acc: #1e6fd9;
+    --ec-sky: #eaf4fd;
+    --ec-muted: #5b6576;
+    --ec-line: #dde4ee;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
     width: 100%;
     margin: auto;
     color: var(--ec-ink);
     background: #fff;
     container: ecsite / inline-size;
 }
+/* 돌아가기 줄 — 사이트 상단 메뉴 아래, 히어로와 같은 바탕 위에 둔다 */
 .nav {
-    height: 62px;
-    padding: 0 32px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: #fff;
-    border-bottom: 1px solid var(--ec-line);
-}
-.logo {
-    width: 144px;
-    height: auto;
-    display: block;
+    padding: 18px max(40px, calc((100% - 920px) / 2)) 0;
+    background: var(--ec-sky);
 }
 .nav a {
-    padding: 12px 0;
-    border: 0;
-    background: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
     color: var(--ec-muted);
-    font: inherit;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.nav a::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+.nav a:hover {
+    color: var(--ec-ink);
 }
 .hero {
     background: var(--ec-sky);
-    padding: 46px 40px 30px;
+    padding: 22px 40px 36px;
 }
 .heroGrid {
     max-width: 920px;
@@ -54,10 +63,10 @@
 }
 .page h1 {
     margin: 0;
-    font-size: clamp(42px, 6.5cqi, 64px);
-    font-weight: 900;
-    line-height: 1.06;
-    letter-spacing: -0.055em;
+    font-size: clamp(40px, 6.2cqi, 58px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.04em;
     word-break: keep-all;
 }
 .page h1 span {
@@ -66,8 +75,9 @@
 .intro {
     max-width: 320px;
     margin: 20px 0 0;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.65;
+    color: var(--ec-muted);
     word-break: keep-all;
 }
 .art {
@@ -90,7 +100,7 @@
 }
 .dates div + div {
     padding-left: 24px;
-    border-left: 1px solid #c0d9ed;
+    border-left: 1px solid rgba(15, 30, 51, 0.14);
 }
 .dates span {
     display: block;
@@ -100,7 +110,7 @@
 .dates strong {
     display: block;
     font-size: 34px;
-    font-weight: 850;
+    font-weight: 700;
     line-height: 1.1;
     margin: 5px 0;
     letter-spacing: -0.03em;
@@ -116,7 +126,7 @@
     border: 0;
     background: #fee500;
     color: #191919;
-    border-radius: 12px;
+    border-radius: 999px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -124,10 +134,10 @@
     padding: 14px 20px;
     font: inherit;
     font-size: 17px;
-    font-weight: 750;
+    font-weight: 700;
 }
 .mainAction[data-style='blue'] {
-    background: var(--ec-blue);
+    background: var(--ec-acc);
     color: #fff;
 }
 .mainAction svg {
@@ -157,16 +167,16 @@
 }
 .status {
     background: #fff;
-    border: 1px solid #bbd9ee;
-    border-radius: 12px;
-    margin: 20px auto 0;
-    padding: 18px 20px;
+    border: 1px solid var(--ec-line);
+    border-radius: 20px;
+    margin: 24px auto 0;
+    padding: 22px 24px;
     max-width: 920px;
 }
 .status h2 {
     margin: 0 0 5px;
     font-size: 18px;
-    font-weight: 750;
+    font-weight: 700;
 }
 .status p {
     margin: 0;
@@ -181,9 +191,10 @@
     padding: 32px 40px 34px;
 }
 .sectionHeading {
-    margin: 0 0 20px;
-    font-size: 23px;
-    font-weight: 800;
+    margin: 0 0 22px;
+    font-size: 28px;
+    line-height: 1.35;
+    font-weight: 700;
     letter-spacing: -0.035em;
 }
 .prizeHeading {
@@ -209,8 +220,8 @@
     align-items: center;
     gap: 10px;
     padding: 22px;
-    border-radius: 18px;
-    background: #f5f7fa;
+    border-radius: 20px;
+    background: #f4f7fb;
 }
 .prizeCopy {
     min-width: 0;
@@ -219,14 +230,14 @@
     display: block;
     color: var(--ec-blue);
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 700;
     margin-bottom: 8px;
 }
 .prize h3 {
     margin: 0;
     font-size: 18px;
     line-height: 1.4;
-    font-weight: 750;
+    font-weight: 700;
     word-break: keep-all;
 }
 .prize .count {
@@ -237,7 +248,7 @@
 .count strong {
     color: var(--ec-ink);
     font-size: 25px;
-    font-weight: 850;
+    font-weight: 700;
     margin-right: 3px;
 }
 .product {
@@ -255,8 +266,8 @@
     justify-content: space-between;
     gap: 4px;
     padding: 28px;
-    background: #e8f5ff;
-    border: 1px solid #c3e0f5;
+    background: var(--ec-sky);
+    border: 1px solid var(--ec-line);
 }
 .prizeFirst .prizeCopy {
     display: grid;
@@ -272,7 +283,7 @@
 }
 .prizeFirst h3 {
     font-size: 29px;
-    font-weight: 850;
+    font-weight: 700;
     letter-spacing: -0.04em;
 }
 .prizeFirst .count {
@@ -303,7 +314,7 @@
 }
 .howIntro strong {
     color: var(--ec-ink);
-    font-weight: 750;
+    font-weight: 700;
 }
 .steps {
     list-style: none;
@@ -319,7 +330,7 @@
     display: flex;
     flex-direction: column;
     border: 1px solid var(--ec-line);
-    border-radius: 16px;
+    border-radius: 20px;
     background: #fff;
 }
 .stepTop {
@@ -338,7 +349,7 @@
     background: var(--ec-ink);
     color: #fff;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
 }
 .stepPlace {
     font-size: 13px;
@@ -349,7 +360,7 @@
     font-size: 22px;
     line-height: 1.35;
     letter-spacing: -0.035em;
-    font-weight: 800;
+    font-weight: 700;
     word-break: keep-all;
 }
 .step p {
@@ -361,7 +372,7 @@
 }
 .step p strong {
     color: var(--ec-ink);
-    font-weight: 650;
+    font-weight: 600;
 }
 .stepAction {
     margin-top: auto;
@@ -369,12 +380,12 @@
     min-height: 48px;
     padding: 12px;
     border: 0;
-    border-radius: 9px;
+    border-radius: 999px;
     color: #191919;
     background: #fee500;
     font: inherit;
     font-size: 14px;
-    font-weight: 750;
+    font-weight: 700;
 }
 .stepInstall {
     background: var(--ec-ink);
@@ -398,7 +409,7 @@
     margin-top: 18px;
     padding: 22px 24px;
     background: var(--ec-sky);
-    border-radius: 14px;
+    border-radius: 20px;
 }
 .completionMark {
     width: 40px;
@@ -407,7 +418,7 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--ec-blue);
+    background: var(--ec-acc);
     color: #fff;
 }
 .completionMark svg {
@@ -417,7 +428,7 @@
 .completion h3 {
     margin: 0 0 5px;
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 700;
     word-break: keep-all;
 }
 .completion p {
@@ -452,7 +463,7 @@
     display: block;
     color: var(--ec-ink);
     font-size: 14px;
-    font-weight: 750;
+    font-weight: 700;
     margin-bottom: 3px;
 }
 .terms {
@@ -463,7 +474,7 @@
 .terms summary {
     color: var(--ec-ink);
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 600;
     padding: 4px 0 10px;
 }
 .terms ul {
@@ -498,14 +509,10 @@
 }
 @container ecsite (max-width:600px) {
     .nav {
-        height: 54px;
-        padding: 0 22px;
-    }
-    .logo {
-        width: 126px;
+        padding: 10px 22px 0;
     }
     .hero {
-        padding: 26px 22px 24px;
+        padding: 12px 22px 28px;
     }
     .heroGrid {
         display: flex;
@@ -514,12 +521,12 @@
         text-align: center;
     }
     .page h1 {
-        font-size: clamp(38px, 12.2cqi, 48px);
-        line-height: 1.08;
+        font-size: clamp(34px, 11cqi, 44px);
+        line-height: 1.18;
     }
     .intro {
         margin: 13px auto 0;
-        font-size: 14px;
+        font-size: 15px;
         max-width: 290px;
         line-height: 1.55;
     }
@@ -557,7 +564,7 @@
         padding: 27px 22px 30px;
     }
     .sectionHeading {
-        font-size: 21px;
+        font-size: 22px;
         margin-bottom: 18px;
     }
     .prizes {
@@ -709,8 +716,8 @@
 .page button:focus-visible,
 .page a:focus-visible,
 .page summary:focus-visible {
-    outline: 3px solid var(--ec-blue);
-    outline-offset: 4px;
+    outline: 2px solid var(--ec-acc);
+    outline-offset: 3px;
 }
 .mainAction,
 .stepAction {

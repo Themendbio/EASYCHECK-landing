@@ -109,3 +109,26 @@ test('페이지마다 제목·canonical·언어 연결이 자기 주소로 잡�
     });
     assert.notEqual(pageMetadata('easy', 'ko').title, pageMetadata('easy', 'en').title);
 });
+
+test('이벤트 화면의 상단 메뉴·푸터 정보가 납품 콘텐츠에서 빠짐없이 나온다', async () => {
+    const { getChrome } = await import('../lib/site/chrome.js');
+    const chrome = getChrome();
+    assert.deepEqual(
+        chrome.nav.map((item) => item.href),
+        ['/#about', '/cardios', '/easycheck', '/#research'],
+    );
+    assert.ok(chrome.nav.every((item) => item.label));
+    assert.deepEqual(
+        chrome.policy.map((item) => item.href),
+        ['/policy/privacy', '/policy/account-deletion'],
+    );
+    assert.ok(chrome.policy.every((item) => item.label));
+    for (const key of ['name', 'ceo', 'bizno', 'ecomno', 'addr', 'email']) {
+        assert.ok(chrome.company[key], `푸터 ${key}`);
+    }
+    assert.match(chrome.contact.href, /^mailto:.+@/);
+    assert.match(chrome.disclaimer, /의료기기가 아닌/);
+    for (const src of [chrome.logo, chrome.logoWhite]) {
+        assert.ok(existsSync(`public${src}`), src);
+    }
+});

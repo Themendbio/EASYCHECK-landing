@@ -43,6 +43,15 @@
   --color-text-disabled: var(--text-disabled);
   --color-success: var(--success);
 
+  /* 이벤트 화면 — 새 공개 페이지(EASYCHECK)와 같은 색. 글자용 파랑(ec-blue)과 면용 파랑(ec-acc)을 나눈다. */
+  --color-ec-ink: #0F1E33;
+  --color-ec-blue: #1559B8;
+  --color-ec-acc: #1E6FD9;
+  --color-ec-sky: #EAF4FD;
+  --color-ec-muted: #5B6576;
+  --color-ec-line: #DDE4EE;
+  --color-ec-soft: #F4F7FB;
+
   --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius-sm: 6px;

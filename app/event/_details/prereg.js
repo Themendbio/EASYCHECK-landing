@@ -6,7 +6,6 @@ import { EVENT } from '../../../lib/event-config';
 import { eventPath } from '../../../lib/events';
 import { useEventClosed } from '../../../hooks/useEventClosed';
 import { useKakaoSdk } from '../../../hooks/useKakaoSdk';
-import { Footer } from '../../../components/footer';
 import { IconPlay } from '../../../components/icons';
 import styles from '../prereg/event.module.css';
 
@@ -142,16 +141,8 @@ export default function PreregEventPage() {
 
     return (
         <main className={styles.page}>
+            {/* 사이트 상단 메뉴·푸터는 /event 레이아웃이 두른다 — 여기서는 목록으로 돌아가는 길만 둔다 */}
             <nav className={styles.nav} aria-label="이벤트 페이지 메뉴">
-                <Link href="/easycheck" aria-label="EASYCHECK 홈으로">
-                    <img
-                        className={styles.logo}
-                        src="/images/easycheck-logo.webp"
-                        alt="EASYCHECK"
-                        width="144"
-                        height="27"
-                    />
-                </Link>
                 <Link href="/event">이벤트 목록</Link>
             </nav>
             <section className={styles.hero} aria-labelledby="event-heading">
@@ -545,7 +536,6 @@ export default function PreregEventPage() {
                     </ul>
                 </details>
             </div>
-            <Footer />
         </main>
     );
 }

@@ -12,7 +12,6 @@ import {
     parseBoothReturn,
 } from '../../../lib/booth-coupon';
 import { useKakaoSdk } from '../../../hooks/useKakaoSdk';
-import { Footer } from '../../../components/footer';
 import { IconPlay } from '../../../components/icons';
 import styles from '../prereg/event.module.css';
 import booth from './booth.module.css';
@@ -388,17 +387,6 @@ export default function BoothCouponPage() {
 
     return (
         <main className={styles.page}>
-            <nav className={styles.nav} aria-label="부스 쿠폰 메뉴">
-                <Link href="/easycheck" aria-label="EASYCHECK 홈으로">
-                    <img
-                        className={styles.logo}
-                        src="/images/easycheck-logo.webp"
-                        alt="EASYCHECK"
-                        width="144"
-                        height="27"
-                    />
-                </Link>
-            </nav>
             <section
                 className={booth.hero}
                 data-view={view}
@@ -493,7 +481,6 @@ export default function BoothCouponPage() {
                     </details>
                 </div>
             )}
-            <Footer />
         </main>
     );
 }
