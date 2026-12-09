@@ -26,7 +26,6 @@ function render(nowIso) {
         },
         '../../hooks/useEventClosed': { useEventBoard: () => board },
         '../../lib/events': require('../lib/events.js'),
-        '../../components/footer': { Footer: () => null },
         '../../components/icons': { IconChevronRight: () => null, IconClock: () => null },
     };
     runInNewContext(compiled, {

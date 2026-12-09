@@ -36,7 +36,6 @@ function render({
         '../../../lib/events': require('../lib/events.js'),
         '../../../hooks/useEventClosed': { useEventClosed: () => closed },
         '../../../hooks/useKakaoSdk': { useKakaoSdk: () => ({ ready, error }) },
-        '../../../components/footer': { Footer: () => null },
         '../../../components/icons': { IconPlay: () => null },
         '../prereg/event.module.css': {
             default: new Proxy({}, { get: (_, name) => String(name) }),
