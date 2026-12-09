@@ -81,3 +81,21 @@ test('사이트맵에는 목록과 공개 이벤트의 번호 주소만 오른�
         [],
     );
 });
+
+test('사이트맵에는 회사 홈·CARDIOS·EASYCHECK 의 한국어·영문 주소와 정책 주소가 오른다', () => {
+    const sitemap = load('../app/sitemap.js', { '../lib/events': events });
+    const paths = Array.from(sitemap.default(), (entry) => new URL(entry.url).pathname);
+    for (const path of [
+        '/',
+        '/easycheck',
+        '/cardios',
+        '/en',
+        '/en/easycheck',
+        '/en/cardios',
+        '/policy/privacy',
+        '/policy/account-deletion',
+    ]) {
+        assert.ok(paths.includes(path), path);
+    }
+    assert.equal(new Set(paths).size, paths.length);
+});
