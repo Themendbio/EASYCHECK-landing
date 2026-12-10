@@ -71,20 +71,40 @@ test('옛 주소 두 곳에 넘김 페이지가 남아 있고 각자 자기 새 
     }
 });
 
-test('사이트맵에는 목록과 공개 이벤트의 번호 주소만 오른다', () => {
-    const sitemap = load('../app/sitemap.js', { '../lib/events': events });
-    const paths = Array.from(sitemap.default(), (entry) => new URL(entry.url).pathname);
-    assert.ok(paths.includes('/event'));
+const sitemapPaths = () => {
+    const sitemap = load('../app/sitemap.js', {
+        '../lib/posts': require('../lib/posts/index.js'),
+    });
+    return Array.from(sitemap.default(), (entry) => new URL(entry.url).pathname);
+};
+
+test('사이트맵에는 글의 주소가 오르고 목록·옛 주소·QR 전용 주소는 없다', () => {
+    const paths = sitemapPaths();
     assert.ok(paths.includes('/event/1'));
+    assert.ok(paths.includes('/event/1/winners'));
+    assert.ok(!paths.includes('/event'));
     assert.deepEqual(
         paths.filter((p) => /^\/event\/(2|booth|prereg|winners)/.test(p)),
         [],
     );
 });
 
+test('/event 는 EASYCHECK 소식 란으로 넘기고 스크립트 없이도 갈 링크를 남긴다', () => {
+    const entry = forwardFrom('/event', '?utm=x', events.EVENT_LIST_FORWARD);
+    assert.deepEqual(entry.replaced, ['/easycheck#news']);
+    assert.match(entry.html, /href="\/easycheck#news"/);
+    const rendered = [];
+    const page = load('../app/event/page.js', {
+        '../../lib/events': events,
+        './_details/forward': { LegacyForward: (props) => rendered.push(props) && null },
+    });
+    renderToStaticMarkup(page.default());
+    assert.equal(rendered[0].to, '/easycheck#news');
+    assert.equal(rendered[0].message, 'EASYCHECK 소식으로 이동 중입니다.');
+});
+
 test('사이트맵에는 회사 홈·CARDIOS·EASYCHECK 의 한국어·영문 주소와 정책 주소가 오른다', () => {
-    const sitemap = load('../app/sitemap.js', { '../lib/events': events });
-    const paths = Array.from(sitemap.default(), (entry) => new URL(entry.url).pathname);
+    const paths = sitemapPaths();
     for (const path of [
         '/',
         '/easycheck',
