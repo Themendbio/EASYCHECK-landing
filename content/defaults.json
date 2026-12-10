@@ -2639,10 +2639,10 @@
    "label": "CARDIOS · 의료진 후기",
    "items": [
     {
-     "image": "/assets/prof_kjs.jpg",
-     "desc": "CT 촬영을 마치고 5분 만에 결과가 나와 진료실에서 즉시 치료 방향을 결정했습니다.",
-     "title": "김중선 교수",
-     "role": "연세대학교 의과대학 세브란스병원 심장내과"
+     "image": "/assets/prof_kds.jpg",
+     "desc": "Cardiac Motion Cycle을 반영한 4D CT 기반 진단은 … 차세대 비침습 심혈관 진단 플랫폼으로 발전할 가능성이 매우 큰 기술이라고 생각합니다",
+     "title": "김두상",
+     "role": "중앙보훈병원 심장혈관 흉부외과"
     },
     {
      "image": "/assets/prof_kjh.jpg",
