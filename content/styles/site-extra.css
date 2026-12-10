@@ -1,3 +1,6 @@
+/* additions for content added from the admin */
+.win-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.win-img{position:relative;overflow:hidden}
 /* KO · EN switch stays reachable on phones */
 .hdr .pill{white-space:nowrap}
 @media (max-width:960px){
