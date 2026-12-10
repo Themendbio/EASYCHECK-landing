@@ -1,6 +1,6 @@
 'use client';
 // 이벤트 화면의 상단 메뉴와 푸터 — 새 공개 페이지(회사 홈·EASYCHECK)의 것과 같은 모양·문구를 React 로 옮겼다.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from './site-chrome.module.css';
 
@@ -35,6 +35,37 @@ export function SiteShell({ children }) {
 
 export function SiteHeader({ chrome }) {
     const [open, setOpen] = useState(false);
+    const headerRef = useRef(null);
+    const btnRef = useRef(null);
+    const menuRef = useRef(null);
+    // 좁은 화면 메뉴가 열린 동안: 첫 링크로 초점을 옮기고, 뒤쪽 본문은 스크롤·탭 이동이 안 되게 막고,
+    // Esc 를 누르면 닫고 메뉴 버튼으로 초점을 돌린다. 넓은 화면으로 바뀌면 닫는다 — 납품 페이지(public/site.js)의 메뉴와 같은 동작.
+    useEffect(() => {
+        if (!open) return undefined;
+        const root = document.documentElement;
+        const behind = [...(headerRef.current?.parentElement?.children ?? [])].filter(
+            (el) => el !== headerRef.current,
+        );
+        const prevOverflow = root.style.overflow;
+        root.style.overflow = 'hidden';
+        behind.forEach((el) => el.setAttribute('inert', ''));
+        menuRef.current?.querySelector('a')?.focus();
+        const onKey = (e) => {
+            if (e.key !== 'Escape') return;
+            setOpen(false);
+            btnRef.current?.focus();
+        };
+        const wide = window.matchMedia('(min-width: 961px)');
+        const onWide = () => wide.matches && setOpen(false);
+        document.addEventListener('keydown', onKey);
+        wide.addEventListener('change', onWide);
+        return () => {
+            root.style.overflow = prevOverflow;
+            behind.forEach((el) => el.removeAttribute('inert'));
+            document.removeEventListener('keydown', onKey);
+            wide.removeEventListener('change', onWide);
+        };
+    }, [open]);
     const links = (onNavigate) =>
         chrome.nav.map((item) => (
             <Link
@@ -48,7 +79,7 @@ export function SiteHeader({ chrome }) {
             </Link>
         ));
     return (
-        <header className={styles.hdr} data-open={open}>
+        <header ref={headerRef} className={styles.hdr} data-open={open}>
             <div className={styles.hdrIn}>
                 <Link href="/" aria-label="더멘드바이오시뮬레이터 홈">
                     <img
@@ -63,6 +94,7 @@ export function SiteHeader({ chrome }) {
                 <div className={styles.hdrRight}>
                     <ContactPill contact={chrome.contact} />
                     <button
+                        ref={btnRef}
                         type="button"
                         className={styles.menuBtn}
                         aria-label="메뉴"
@@ -77,7 +109,7 @@ export function SiteHeader({ chrome }) {
                 </div>
             </div>
             {/* 좁은 화면 메뉴 — 상단 메뉴와 같은 링크를 오른쪽 위 버튼으로 연다 */}
-            <div id="site-mnav" className={styles.mnav} hidden={!open}>
+            <div ref={menuRef} id="site-mnav" className={styles.mnav} hidden={!open}>
                 <nav aria-label="주요 메뉴">{links(() => setOpen(false))}</nav>
                 <div className={styles.mnavFoot}>
                     <ContactPill contact={chrome.contact} tone="ink" />

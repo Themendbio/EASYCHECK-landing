@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { getContent, pageCss, pageTemplate } from '../lib/site/content.js';
-import { pageMetadata } from '../lib/site/meta.js';
+import { OG_IMAGES, pageMetadata } from '../lib/site/meta.js';
 import { PAGE_PATH, renderTemplate } from '../lib/site/render.js';
 
 const PAGES = ['home', 'easy', 'cardios'];
@@ -141,5 +141,43 @@ test('이벤트 화면의 상단 메뉴·푸터 정보가 납품 콘텐츠에서
     assert.match(chrome.disclaimer, /의료기기가 아닌/);
     for (const src of [chrome.logo, chrome.logoWhite]) {
         assert.ok(existsSync(`public${src}`), src);
+    }
+});
+
+test('공유 미리보기 그림이 정해진 페이지는 한국어·영문 모두 저장소의 1200×630 그림을 가리킨다', () => {
+    assert.ok(OG_IMAGES.easy, 'EASYCHECK 그림');
+    each((page, lang) => {
+        const meta = pageMetadata(page, lang);
+        const image = OG_IMAGES[page];
+        if (!image) {
+            assert.equal(meta.openGraph.images, undefined, `${page}/${lang}`);
+            return;
+        }
+        assert.ok(existsSync(`public${image}`), image);
+        assert.deepEqual(meta.openGraph.images, [{ url: image, width: 1200, height: 630 }]);
+        assert.equal(meta.twitter.card, 'summary_large_image', `${page}/${lang}`);
+    });
+});
+
+test('이벤트로 가는 길은 한국어 EASYCHECK 소식 란의 한 줄뿐이고 상단·푸터 메뉴와 영문 페이지에는 없다', () => {
+    const EVENT_HREF = /href="(\/en)?\/event[^"]*"/g;
+    const nav = (html, label) =>
+        html.match(new RegExp(`<nav aria-label="${label}"[^>]*>([\\s\\S]*?)</nav>`))[1];
+    const ko = render('easy', 'ko');
+    const news = ko.match(/<ul class="nws">([\s\S]*?)<\/ul>/)[1];
+    assert.equal(news.match(/<a href="\/event\/1\/winners">/g)?.length, 1, '소식 란의 줄');
+    assert.deepEqual(ko.match(EVENT_HREF), ['href="/event/1/winners"'], '그 밖에는 없음');
+    // 3건씩 넘기므로 첫 쪽(숨기지 않은 줄)에 있어야 보인다
+    assert.match(
+        news,
+        /<li class="nw[^"]*" data-i="\d" data-c="이벤트"><a href="\/event\/1\/winners">/,
+    );
+    const row = content.lists.news_easy.items.find((item) => item.link === '/event/1/winners');
+    assert.ok(existsSync(`public${row.image}`), row.image);
+    for (const page of PAGES) {
+        for (const label of ['주요 메뉴', '푸터 메뉴']) {
+            assert.doesNotMatch(nav(render(page, 'ko'), label), EVENT_HREF, `${page}/ko ${label}`);
+        }
+        assert.doesNotMatch(render(page, 'en'), EVENT_HREF, `${page}/en`);
     }
 });
