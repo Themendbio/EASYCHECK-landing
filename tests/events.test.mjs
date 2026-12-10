@@ -1,6 +1,5 @@
 // 이벤트 목록의 번호·진행/종료 판정·기간 표기와 옛 주소 넘김 규칙을 검사한다.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { EVENT } from '../lib/event-config.js';
 import {
@@ -17,6 +16,7 @@ import {
     legacyForwardUrl,
     winnersPath,
 } from '../lib/events.js';
+import { eventPost } from '../lib/posts/index.js';
 
 const at = (iso) => Date.parse(iso);
 const prize = EVENTS.find((e) => e.no === 1);
@@ -122,22 +122,11 @@ test('canonical 은 끝 슬래시를 떼고 옛 주소면 새 주소를 가리�
     assert.equal(canonicalPath('/event/booth'), '/event/booth');
 });
 
-test('공개 이벤트마다 상세 화면이, 당첨자 발표가 있는 이벤트마다 발표 화면이 등록돼 있다', () => {
-    // app/event/_details/index.js 는 JSX 화면을 불러오므로 등록 번호만 소스에서 읽는다
-    const source = readFileSync(new URL('../app/event/_details/index.js', import.meta.url), 'utf8');
-    const body = source.slice(source.indexOf('export const DETAILS'));
-    const registered = [...body.matchAll(/^\s+(\d+):\s*\{([^}]*)\}/gm)].map((m) => ({
-        no: Number(m[1]),
-        hasWinners: /\bWinners\b/.test(m[2]),
-    }));
-    assert.deepEqual(
-        registered.map((r) => r.no),
-        EVENTS.filter((e) => e.listed).map((e) => e.no),
-    );
-    assert.deepEqual(
-        registered.filter((r) => r.hasWinners).map((r) => r.no),
-        EVENTS.filter((e) => e.hasWinners).map((e) => e.no),
-    );
+test('공개 이벤트마다 안내 글이, 당첨자 발표가 있는 이벤트마다 발표 글이 있다', () => {
+    for (const event of EVENTS) {
+        assert.equal(Boolean(eventPost(event.no, 'guide')), event.listed, `안내 ${event.no}`);
+        assert.equal(Boolean(eventPost(event.no, 'winners')), event.hasWinners, `발표 ${event.no}`);
+    }
 });
 
 test('목록 스냅샷은 종료 여부나 한국 날짜가 바뀔 때만 달라지고, 풀면 남은 날이 붙은 두 구역이 된다', () => {

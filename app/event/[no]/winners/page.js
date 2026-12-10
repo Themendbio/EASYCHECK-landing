@@ -1,18 +1,19 @@
-// 번호 주소의 당첨자 발표(/event/1/winners) — 발표 화면이 등록된 번호만 빌드 때 페이지로 만든다.
+// 번호 주소의 당첨자 발표(/event/1/winners) — 발표 글이 있는 번호만 빌드 때 페이지로 만든다.
 import { notFound } from 'next/navigation';
-import { DETAILS } from '../../_details';
+import { PostPage } from '../../../../components/post/post-page';
+import { adjacentPosts, eventPost, getPosts } from '../../../../lib/posts/index';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-    return Object.keys(DETAILS)
-        .filter((no) => DETAILS[no].Winners)
-        .map((no) => ({ no }));
+    return getPosts()
+        .filter((post) => post.role === 'winners')
+        .map((post) => ({ no: String(post.event) }));
 }
 
 export default async function EventWinnersPage({ params }) {
     const { no } = await params;
-    const Winners = DETAILS[no]?.Winners;
-    if (!Winners) notFound();
-    return <Winners />;
+    const post = eventPost(Number(no), 'winners');
+    if (!post) notFound();
+    return <PostPage post={post} {...adjacentPosts(post)} docTitle={post.title} />;
 }
