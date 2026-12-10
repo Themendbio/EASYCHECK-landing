@@ -1,4 +1,4 @@
-// 당첨자 안내 페이지의 표시 분기를 모의 조회 결과로 렌더링해 당첨·미당첨·수령 기한을 검사한다.
+// 게시글 행동 영역의 당첨 확인 부품 표시 분기를 모의 조회 결과로 렌더링해 당첨·미당첨·수령 기한을 검사한다.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -10,7 +10,10 @@ import ts from 'typescript';
 import { EVENT, claimFormUrl } from '../lib/event-config.js';
 
 const require = createRequire(import.meta.url);
-const source = readFileSync(new URL('../app/event/_details/winners.js', import.meta.url), 'utf8');
+const source = readFileSync(
+    new URL('../components/post/actions/prereg-winners.jsx', import.meta.url),
+    'utf8',
+);
 const compiled = ts.transpileModule(source, {
     compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, allowJs: true },
     fileName: 'page.jsx',
@@ -23,31 +26,41 @@ function render({
     ready = true,
     error = false,
     claimClosed = false,
+    effects = false,
+    search = '',
 } = {}) {
     const states = [phase, status, cancelled];
     const calls = [];
+    const replaced = [];
+    const fetched = [];
     const pageModule = { exports: {} };
     const mocks = {
-        react: { ...React, useState: () => [states.shift(), () => {}], useEffect: () => {} },
-        'next/link': {
-            default: ({ children, ...props }) => React.createElement('a', props, children),
+        react: {
+            ...React,
+            useState: () => [states.shift(), () => {}],
+            useEffect: effects ? (fn) => fn() : () => {},
         },
         '../../../lib/event-config': require('../lib/event-config.js'),
-        '../../../lib/events': require('../lib/events.js'),
         '../../../hooks/useEventClosed': { useClaimClosed: () => claimClosed },
         '../../../hooks/useKakaoSdk': { useKakaoSdk: () => ({ ready, error }) },
-        '../../../components/footer': { Footer: () => null },
-        '../prereg/event.module.css': {
+        './action.module.css': {
             default: new Proxy({}, { get: (_, name) => String(name) }),
         },
+        './parts': { KakaoMark: () => null },
     };
     runInNewContext(compiled, {
         exports: pageModule.exports,
         require: (name) => mocks[name] ?? require(name),
         window: {
-            location: { origin: 'https://example.test' },
+            location: { origin: 'https://example.test', search },
+            history: { replaceState: (_state, _title, url) => replaced.push(url) },
             Kakao: { Auth: { authorize: (input) => calls.push(input) } },
         },
+        fetch: (url, init) => {
+            fetched.push({ url, init });
+            return Promise.resolve({ ok: true, json: async () => ({}) });
+        },
+        document: { getElementById: () => null },
         Intl,
         Date,
         encodeURIComponent,
@@ -67,7 +80,7 @@ function render({
         visit(node.props?.children);
     }
     visit(tree);
-    return { html: renderToStaticMarkup(tree), buttons, links, calls };
+    return { html: renderToStaticMarkup(tree), buttons, links, calls, replaced, fetched };
 }
 
 const winner = (rank, nickname = '수나') => ({
@@ -78,15 +91,10 @@ const winner = (rank, nickname = '수나') => ({
     nickname,
 });
 
-test('첫 화면은 발표 완료와 공지한 경품 인원을 보이고, 로그인은 등록된 주소로 돌아온다', () => {
+test('첫 화면은 발표 완료를 보이고, 로그인은 등록된 주소로 돌아온다', () => {
     const { html, buttons, calls } = render();
-    assert.match(html, /당첨자 발표/);
+    assert.match(html, /이벤트 종료 · 발표 완료/);
     assert.match(html, /카카오로 당첨 확인하기/);
-    for (const prize of EVENT.PRIZES) {
-        assert.match(html, new RegExp(`${prize.name}`));
-    }
-    assert.match(html, /10<\/strong>명/);
-    assert.match(html, /명단은 공개하지 않습니다/);
     const enabled = buttons.filter((b) => !b.props.disabled);
     assert.equal(enabled.length, 1);
     enabled[0].props.onClick();
@@ -160,4 +168,16 @@ test('취소·SDK 오류·조회 오류를 안내한다', () => {
     const failed = render({ phase: 'error' });
     assert.match(failed.html, /당첨 여부를 확인하지 못했습니다/);
     assert.match(failed.html, /다시 시도하기/);
+});
+
+test('당첨 확인 로그인에서 돌아오면 주소를 당첨자 발표로 정리하고 서버에 한 번 보낸다', () => {
+    const run = render({ effects: true, search: '?code=abc&state=winners' });
+    assert.deepEqual(run.replaced, ['/event/1/winners']);
+    assert.equal(run.fetched.length, 1);
+    assert.deepEqual(JSON.parse(run.fetched[0].init.body), {
+        code: 'abc',
+        redirect_uri: 'https://example.test/event/prereg',
+    });
+    const cancelled = render({ effects: true, search: '?error=access_denied&state=winners' });
+    assert.deepEqual([cancelled.replaced, cancelled.fetched.length], [['/event/1/winners'], 0]);
 });
