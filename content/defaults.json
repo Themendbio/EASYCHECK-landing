@@ -537,7 +537,6 @@
       "easy.app.2",
       "easy.app.3",
       "easy.app.4",
-      "easy.app.5",
       "easy.app.6",
       "easy.app.7",
       "easy.app.8",
@@ -2000,22 +1999,17 @@
   "easy.app.3": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_1.jpg"
+   "value": "/assets/app_activity.jpg"
   },
   "easy.app.4": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_2.jpg"
-  },
-  "easy.app.5": {
-   "type": "video",
-   "label": "영상",
-   "value": "/assets/easycheck_app.mp4"
+   "value": "/assets/app_water_detail.jpg"
   },
   "easy.app.6": {
    "type": "image",
-   "label": "영상 첫 화면(포스터)",
-   "value": "/assets/easycheck_app.jpg"
+   "label": "가운데 앱 홈 화면",
+   "value": "/assets/app_home.jpg"
   },
   "easy.app.7": {
    "type": "text",
@@ -2025,12 +2019,12 @@
   "easy.app.8": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_4.jpg"
+   "value": "/assets/app_workout.jpg"
   },
   "easy.app.9": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_5.jpg"
+   "value": "/assets/app_workout_record.jpg"
   },
   "easy.how.1": {
    "type": "text",
@@ -2050,7 +2044,7 @@
   "easy.how.4": {
    "type": "image",
    "label": "수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시된 앱 화면",
-   "value": "/assets/how_step3.jpg"
+   "value": "/assets/how_step3_home.jpg"
   },
   "easy.how.5": {
    "type": "text",
@@ -2639,15 +2633,15 @@
    "label": "CARDIOS · 의료진 후기",
    "items": [
     {
-     "image": "/assets/prof_kjs.jpg",
-     "desc": "CT 촬영을 마치고 5분 만에 결과가 나와 진료실에서 즉시 치료 방향을 결정했습니다.",
-     "title": "김중선 교수",
-     "role": "연세대학교 의과대학 세브란스병원 심장내과"
+     "image": "/assets/prof_kds.jpg",
+     "desc": "Cardiac Motion Cycle을 반영한 4D CT 기반 진단은 차세대 비침습 심혈관 진단 플랫폼으로 발전할 가능성이 매우 큰 기술이라고 생각합니다",
+     "title": "김두상",
+     "role": "중앙보훈병원 심장혈관 흉부외과"
     },
     {
      "image": "/assets/prof_kjh.jpg",
      "desc": "진단 결과는 모바일 기기에서 즉시 확인되어 진료실에서 바로 설명과 의사결정을 진행할 수 있어 사용이 편리했습니다.",
-     "title": "김준홍 교수",
+     "title": "김준홍",
      "role": "양산부산대학교병원 순환기내과"
     }
    ]

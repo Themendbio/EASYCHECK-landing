@@ -581,15 +581,15 @@
    "label": "CARDIOS · 의료진 후기",
    "items": [
     {
-     "image": "/assets/prof_kjs.jpg",
-     "desc": "Results came back five minutes after the CT scan, so we could decide on treatment right in the consultation room.",
-     "title": "Prof. Jung-Sun Kim",
-     "role": "Cardiology, Severance Hospital, Yonsei University College of Medicine"
+     "image": "/assets/prof_kds.jpg",
+     "desc": "4D CT diagnosis that reflects the cardiac cycle has strong potential as an advanced platform for noninvasive cardiovascular diagnosis.",
+     "title": "Doo Sang Kim",
+     "role": "Cardiovascular and Thoracic Surgery, Veterans Health Service Medical Center"
     },
     {
      "image": "/assets/prof_kjh.jpg",
      "desc": "Results appear on a mobile device right away, so we can explain them and make decisions in the consultation room. It's easy to use.",
-     "title": "Prof. June-Hong Kim",
+     "title": "June-Hong Kim",
      "role": "Cardiology, Pusan National University Yangsan Hospital"
     }
    ]
@@ -603,8 +603,8 @@
   "푸터 메뉴": "Footer menu",
   "개인용 수분 참고지수": "For individuals",
   "의료기관용 진단 보조": "For hospitals",
-  "김준홍 교수": "Prof. June-Hong Kim",
-  "김중선 교수": "Prof. Jung-Sun Kim",
+  "김준홍": "June-Hong Kim",
+  "김두상": "Doo Sang Kim",
   "태블릿으로 CARDIOS 결과 화면을 확인하는 의료진": "A clinician checking CARDIOS results on a tablet",
   "CARDIOS 분석 흐름": "CARDIOS analysis flow",
   "CARDIOS 소개 영상": "CARDIOS introduction video",
@@ -620,7 +620,7 @@
   "EASYCHECK 앱 화면": "EASYCHECK app screens",
   "EASYCHECK 워치 화면": "EASYCHECK watch screen",
   "사용 단계": "Steps",
-  "EASYCHECK 실제 앱 화면: 측정 후 수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시됩니다": "EASYCHECK app screen: hydration, vascular condition, circulation and pulse scores after a measurement",
+  "EASYCHECK 실제 앱 홈 화면: 수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시됩니다": "EASYCHECK app home screen showing hydration, vascular condition, circulation and pulse scores",
   "주요 성과": "Milestones",
   "분류": "Categories",
   "이전 후기": "Previous review",
