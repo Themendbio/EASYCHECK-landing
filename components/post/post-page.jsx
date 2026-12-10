@@ -53,12 +53,14 @@ export function PostPage({ post, newer, older, docTitle }) {
                         {older && (
                             <Link href={postPath(older)} className={styles.pagerLink}>
                                 <span>이전 글</span>
+                                {' '}
                                 {older.title}
                             </Link>
                         )}
                         {newer && (
                             <Link href={postPath(newer)} className={styles.pagerLink}>
                                 <span>다음 글</span>
+                                {' '}
                                 {newer.title}
                             </Link>
                         )}

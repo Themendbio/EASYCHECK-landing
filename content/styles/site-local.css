@@ -9,5 +9,5 @@
 /* 본문이 없는 소식 줄 — 누를 곳이 아니므로 링크처럼 반응하지 않고 화살표도 숨긴다(줄에 올리면 미리보기 그림이 바뀌는 것은 그대로다). */
 .nw-static a{pointer-events:none;cursor:default}
 .nw-static .nw-ar{visibility:hidden}
-/* 소식 란 주소(#news)로 들어오면 제목이 고정 상단 메뉴(84px)에 가리지 않게 그만큼 비워 둔다. */
-#news{scroll-margin-top:84px}
+/* 한국어 EASYCHECK 페이지에서만: 소식 란 주소(#news)로 들어오면 제목이 고정 상단 메뉴(84px)에 가리지 않게 그만큼 비워 둔다. */
+html[lang="ko"] .res#news{scroll-margin-top:84px}

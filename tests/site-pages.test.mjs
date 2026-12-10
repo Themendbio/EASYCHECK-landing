@@ -205,9 +205,9 @@ test('본문이 없는 소식은 링크가 아닌 줄로 남고 순서와 분류
         titles.slice(2),
         legacy.map((item) => item.title),
     );
-    const cats = [...ko.match(/<div class="nwf"[\s\S]*?<\/div>/)[0].matchAll(/data-c="([^"]*)"/g)].map(
-        (m) => m[1],
-    );
+    const cats = [
+        ...ko.match(/<div class="nwf"[\s\S]*?<\/div>/)[0].matchAll(/data-c="([^"]*)"/g),
+    ].map((m) => m[1]);
     assert.deepEqual(cats, ['all', '이벤트', '뉴스', '특허·기술', '협력']);
 });
 

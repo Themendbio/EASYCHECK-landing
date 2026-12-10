@@ -28,7 +28,7 @@ EASYCHECK 소식 란의 글은 `content/posts/<글 이름>.md` 파일 하나로 
 - 선택: `summary`(요약), `cover`(`/`로 시작하는 `public/` 안 그림 경로)와 `coverAlt`(그림 설명, 둘은 함께 적는다), `coverFit`(`cover` 또는 `contain`), `action`(`prereg-apply` 또는 `prereg-winners`, 글 위쪽 행동 영역).
 - 이벤트 글: `event`(번호)와 `role`(`guide` 안내, `winners` 당첨 발표)을 함께 적는다. 번호는 [lib/events.js](lib/events.js)에 먼저 두어야 하며, 공개된 이벤트여야 하고, `winners` 는 당첨 발표가 있는 이벤트만 쓴다. 같은 번호·역할의 글은 하나뿐이다. 이벤트 글은 `/event/<번호>`, `/event/<번호>/winners` 로 열린다.
 
-잘못 적으면 빌드가 해당 글 파일 이름과 이유를 알리며 멈춘다. 올린 뒤에는 `npm test`와 `npm run build`로 확인한다.
+잘못 적으면 빌드가 해당 글 파일 이름과 이유를 알리며 멈춘다. 글 파일은 프로세스가 시작할 때 한 번만 읽으므로, 개발 서버에서 글 파일을 고친 뒤에는 개발 서버를 다시 시작한다. 올린 뒤에는 `npm test`와 `npm run build`로 확인한다.
 
 ### 첫 뉴스 글(이벤트가 아닌 글)을 올릴 때 함께 넣을 것
 
@@ -36,5 +36,3 @@ EASYCHECK 소식 란의 글은 `content/posts/<글 이름>.md` 파일 하나로 
 
 - `app/(post)/layout.js` — `app/event/layout.js`와 같은 내용.
 - `app/(post)/easycheck/news/[slug]/page.js` — `dynamicParams = false`, `generateStaticParams` 는 이벤트 글이 아닌 글의 `slug`, 화면은 `<PostPage … docTitle={`${post.title} | EASYCHECK`} />`.
-
-이 지침은 아래 Next 안내를 확인한 내용이다. 바꾸기 전에 다시 읽는다.

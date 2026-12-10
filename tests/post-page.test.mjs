@@ -93,6 +93,9 @@ test('이전 글·다음 글은 있을 때만 보이고 소식 목록으로 가�
 });
 
 test('양식에는 글 종류에 따른 분기가 없다', () => {
-    const source = readFileSync(new URL('../components/post/post-page.jsx', import.meta.url), 'utf8');
+    const source = readFileSync(
+        new URL('../components/post/post-page.jsx', import.meta.url),
+        'utf8',
+    );
     assert.doesNotMatch(source, /post\.(category|event|role)\s*(===|!==|\?)/);
 });
