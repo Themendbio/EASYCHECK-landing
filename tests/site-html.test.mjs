@@ -19,12 +19,12 @@ test('richText 는 줄바꿈·강조·class 만 있는 span 만 살리고 나머
     assert.equal(richText('<span>x</span>'), '<span>x</span>');
     assert.equal(richText('<script>alert(1)</script>'), '&lt;script&gt;alert(1)&lt;/script&gt;');
     assert.equal(richText('<img src=x onerror=alert(1)>'), '&lt;img src=x onerror=alert(1)&gt;');
-    // class 밖의 속성이 붙은 span·속성을 단 b 는 살리지 않는다
+    // class 밖의 속성이 붙은 span·속성을 단 b 는 살리지 않고, 짝이 되는 닫는 태그도 글자로 둔다
     assert.equal(
         richText('<span class="a" onclick="x()">y</span>'),
-        '&lt;span class=&quot;a&quot; onclick=&quot;x()&quot;&gt;y</span>',
+        '&lt;span class=&quot;a&quot; onclick=&quot;x()&quot;&gt;y&lt;/span&gt;',
     );
-    assert.equal(richText('<b onclick="x()">y</b>'), '&lt;b onclick=&quot;x()&quot;&gt;y</b>');
+    assert.equal(richText('<b onclick="x()">y</b>'), '&lt;b onclick=&quot;x()&quot;&gt;y&lt;/b&gt;');
     // class 값에 따옴표·꺾쇠를 넣어 속성을 빠져나가지 못한다
     assert.doesNotMatch(richText('<span class="a"><script>">x</span>'), /<script/);
 });
