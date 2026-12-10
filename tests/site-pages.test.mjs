@@ -1,6 +1,6 @@
 // 회사 홈·CARDIOS·EASYCHECK 공개 페이지(한국어·영문)가 납품 콘텐츠로 빠짐없이 채워지는지, 앱·스토어가 거는 정책 링크와 면책 문구가 남아 있는지 검사한다.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { getContent, pageCss, pageTemplate } from '../lib/site/content.js';
 import { OG_IMAGES, pageMetadata } from '../lib/site/meta.js';
@@ -159,25 +159,69 @@ test('공유 미리보기 그림이 정해진 페이지는 한국어·영문 모
     });
 });
 
-test('이벤트로 가는 길은 한국어 EASYCHECK 소식 란의 한 줄뿐이고 상단·푸터 메뉴와 영문 페이지에는 없다', () => {
-    const EVENT_HREF = /href="(\/en)?\/event[^"]*"/g;
+const EVENT_HREF = /href="(\/en)?\/event[^"]*"/g;
+const newsOf = (html) => html.match(/<ul class="nws">([\s\S]*?)<\/ul>/)[1];
+const raw = {
+    ...JSON.parse(readFileSync('content/defaults.json', 'utf8')),
+    en: JSON.parse(readFileSync('content/defaults.en.json', 'utf8')),
+};
+
+test('이벤트로 가는 길은 한국어 EASYCHECK 소식 란의 글 줄뿐이고 상단·푸터 메뉴와 영문 페이지에는 없다', () => {
     const nav = (html, label) =>
         html.match(new RegExp(`<nav aria-label="${label}"[^>]*>([\\s\\S]*?)</nav>`))[1];
     const ko = render('easy', 'ko');
-    const news = ko.match(/<ul class="nws">([\s\S]*?)<\/ul>/)[1];
-    assert.equal(news.match(/<a href="\/event\/1\/winners">/g)?.length, 1, '소식 란의 줄');
-    assert.deepEqual(ko.match(EVENT_HREF), ['href="/event/1/winners"'], '그 밖에는 없음');
+    assert.deepEqual(
+        ko.match(EVENT_HREF),
+        ['href="/event/1/winners"', 'href="/event/1"'],
+        '최신순 두 줄, 그 밖에는 없음',
+    );
     // 3건씩 넘기므로 첫 쪽(숨기지 않은 줄)에 있어야 보인다
     assert.match(
-        news,
-        /<li class="nw[^"]*" data-i="\d" data-c="이벤트"><a href="\/event\/1\/winners">/,
+        newsOf(ko),
+        /<li class="nw on" data-i="0" data-c="이벤트"><a href="\/event\/1\/winners">/,
     );
-    const row = content.lists.news_easy.items.find((item) => item.link === '/event/1/winners');
-    assert.ok(existsSync(`public${row.image}`), row.image);
+    assert.match(newsOf(ko), /<li class="nw" data-i="1" data-c="이벤트"><a href="\/event\/1">/);
+    for (const row of content.lists.news_easy.items.filter((item) => item.link)) {
+        assert.ok(existsSync(`public${row.image}`), row.image);
+    }
     for (const page of PAGES) {
         for (const label of ['주요 메뉴', '푸터 메뉴']) {
             assert.doesNotMatch(nav(render(page, 'ko'), label), EVENT_HREF, `${page}/ko ${label}`);
         }
         assert.doesNotMatch(render(page, 'en'), EVENT_HREF, `${page}/en`);
+    }
+});
+
+test('본문이 없는 소식은 링크가 아닌 줄로 남고 순서와 분류 버튼이 그대로다', () => {
+    const ko = render('easy', 'ko');
+    const news = newsOf(ko);
+    const legacy = raw.lists.news_easy.items;
+    assert.equal(legacy.length, 8);
+    assert.equal(news.match(/<li class="nw nw-static"/g).length, 8);
+    assert.equal(news.match(/<a>/g).length, 8, '주소 없는 줄');
+    assert.doesNotMatch(news, /href="#/);
+    const titles = [...news.matchAll(/<span class="nw-h">([^<]*)<\/span>/g)].map((m) => m[1]);
+    assert.deepEqual(
+        titles.slice(2),
+        legacy.map((item) => item.title),
+    );
+    const cats = [...ko.match(/<div class="nwf"[\s\S]*?<\/div>/)[0].matchAll(/data-c="([^"]*)"/g)].map(
+        (m) => m[1],
+    );
+    assert.deepEqual(cats, ['all', '이벤트', '뉴스', '특허·기술', '협력']);
+});
+
+test('영문 소식 목록과 회사 홈 목록은 글과 무관하게 납품 그대로다', () => {
+    for (const [page, lang] of [
+        ['easy', 'en'],
+        ['home', 'ko'],
+        ['home', 'en'],
+        ['cardios', 'ko'],
+    ]) {
+        assert.equal(
+            render(page, lang),
+            renderTemplate(pageTemplate(page), raw, page, lang),
+            `${page}/${lang}`,
+        );
     }
 });

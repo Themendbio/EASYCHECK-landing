@@ -2397,13 +2397,6 @@
    "label": "EASYCHECK · 소식",
    "items": [
     {
-     "date": "2026.11",
-     "tag": "이벤트",
-     "title": "EASYCHECK 경품 이벤트 당첨자 발표",
-     "image": "/images/prize-watch.webp",
-     "link": "/event/1/winners"
-    },
-    {
      "date": "YYYY.MM",
      "tag": "뉴스",
      "title": "스마트워치 웰니스 앱 EASYCHECK, Google Play 출시",
