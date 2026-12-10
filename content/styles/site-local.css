@@ -6,3 +6,8 @@
 /* 메뉴 안의 문의하기 버튼 — 납품 스타일은 짙은 바탕에 흰 글자를 의도했지만 뒤에 오는 유리 버튼 규칙(.pill.gl)이 바탕을 덮어 흰 바탕에 흰 글자가 됐다. 의도한 모양으로 되돌린다. */
 .mnav .pill.gl,.mnav .pill.gl:hover{background:var(--ink);color:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .mnav .pill.gl .ic{background:#fff;color:var(--ink)}
+/* 본문이 없는 소식 줄 — 누를 곳이 아니므로 링크처럼 반응하지 않고 화살표도 숨긴다(줄에 올리면 미리보기 그림이 바뀌는 것은 그대로다). */
+.nw-static a{pointer-events:none;cursor:default}
+.nw-static .nw-ar{visibility:hidden}
+/* 한국어 EASYCHECK 페이지에서만: 소식 란 주소(#news)로 들어오면 제목이 고정 상단 메뉴(84px)에 가리지 않게 그만큼 비워 둔다. */
+html[lang="ko"] .res#news{scroll-margin-top:84px}
