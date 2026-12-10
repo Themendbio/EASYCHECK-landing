@@ -1,0 +1,292 @@
+/* 소식 글 양식의 스타일 — 시안 B(머리 띠): 하늘색 띠에 제목·대표 그림, 띠 끝에 걸친 행동 영역, 그 아래 본문. */
+
+.page *,
+.page *::before,
+.page *::after {
+    box-sizing: border-box;
+}
+/* 상단 메뉴는 흐름 안에 붙어 있어(sticky) 따로 띄우지 않는다 */
+.page {
+    font-family: var(--font-sans);
+    color: var(--color-ec-ink);
+    background: #fff;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    /* 띄어쓰기 없는 긴 문자열이 화면 폭을 넘기지 않게 한다 */
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 머리 — 넓은 화면: 제목 | 그림 두 칸, 아래 줄에 행동 영역 */
+.top {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 20px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-areas:
+        'head cover'
+        'act act';
+    column-gap: 48px;
+}
+.top[data-cover='false'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        'head'
+        'act';
+}
+/* 하늘색 띠 — 첫 줄 뒤에 깔고 위로 28px, 아래로 56px 늘인다(행동 영역이 28px 띄운 뒤 띠 끝 28px 에 걸친다).
+   화면 폭 전체 색은 그림자로 칠하고 좌우만 열어 잘라, 문서 폭(가로 스크롤)에 영향이 없다. */
+.bandBg {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    margin: -28px 0 -56px;
+    background: var(--color-ec-sky);
+    box-shadow: 0 0 0 100vmax var(--color-ec-sky);
+    clip-path: inset(0 -100vmax);
+}
+/* 띠(clip-path 로 겹침 맥락이 생김) 위에 그려지도록 뒤 요소들을 위치 지정한다 */
+.head,
+.actionSlot,
+.cover {
+    position: relative;
+}
+.head {
+    grid-area: head;
+    align-self: center;
+    min-width: 0;
+}
+.actionSlot {
+    grid-area: act;
+    justify-self: center;
+    width: 100%;
+    /* 본문 칸(.col 최대 760px, 좌우 여백 20px)과 같은 글 폭에 맞춘다 */
+    max-width: 720px;
+    margin-top: 28px;
+}
+/* 행동 영역이 없으면 띠가 머리 안에서 끝나고 본문은 그 아래 44px 에서 시작한다 */
+.top:not(:has(> .actionSlot)) {
+    padding-bottom: 56px;
+}
+.cover {
+    grid-area: cover;
+    align-self: center;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+.cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cover[data-fit='contain'] img {
+    object-fit: contain;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ec-muted);
+    text-decoration: none;
+}
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ec-muted);
+}
+.cat {
+    color: var(--color-ec-blue);
+    font-weight: 700;
+}
+.meta time {
+    font-variant-numeric: tabular-nums;
+}
+.title {
+    margin: 14px 0 0;
+    font-size: 42px;
+    line-height: 1.24;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+.summary {
+    margin: 16px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+/* 본문 칸 */
+.col {
+    max-width: 760px;
+    margin: 40px auto 0;
+    padding: 0 20px;
+}
+.top:not(:has(> .actionSlot)) + .col {
+    margin-top: 44px;
+}
+.prose {
+    font-size: 17px;
+    line-height: 1.8;
+}
+.prose > :first-child {
+    margin-top: 0;
+}
+.prose p {
+    margin: 0 0 20px;
+}
+.prose h2 {
+    margin: 48px 0 16px;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+.prose ul,
+.prose ol {
+    margin: 0 0 20px;
+    padding-left: 22px;
+}
+.prose li {
+    margin-bottom: 8px;
+}
+.prose a {
+    color: var(--color-ec-blue);
+    text-underline-offset: 3px;
+}
+.prose img {
+    max-width: 100%;
+    height: auto;
+}
+/* 표 — 줄 구분선만, 마지막 칸은 오른쪽 정렬 */
+.prose table {
+    width: 100%;
+    margin: 0 0 20px;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+.prose th,
+.prose td {
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--color-ec-line);
+    text-align: left;
+    font-weight: 500;
+}
+.prose th {
+    font-weight: 700;
+}
+.prose th:last-child,
+.prose td:last-child {
+    text-align: right;
+}
+
+/* 앞뒤 글 — 위아래 구분선, 한 줄 44px 이상 */
+.pager {
+    margin-top: 72px;
+}
+.pagerLink {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    min-height: 44px;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--color-ec-line);
+    color: var(--color-ec-ink);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.pagerLink:first-child {
+    border-top: 1px solid var(--color-ec-line);
+}
+.pagerLink span {
+    flex: none;
+    width: 56px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ec-muted);
+}
+.toList {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 52px;
+    margin: 28px auto 0;
+    padding: 0 26px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--color-ec-line);
+    color: var(--color-ec-ink);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* 좁은 화면 — 한 칸, 순서 머리 → 행동 영역 → 그림. 띠는 머리 뒤에 깔리고 다음 요소 위로 28px 걸친다. */
+@media (max-width: 760px) {
+    .top,
+    .top[data-cover='false'] {
+        padding-top: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            'head'
+            'act'
+            'cover';
+    }
+    /* 다음 요소는 머리에서 20px 띄우므로 띠는 20 + 28px 아래까지 */
+    .bandBg {
+        margin: -12px 0 -48px;
+    }
+    .actionSlot,
+    .cover {
+        margin-top: 20px;
+    }
+    .cover {
+        aspect-ratio: 16 / 9;
+    }
+    /* 행동 영역이 없으면 그림이 띠에 걸치고, 둘 다 없을 때만 띠를 머리 안에 담는다 */
+    .top:not(:has(> .actionSlot)) {
+        padding-bottom: 0;
+    }
+    .top:not(:has(> .actionSlot, > .cover)) {
+        padding-bottom: 48px;
+    }
+    .col,
+    .top:not(:has(> .actionSlot)) + .col {
+        margin-top: 28px;
+    }
+    .top:not(:has(> .actionSlot, > .cover)) + .col {
+        margin-top: 44px;
+    }
+    .meta {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+    .title {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+    .summary {
+        font-size: 16px;
+    }
+    .prose {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+    .prose h2 {
+        margin: 36px 0 12px;
+        font-size: 20px;
+    }
+    .pager {
+        margin-top: 48px;
+    }
+}
