@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader, SiteShell } from '../../components/site-chrome'
 import { getChrome } from '../../lib/site/chrome';
 
 export default function EventLayout({ children }) {
-    const chrome = getChrome('event');
+    const chrome = getChrome();
     return (
         <ServiceRoot>
             <SiteShell>

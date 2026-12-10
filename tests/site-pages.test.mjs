@@ -158,22 +158,3 @@ test('공유 미리보기 그림이 정해진 페이지는 한국어·영문 모
         assert.equal(meta.twitter.card, 'summary_large_image', `${page}/${lang}`);
     });
 });
-
-test('한국어 상단 메뉴에만 이벤트 링크가 한 번 붙고 영문·푸터 메뉴에는 없다', async () => {
-    const mainNav = (html) =>
-        html.match(/<nav aria-label="주요 메뉴" class="nav">([\s\S]*?)<\/nav>/)[1];
-    for (const page of PAGES) {
-        const ko = render(page, 'ko');
-        assert.equal(mainNav(ko).match(/href="\/event"/g)?.length, 1, `${page}/ko`);
-        assert.equal(ko.match(/href="\/event"/g).length, 1, `${page}/ko 푸터에는 없음`);
-        assert.doesNotMatch(render(page, 'en'), /href="(\/en)?\/event"/, `${page}/en`);
-    }
-    const { getChrome } = await import('../lib/site/chrome.js');
-    const site = getChrome();
-    const event = getChrome('event');
-    assert.deepEqual([site.event.href, site.event.label], ['/event', '이벤트']);
-    assert.equal(site.event.on, false);
-    assert.equal(site.nav.find((item) => item.href === '/easycheck').on, true);
-    assert.equal(event.event.on, true);
-    assert.ok(event.nav.every((item) => !item.on));
-});

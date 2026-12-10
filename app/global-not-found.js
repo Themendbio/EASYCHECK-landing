@@ -14,11 +14,7 @@ export const metadata = {
 export default function GlobalNotFound() {
     const base = getChrome();
     // 어느 메뉴에도 속하지 않는 화면이라 '지금 보는 메뉴' 표시를 끈다
-    const chrome = {
-        ...base,
-        nav: base.nav.map((item) => ({ ...item, on: false })),
-        event: { ...base.event, on: false },
-    };
+    const chrome = { ...base, nav: base.nav.map((item) => ({ ...item, on: false })) };
     return (
         <html lang="ko">
             <body className={styles.body}>
