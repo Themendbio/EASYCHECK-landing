@@ -1,0 +1,194 @@
+/* 행동 영역 카드의 스타일 — 상태 줄·핵심 날짜·버튼·안내 한 줄·로그인 뒤 결과를 흰 카드 하나에 담는다. */
+
+.card {
+    border: 1px solid var(--color-ec-line);
+    border-radius: 20px;
+    padding: 26px 28px;
+    background: #fff;
+    box-shadow: 0 14px 34px -22px rgba(15, 30, 51, 0.4);
+    color: var(--color-ec-ink);
+}
+
+/* 상태 한 줄 — 마감 뒤 "종료된 이벤트" */
+.state {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-ec-muted);
+}
+
+/* 핵심 날짜 두 개 */
+.dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+}
+.dates div {
+    min-width: 0;
+}
+.dates span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ec-muted);
+}
+.dates strong {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+.dates small {
+    margin-left: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ec-muted);
+}
+
+/* 버튼 줄 */
+.btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--color-ec-ink);
+    box-shadow: inset 0 0 0 1px #b9c4d3;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn[data-style='kakao'] {
+    background: #fee500;
+    color: #191919;
+    box-shadow: none;
+}
+.btn[data-style='blue'] {
+    background: var(--color-ec-blue);
+    color: #fff;
+    box-shadow: none;
+}
+.btn svg {
+    flex-shrink: 0;
+}
+.btn:disabled,
+.textBtn:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+.btn:focus-visible,
+.textBtn:focus-visible {
+    outline: 3px solid var(--color-ec-acc);
+    outline-offset: 2px;
+}
+
+/* 안내 한 줄 */
+.hint {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-ec-muted);
+}
+
+/* 동의 취소·SDK 오류 안내 */
+.notice {
+    margin: 14px 0 0;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 600;
+}
+
+/* 로그인 뒤 결과 — 결과가 없으면 자리를 차지하지 않는다 */
+.entry {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-ec-line);
+    scroll-margin-top: 24px;
+}
+.entry:empty {
+    display: none;
+}
+.entry h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+}
+.entry p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-ec-muted);
+}
+.entry .btns {
+    margin-top: 16px;
+}
+.check {
+    display: inline-flex;
+    margin-bottom: 8px;
+    color: var(--color-ec-blue);
+}
+.entry .resultTitle {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-ec-ink);
+}
+.entry .resultText {
+    margin-top: 6px;
+}
+/* 결과 안 단독 버튼(당첨자 발표 링크)은 위 문장과 띄운다 */
+.entry > .btn,
+.entry > div > .btn {
+    margin-top: 16px;
+}
+.textBtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--color-ec-ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .card {
+        padding: 22px 20px;
+    }
+    .dates {
+        gap: 14px 24px;
+    }
+    .dates strong {
+        font-size: 19px;
+    }
+    .btn {
+        width: 100%;
+        padding: 0 16px;
+    }
+    .entry p {
+        font-size: 16px;
+    }
+}
