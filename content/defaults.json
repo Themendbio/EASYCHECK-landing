@@ -2000,22 +2000,17 @@
   "easy.app.3": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_hydration.jpg"
+   "value": "/assets/app_activity.jpg"
   },
   "easy.app.4": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_vascular.jpg"
-  },
-  "easy.app.5": {
-   "type": "video",
-   "label": "영상",
-   "value": "/assets/easycheck_app.mp4"
+   "value": "/assets/app_hydration.jpg"
   },
   "easy.app.6": {
    "type": "image",
-   "label": "영상 첫 화면(포스터)",
-   "value": "/assets/easycheck_app.jpg"
+   "label": "가운데 앱 홈 화면",
+   "value": "/assets/app_home.jpg"
   },
   "easy.app.7": {
    "type": "text",
@@ -2025,12 +2020,12 @@
   "easy.app.8": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_circulation.jpg"
+   "value": "/assets/app_workout.jpg"
   },
   "easy.app.9": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_pulse.jpg"
+   "value": "/assets/app_workout_record.jpg"
   },
   "easy.how.1": {
    "type": "text",
