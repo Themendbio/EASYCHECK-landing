@@ -537,7 +537,6 @@
       "easy.app.2",
       "easy.app.3",
       "easy.app.4",
-      "easy.app.5",
       "easy.app.6",
       "easy.app.7",
       "easy.app.8",
@@ -2005,7 +2004,7 @@
   "easy.app.4": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_hydration.jpg"
+   "value": "/assets/app_water_detail.jpg"
   },
   "easy.app.6": {
    "type": "image",
