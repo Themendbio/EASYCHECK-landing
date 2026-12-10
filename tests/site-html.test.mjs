@@ -74,4 +74,15 @@ test('safeUrl 은 다른 도메인으로 가는 // · /\\ 형태 주소를 사�
     ]) {
         assert.equal(safeUrl(bad), '#', bad);
     }
+    // 문자 참조로 쓴 '/'·'\\'·탭은 & 를 &amp; 로 바꿔 글자 그대로 두므로 브라우저가 다른 도메인으로 해독하지 않는다
+    for (const ent of [
+        '/&#47;evil.example/x',
+        '/&#x2f;evil.example/x',
+        '/&sol;evil.example/x',
+        '/&#92;evil.example/x',
+        '/&Tab;/evil.example',
+        '/&NewLine;/evil.example',
+    ]) {
+        assert.equal(safeUrl(ent), ent.replace(/&/g, '&amp;'), ent);
+    }
 });
