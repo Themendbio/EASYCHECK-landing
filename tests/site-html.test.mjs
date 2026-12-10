@@ -24,7 +24,10 @@ test('richText 는 줄바꿈·강조·class 만 있는 span 만 살리고 나머
         richText('<span class="a" onclick="x()">y</span>'),
         '&lt;span class=&quot;a&quot; onclick=&quot;x()&quot;&gt;y&lt;/span&gt;',
     );
-    assert.equal(richText('<b onclick="x()">y</b>'), '&lt;b onclick=&quot;x()&quot;&gt;y&lt;/b&gt;');
+    assert.equal(
+        richText('<b onclick="x()">y</b>'),
+        '&lt;b onclick=&quot;x()&quot;&gt;y&lt;/b&gt;',
+    );
     // class 값에 따옴표·꺾쇠를 넣어 속성을 빠져나가지 못한다
     assert.doesNotMatch(richText('<span class="a"><script>">x</span>'), /<script/);
 });
