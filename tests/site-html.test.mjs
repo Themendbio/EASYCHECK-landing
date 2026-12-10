@@ -68,6 +68,9 @@ test('safeUrl 은 다른 도메인으로 가는 // · /\\ 형태 주소를 사�
         '//evil.example/path',
         '/\\evil.example',
         '\\\\evil.example',
+        // 브라우저는 주소 안의 탭·줄바꿈을 지우므로 '//evil.example' 로 읽힌다
+        '/\t/evil.example',
+        '/\n/evil.example',
     ]) {
         assert.equal(safeUrl(bad), '#', bad);
     }
