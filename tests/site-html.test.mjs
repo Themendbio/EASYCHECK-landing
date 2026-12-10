@@ -19,12 +19,15 @@ test('richText 는 줄바꿈·강조·class 만 있는 span 만 살리고 나머
     assert.equal(richText('<span>x</span>'), '<span>x</span>');
     assert.equal(richText('<script>alert(1)</script>'), '&lt;script&gt;alert(1)&lt;/script&gt;');
     assert.equal(richText('<img src=x onerror=alert(1)>'), '&lt;img src=x onerror=alert(1)&gt;');
-    // class 밖의 속성이 붙은 span·속성을 단 b 는 살리지 않는다
+    // class 밖의 속성이 붙은 span·속성을 단 b 는 살리지 않고, 짝이 되는 닫는 태그도 글자로 둔다
     assert.equal(
         richText('<span class="a" onclick="x()">y</span>'),
-        '&lt;span class=&quot;a&quot; onclick=&quot;x()&quot;&gt;y</span>',
+        '&lt;span class=&quot;a&quot; onclick=&quot;x()&quot;&gt;y&lt;/span&gt;',
     );
-    assert.equal(richText('<b onclick="x()">y</b>'), '&lt;b onclick=&quot;x()&quot;&gt;y</b>');
+    assert.equal(
+        richText('<b onclick="x()">y</b>'),
+        '&lt;b onclick=&quot;x()&quot;&gt;y&lt;/b&gt;',
+    );
     // class 값에 따옴표·꺾쇠를 넣어 속성을 빠져나가지 못한다
     assert.doesNotMatch(richText('<span class="a"><script>">x</span>'), /<script/);
 });
@@ -68,7 +71,21 @@ test('safeUrl 은 다른 도메인으로 가는 // · /\\ 형태 주소를 사�
         '//evil.example/path',
         '/\\evil.example',
         '\\\\evil.example',
+        // 브라우저는 주소 안의 탭·줄바꿈을 지우므로 '//evil.example' 로 읽힌다
+        '/\t/evil.example',
+        '/\n/evil.example',
     ]) {
         assert.equal(safeUrl(bad), '#', bad);
+    }
+    // 문자 참조로 쓴 '/'·'\\'·탭은 & 를 &amp; 로 바꿔 글자 그대로 두므로 브라우저가 다른 도메인으로 해독하지 않는다
+    for (const ent of [
+        '/&#47;evil.example/x',
+        '/&#x2f;evil.example/x',
+        '/&sol;evil.example/x',
+        '/&#92;evil.example/x',
+        '/&Tab;/evil.example',
+        '/&NewLine;/evil.example',
+    ]) {
+        assert.equal(safeUrl(ent), ent.replace(/&/g, '&amp;'), ent);
     }
 });
