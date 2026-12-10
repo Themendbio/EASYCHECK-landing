@@ -603,7 +603,6 @@ button,summary{font-family:inherit}
 .g2,.g4{width:256px;height:540px;margin-top:30px}
 .g3{width:292px;height:620px;background:linear-gradient(160deg,#2a2f3a,#0d0f14)}
 .g3 .gph-s{padding:0;background:#fff;border-radius:34px}
-.g3 video{width:100%;height:100%;object-fit:cover;display:block}
 .gcap{position:absolute;left:0;right:0;bottom:-36px;margin:0;text-align:center;font-size:13px;font-weight:600;color:#9CC8FF}
 .site.anim .gph{animation:glfloat 9s ease-in-out infinite}
 .site.anim .g2,.site.anim .g4{animation-delay:-3s}.site.anim .g3{animation-delay:-6s}
