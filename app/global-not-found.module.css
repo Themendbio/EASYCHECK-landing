@@ -31,6 +31,7 @@
     -webkit-font-smoothing: antialiased;
 }
 .main {
+    box-sizing: border-box;
     min-height: 60vh;
     max-width: 1180px;
     margin: 0 auto;
