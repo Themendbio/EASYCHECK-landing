@@ -2000,12 +2000,12 @@
   "easy.app.3": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_1.jpg"
+   "value": "/assets/app_hydration.jpg"
   },
   "easy.app.4": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_2.jpg"
+   "value": "/assets/app_vascular.jpg"
   },
   "easy.app.5": {
    "type": "video",
@@ -2025,12 +2025,12 @@
   "easy.app.8": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_4.jpg"
+   "value": "/assets/app_circulation.jpg"
   },
   "easy.app.9": {
    "type": "image",
    "label": "이미지",
-   "value": "/assets/app_screen_5.jpg"
+   "value": "/assets/app_pulse.jpg"
   },
   "easy.how.1": {
    "type": "text",
@@ -2050,7 +2050,7 @@
   "easy.how.4": {
    "type": "image",
    "label": "수분, 혈관 컨디션, 혈액 순환, 맥박 점수가 표시된 앱 화면",
-   "value": "/assets/how_step3.jpg"
+   "value": "/assets/how_step3_home.jpg"
   },
   "easy.how.5": {
    "type": "text",
