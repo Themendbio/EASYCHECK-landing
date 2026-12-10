@@ -1,17 +1,10 @@
 'use client';
-// EASYCHECK 이벤트·정책 화면이 함께 쓰는 문서 틀(html·head·분석 태그·언어 전환) — 회사 홈 개편 전의 루트 레이아웃을 그대로 옮겼다.
+// EASYCHECK 이벤트·정책 화면이 함께 쓰는 문서 틀(html·head·분석 태그) — 회사 홈 개편 전의 루트 레이아웃을 옮겼다.
+// 이벤트·정책은 한국어만 있으므로 문서 언어를 ko 로 고정한다.
 import '../app/globals.css';
 import { usePathname } from 'next/navigation';
 import { Analytics } from './analytics';
-import { LanguageProvider } from '../contexts/LanguageContext';
-import ko from '../locales/ko.json';
-import en from '../locales/en.json';
 import { canonicalPath } from '../lib/events';
-
-const translations = {
-    ko,
-    en,
-};
 
 const SITE_URL = 'https://themendbio.com';
 const OG_IMAGE = `${SITE_URL}/images/og-image.png`;
@@ -69,16 +62,10 @@ export function ServiceRoot({ children }) {
                     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
                     crossOrigin="anonymous"
                 />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link
-                    rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-                />
             </head>
             <body>
                 <Analytics />
-                <LanguageProvider translations={translations}>{children}</LanguageProvider>
+                {children}
             </body>
         </html>
     );
