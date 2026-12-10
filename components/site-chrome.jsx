@@ -55,15 +55,16 @@ export function SiteHeader({ chrome }) {
             setOpen(false);
             btnRef.current?.focus();
         };
-        const wide = window.matchMedia('(min-width: 961px)');
-        const onWide = () => wide.matches && setOpen(false);
+        // 스타일과 같은 조건(max-width: 960px)을 봐야 확대 배율의 소수점 폭(960~961px)에서도 메뉴가 숨는 순간 닫힌다
+        const narrow = window.matchMedia('(max-width: 960px)');
+        const onResize = () => !narrow.matches && setOpen(false);
         document.addEventListener('keydown', onKey);
-        wide.addEventListener('change', onWide);
+        narrow.addEventListener('change', onResize);
         return () => {
             root.style.overflow = prevOverflow;
             behind.forEach((el) => el.removeAttribute('inert'));
             document.removeEventListener('keydown', onKey);
-            wide.removeEventListener('change', onWide);
+            narrow.removeEventListener('change', onResize);
         };
     }, [open]);
     const links = (onNavigate) =>
