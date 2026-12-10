@@ -35,4 +35,4 @@ EASYCHECK 소식 란의 글은 `content/posts/<글 이름>.md` 파일 하나로 
 뉴스 글의 주소 화면(`/easycheck/news/<글 이름>`)은 아직 없다. 정적 내보내기(`output: 'export'`)에서 `generateStaticParams` 결과가 0건인 가변 주소는 빌드 오류로 막히는데, 지금은 이벤트가 아닌 글이 0편이기 때문이다. 첫 글을 올릴 때 다음 두 파일을 함께 만든다.
 
 - `app/(post)/layout.js` — `app/event/layout.js`와 같은 내용.
-- `app/(post)/easycheck/news/[slug]/page.js` — `dynamicParams = false`, `generateStaticParams` 는 이벤트 글이 아닌 글의 `slug`, 화면은 `<PostPage … docTitle={`${post.title} | EASYCHECK`} />`.
+- `app/(post)/easycheck/news/[slug]/page.js` — `dynamicParams = false`, `generateStaticParams` 는 이벤트 글이 아닌 글의 `slug`, 화면은 ``<PostPage … docTitle={`${post.title} | EASYCHECK`} />``.
